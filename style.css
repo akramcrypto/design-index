@@ -297,18 +297,20 @@ html[dir="rtl"] .cat.is-child{padding-inline-start:34px}
 /* ===== DARK GLASS: frosted panels over the background image ===== */
 :root{--acc:#A78BFA; --top:68px; --panelw:1180px}
 
-/* --- canvas: the image is the page background, fixed under everything --- */
-body{
+/* --- canvas: one fixed, composited image layer behind everything --- */
+html{background:#050508}
+body{background:transparent}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  transform:translateZ(0);
   background-color:#050508;
   background-image:url("bg-1600.jpg");
   background-image:-webkit-image-set(url("bg-1600.webp") type("image/webp"), url("bg-1600.jpg") type("image/jpeg"));
   background-image:image-set(url("bg-1600.webp") type("image/webp"), url("bg-1600.jpg") type("image/jpeg"));
-  background-size:cover;
-  background-position:center top;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+  background-size:cover; background-position:center top; background-repeat:no-repeat;
 }
 .spot{display:none}
+.grain{display:none}
 ::selection{background:rgba(167,139,250,.3); color:#fff}
 
 /* --- inset composition --- */
@@ -317,9 +319,9 @@ body{
   max-width:var(--panelw); width:calc(100% - 96px); margin:36px auto 0;
   padding:0 14px 0 18px; border-radius:14px;
   border:1px solid rgba(255,255,255,.12);
-  background:rgba(14,15,20,.76);
+  background:rgba(14,15,20,.78);
   box-shadow:0 18px 46px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(24px) saturate(130%); backdrop-filter:blur(24px) saturate(130%);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
 }
 .wrap{
   max-width:var(--panelw); width:calc(100% - 96px); margin:14px auto 56px;
@@ -332,7 +334,7 @@ body{
 @media (max-width:760px){
   .top,
   .wrap{width:calc(100% - 20px)}
-  body{
+  body::before{
     background-image:url("bg-900.jpg");
     background-image:-webkit-image-set(url("bg-900.webp") type("image/webp"), url("bg-900.jpg") type("image/jpeg"));
     background-image:image-set(url("bg-900.webp") type("image/webp"), url("bg-900.jpg") type("image/jpeg"));
@@ -345,12 +347,12 @@ body{
 .rail{position:sticky; z-index:2}
 .rail,
 .main{
-  background:rgba(12,13,18,.66);
+  background:rgba(12,13,18,.78);
+  -webkit-backdrop-filter:none; backdrop-filter:none;
   border:1px solid rgba(255,255,255,.11);
   border-radius:18px;
   box-shadow:0 34px 74px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.4),
              inset 0 1px 0 rgba(255,255,255,.15);
-  -webkit-backdrop-filter:blur(26px) saturate(135%); backdrop-filter:blur(26px) saturate(135%);
 }
 .rail{padding:12px; top:calc(var(--top) + 14px); height:calc(100vh - var(--top) - 28px)}
 .main{padding:26px 26px 30px}
