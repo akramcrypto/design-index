@@ -246,7 +246,7 @@
       couldNotLoad: 'Could not load', loadFailed: 'data/sites.json failed to load',
       metaDesc: 'A working index of 8,949 design resources across 39 categories: stock photos, icons, type, code, AI tools and more.',
       themeLabel: 'Switch theme', langLabel: 'Switch language',
-      searchAria: 'Search sites', sortAria: 'Sort', navAria: 'Categories'
+      searchAria: 'Search every site', sortAria: 'Sort', navAria: 'Categories'
     },
     ar: {
       allResources: '\u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0631\u062f',
@@ -661,7 +661,9 @@
       var want = act.offsetLeft - 14;
       if (Math.abs(rail.scrollLeft - want) > 40) rail.scrollTo({ left: want, behavior: 'smooth' });
     }
-    document.title = q ? t('titleSearch') : (state.cat < 0 ? t('titleIndex') : catName(CATS[state.cat]) + ' · ' + t('titleIndex'));
+    document.title = q ? (t('titleSearch') + ' - ' + rows.length + ' results | AKRAM / INDEX')
+      : (state.cat < 0 ? 'Index · design resources'
+        : catName(CATS[state.cat]) + ' - ' + fmt(CATS[state.cat].n) + ' sites | AKRAM / INDEX');
     buildPriceBar();
   }
 
