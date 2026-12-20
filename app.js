@@ -671,6 +671,39 @@
     a.querySelector('span').textContent = lab;
     ctl.insertBefore(a, ctl.firstChild);
   })();
+
+  /* hashHomeGuard: on a generated category page the #/all links have nothing to render,
+     so send them to the site root instead of leaving a dead hash in the address bar */
+  (function hashHomeGuard(){
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#/all"], a[data-cat="-1"]') : null;
+      if (!a) return;
+      if (document.body.getAttribute('data-cat') === null) return;
+      e.preventDefault();
+      location.href = DATA_BASE || './';
+    }, true);
+  })();
+
+  /* ---------- copy guard: page text cannot be selected or copied ---------- */
+  (function noCopyGuard(){
+    function inField(el){
+      while (el && el.nodeType === 1) {
+        var t = el.tagName;
+        if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || el.isContentEditable) return true;
+        el = el.parentNode;
+      }
+      return false;
+    }
+    document.addEventListener('selectstart', function(e){ if (!inField(e.target)) e.preventDefault(); }, true);
+    document.addEventListener('dragstart', function(e){ if (!inField(e.target)) e.preventDefault(); }, true);
+    document.addEventListener('copy', function(e){
+      if (inField(e.target)) return;
+      e.preventDefault();
+      try { if (e.clipboardData) e.clipboardData.setData('text/plain', ''); } catch (err) {}
+    }, true);
+    document.addEventListener('cut', function(e){ if (!inField(e.target)) e.preventDefault(); }, true);
+    document.addEventListener('contextmenu', function(e){ if (!inField(e.target)) e.preventDefault(); }, true);
+  })();
   function loadSites() {
     var fixed = _srcMeta && _srcMeta.getAttribute('content');
     if (fixed && !/^https?:/.test(fixed)) { fixed = DATA_BASE + fixed.replace(/^\.\//, ''); }
