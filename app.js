@@ -237,10 +237,10 @@
       everything: 'Everything', results: 'Results', sites: 'sites',
       indexKicker: 'INDEX', searchKicker: 'SEARCH',
       empty: 'Nothing matches. Try a shorter word.', nearby: 'Closest',
-      searchPlaceholder: 'Search every site',
+      searchPlaceholder: 'Search every site', searchPlaceholderShort: 'Search', popularNear: 'Popular',
       sortAz: 'A\u2013Z', sortNew: 'Newest', sortRank: 'Popular', shuffle: 'Shuffle', home: 'Home',
       priceAll: 'All', priceFree: 'Free', pricePaid: 'Paid',
-      priceNote: 'Pricing checked on these 250 sites only. {u} of them are unconfirmed.',
+      priceNote: 'Pricing checked on {n} of these sites. {u} are unconfirmed.',
       skip: 'Skip to results',
       titleIndex: 'Index \u00b7 design resources', titleSearch: 'Search \u00b7 Index',
       couldNotLoad: 'Could not load', loadFailed: 'data/sites.json failed to load',
@@ -258,11 +258,11 @@
       indexKicker: '\u0641\u0647\u0631\u0633',
       searchKicker: '\u0628\u062d\u062b',
       empty: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c. \u062c\u0631\u0651\u0628 \u0643\u0644\u0645\u0629 \u0623\u0642\u0635\u0631.', nearby: '\u0627\u0644\u0623\u0642\u0631\u0628',
-      searchPlaceholder: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
+      searchPlaceholder: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639', searchPlaceholderShort: '\u0628\u062d\u062b', popularNear: '\u0627\u0644\u0623\u0643\u062b\u0631 \u0634\u0639\u0628\u064a\u0629',
       sortAz: '\u0623\u2013\u064a', sortNew: '\u0627\u0644\u0623\u062d\u062f\u062b', sortRank: '\u0627\u0644\u0623\u0643\u062b\u0631 \u0634\u0639\u0628\u064a\u0629',
       shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a', home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
       priceAll: '\u0627\u0644\u0643\u0644', priceFree: '\u0645\u062c\u0627\u0646\u064a', pricePaid: '\u0645\u062f\u0641\u0648\u0639',
-      priceNote: '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u062a\u062d\u0642\u0642\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0640 250 \u0645\u0648\u0642\u0639\u064b\u0627 \u0641\u0642\u0637. \u0645\u0646\u0647\u0627 {u} \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629.',
+      priceNote: '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u062a\u062d\u0642\u0642\u0629 \u0645\u0646 {n} \u0645\u0648\u0642\u0639. {u} \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629.',
       skip: '\u062a\u062e\u0637\u0651 \u0625\u0644\u0649 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
       titleIndex: '\u0641\u0647\u0631\u0633 \u00b7 \u0645\u0648\u0627\u0631\u062f \u0627\u0644\u062a\u0635\u0645\u064a\u0645',
       titleSearch: '\u0628\u062d\u062b \u00b7 \u0627\u0644\u0641\u0647\u0631\u0633',
@@ -333,7 +333,7 @@
   function applyLangChrome() {
     var q = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < q.length; i++) q[i].textContent = t(q[i].getAttribute('data-i18n'));
-    input.placeholder = t('searchPlaceholder');
+    input.placeholder = window.innerWidth < 430 ? t('searchPlaceholderShort') : t('searchPlaceholder');
     input.setAttribute('aria-label', t('searchAria'));
 
     $('#lang').setAttribute('aria-label', t('langLabel'));
@@ -343,7 +343,6 @@
     var seg = document.querySelector('.seg'); if (seg) seg.setAttribute('aria-label', t('sortAria'));
     var nav = document.querySelector('.rail'); if (nav) nav.setAttribute('aria-label', t('navAria'));
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('metaDesc'));
-    var og = document.querySelector('meta[property="og:description"]'); if (og) og.setAttribute('content', t('metaDesc'));
   }
   function setLang(lang, persist) {
     state.lang = lang;
@@ -450,7 +449,13 @@
     });
     bar.appendChild(group);
     var note = el('p', 'pnote');
-    note.textContent = t('priceNote').replace('{u}', fmt(c.unconfirmed));
+    var checked = 0;
+    if (PRICING && PRICING.sites) {
+      for (var pi = 0; pi < SITES.length; pi++) {
+        if (SITES[pi].c.indexOf(state.cat) > -1 && PRICING.sites[SITES[pi].u]) checked++;
+      }
+    }
+    note.textContent = t('priceNote').replace('{n}', fmt(checked)).replace('{u}', fmt(c.unconfirmed));
     bar.appendChild(note);
   }
 
@@ -478,12 +483,13 @@
       for (i = 0; i < CATS.length; i++) bySize.push([CATS[i].n || 0, i]);
       bySize.sort(function (a, b) { return b[0] - a[0]; });
       ranked = bySize.slice(0, 4);
+      ranked.popular = true;
     }
     empty.textContent = '';
     var p = el('span'); p.textContent = t('empty') + ' ';
     empty.appendChild(p);
     if (ranked.length) {
-      var lab = el('span', 'empty-near'); lab.textContent = t('nearby') + ': ';
+      var lab = el('span', 'empty-near'); lab.textContent = (ranked.popular ? t('popularNear') : t('nearby')) + ': ';
       lab.style.color = 'var(--mute)';
       empty.appendChild(lab);
       ranked.forEach(function (r, k) {
@@ -514,6 +520,7 @@
        made the rows look like they had vanished */
     var bulk = !q && list.getAttribute('data-static') === '1';
     setCount(rows.length);
+    if (q) kickerEl.innerHTML = '<b>' + t('searchKicker') + '</b> &middot; ' + num(rows.length) + ' ' + t('sites');
     empty.hidden = rows.length > 0;
     if (!rows.length && q) suggest();
     if (!rows.length) { sentinel.hidden = true; return; }
@@ -593,17 +600,18 @@
     sentinel.hidden = true;
     setCount(SITES.length);
     var frag = document.createDocumentFragment();
-    CATS.forEach(function (c, i) {
+    var order = SEQ.length ? SEQ : CATS.map(function (c, i) { return i; });
+    order.forEach(function (i, pos) {
+      var c = CATS[i];
       var li = el('li', 'crow');
-      li.style.setProperty('--d', Math.min(i, 22) * 16 + 'ms');
+      li.style.setProperty('--d', Math.min(pos, 22) * 16 + 'ms');
       var a = el('a');
-      a.href = '#/c/' + c.id;
-      a.dataset.cat = i;
+      a.href = './c/' + c.id + '/';
 
-      var no = el('span', 'crow-n'); no.textContent = pad(i + 1);
-      var nm = el('span', 'crow-t'); nm.textContent = c.name;
+      var no = el('span', 'crow-n'); no.textContent = pad(pos + 1);
+      var nm = el('span', 'crow-t'); nm.textContent = catName(c);
       var ct = el('span', 'crow-c'); ct.textContent = fmt(c.n);
-      var sm = el('span', 'crow-s');
+      var sm = el('span', 'crow-s'); sm.setAttribute('dir', 'ltr');
       sm.textContent = samples(i).join('  ·  ');
       var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'arw'); svg.setAttribute('viewBox', '0 0 12 12');
@@ -663,7 +671,8 @@
     var h = location.hash.replace(/^#\/?/, '');
     if (h.indexOf('search/') === 0) {
       state.q = decodeURIComponent(h.slice(7)); input.value = state.q;
-      state.cat = -1;
+      var sc = document.body.getAttribute('data-cat');
+      state.cat = sc === null || sc === '' ? -1 : parseInt(sc, 10);
     } else if (h.indexOf('c/') === 0) {
       var id = h.slice(2), i = CATS.findIndex(function (c) { return c.id === id; });
       state.cat = i; state.q = ''; input.value = '';
@@ -671,10 +680,18 @@
   }
   function writeHash() {
     if (quiet) { quiet = false; return; }
-    /* a statically generated page keeps its own clean URL: never write hash routes on it */
-    if (list.getAttribute('data-static') === '1') return;
-    var h = state.q.trim() ? '#/search/' + encodeURIComponent(state.q.trim())
-      : (state.cat < 0 ? '#/all' : '#/c/' + CATS[state.cat].id);
+    var qs = state.q.trim();
+    if (qs) {
+      var hs = '#/search/' + encodeURIComponent(qs);
+      if (location.hash !== hs) history.replaceState(null, '', hs);
+      return;
+    }
+    /* a statically generated page keeps its own clean URL: no hash routes on it */
+    if (list.getAttribute('data-static') === '1') {
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      return;
+    }
+    var h = state.cat < 0 ? '#/all' : '#/c/' + CATS[state.cat].id;
     if (location.hash !== h) history.replaceState(null, '', h);
   }
   var whTimer = null;
@@ -823,9 +840,13 @@
   /* ---------- theme + language boot ---------- */
   (function initPrefs() {
     var d = document.documentElement;
-    var lang = d.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+    var saved = null;
+    try { saved = localStorage.getItem('idx-lang'); } catch (e) {}
+    var lang = saved === 'ar' || saved === 'en' ? saved : (d.getAttribute('lang') === 'ar' ? 'ar' : 'en');
     state.lang = lang;
     setTheme();
+    d.setAttribute('lang', lang);
+    d.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.getElementById('lang').textContent = lang === 'ar' ? 'EN' : 'AR';
     applyLangChrome();
     $('#lang').addEventListener('click', function () {
@@ -910,7 +931,7 @@
 
   loadSites().then(function (d) {
     DATA = d; CATS = d.categories; SITES = d.sites;
-    fetch('pricing.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (pr) {
+    fetch(DATA_BASE + 'pricing.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (pr) {
       PRICING = pr; buildPriceBar();
     }).catch(function () { PRICING = null; });
     // Most Searched sits first in the category list. CATS itself must stay in its
@@ -931,6 +952,12 @@
     }
     for (var i = 0; i < SITES.length; i++) SITES[i].h = domain(SITES[i].u).toLowerCase();
     buildIndex();
+    /* counts come from the loaded data, never from whatever the HTML shipped */
+    var cnt = {};
+    for (i = 0; i < SITES.length; i++) {
+      for (var kc = 0; kc < SITES[i].c.length; kc++) { var ci2 = SITES[i].c[kc]; cnt[ci2] = (cnt[ci2] || 0) + 1; }
+    }
+    for (i = 0; i < CATS.length; i++) CATS[i].n = cnt[i] || 0;
 
     var frag = document.createDocumentFragment();
     var all = el('button', 'cat');
@@ -963,7 +990,8 @@
     paintHead();
     /* A statically generated page already carries its full listing in the HTML.
        Keep it as served and only render when the visitor interacts. */
-    if (!(list.getAttribute('data-static') === '1' && !state.q.trim())) { paint(); }
+    if (!(list.getAttribute('data-static') === '1' && state.cat >= 0 && !state.q.trim())) { paint(); }
+    relabelRail();
     hint.textContent = '/';
   }).catch(function (err) {
     titleEl.textContent = t('couldNotLoad');
