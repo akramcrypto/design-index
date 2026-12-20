@@ -1,9 +1,11 @@
 (function () {
+  /* dark only. The theme is fixed before first paint and no stored value or
+     query parameter can change it; a stale idx-theme is cleared. */
   try {
     var d = document.documentElement;
-    var t = localStorage.getItem('idx-theme');
+    d.setAttribute('data-theme', 'dark');
+    try { localStorage.removeItem('idx-theme'); } catch (e) {}
     var l = localStorage.getItem('idx-lang');
-    if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
     if (l === 'ar' || l === 'en') {
       d.setAttribute('lang', l);
       d.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');

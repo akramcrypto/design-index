@@ -211,8 +211,7 @@
     for (var i = 0; i < q.length; i++) q[i].textContent = t(q[i].getAttribute('data-i18n'));
     input.placeholder = t('searchPlaceholder');
     input.setAttribute('aria-label', t('searchAria'));
-    $('#theme').setAttribute('aria-label', t('themeLabel'));
-    $('#theme').setAttribute('title', t('themeLabel'));
+
     $('#lang').setAttribute('aria-label', t('langLabel'));
     $('#lang').setAttribute('title', t('langLabel'));
     var seg = document.querySelector('.seg'); if (seg) seg.setAttribute('aria-label', t('sortAria'));
@@ -229,12 +228,12 @@
     applyLangChrome();
     if (CATS.length) { relabelRail(); paintHead(); paint(); }
   }
-  function setTheme(theme, persist) {
-    state.theme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
+  function setTheme() {
+    /* dark only: nothing stored, passed in or left in the DOM can change this */
+    state.theme = 'dark';
+    document.documentElement.setAttribute('data-theme', 'dark');
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', theme === 'light' ? '#F6F3ED' : '#0B0B0C');
-    if (persist) { try { localStorage.setItem('idx-theme', theme); } catch (e) {} }
+    if (m) m.setAttribute('content', '#050508');
   }
   function relabelRail() {
     /* statically generated rails are plain links: they carry the category in
@@ -634,15 +633,11 @@
   /* ---------- theme + language boot ---------- */
   (function initPrefs() {
     var d = document.documentElement;
-    var theme = d.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     var lang = d.getAttribute('lang') === 'ar' ? 'ar' : 'en';
-    state.theme = theme; state.lang = lang;
-    setTheme(theme, false);
+    state.lang = lang;
+    setTheme();
     document.getElementById('lang').textContent = lang === 'ar' ? 'EN' : 'AR';
     applyLangChrome();
-    $('#theme').addEventListener('click', function () {
-      setTheme(state.theme === 'light' ? 'dark' : 'light', true);
-    });
     $('#lang').addEventListener('click', function () {
       setLang(state.lang === 'ar' ? 'en' : 'ar', true);
     });
