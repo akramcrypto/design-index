@@ -25,58 +25,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Remove dead links and recompute counts
-        run: |
-          python3 - <<'PYEOF'
-          import json, pathlib
-
-          name = pathlib.Path('data-current.txt').read_text(encoding='utf-8').strip() or 'sites.json'
-          p = pathlib.Path(name)
-          data = json.loads(p.read_text(encoding='utf-8'))
-          cats, sites = data['categories'], data['sites']
-          before = len(sites)
-
-          dead = {
-              'https://app.pixverse.ai/onboard',
-              'https://ingradients.net',
-              'https://topmate.io/carousel',
-              'https://www.freelance.pizza/membership',
-              'https://onboard.email/',
-          }
-          bad_yt = 'https://www.youtube.com/watch&v=y7koAGLf0EE'
-          good_yt = 'https://www.youtube.com/watch?v=y7koAGLf0EE'
-
-          kept = []
-          for s in sites:
-              u = (s.get('u') or '').rstrip('/')
-              if any(u == d.rstrip('/') for d in dead):
-                  print('drop:', s.get('n'), s.get('u'))
-                  continue
-              if s.get('u') == bad_yt:
-                  s['u'] = good_yt
-                  print('fix :', s.get('n'), '->', good_yt)
-              kept.append(s)
-
-          pathlib.Path('/tmp/prune-meta.json').write_text(json.dumps({'before': before, 'after': len(kept)}))
-
-          if len(kept) != before:
-              data['sites'] = kept
-              members = {}
-              for s in kept:
-                  for c in s.get('c', []):
-                      members[c] = members.get(c, 0) + 1
-              for i, c in enumerate(cats):
-                  c['n'] = members.get(i, 0)
-              out = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
-              new_name = 'sites-%d.json' % len(kept)
-              pathlib.Path(new_name).write_text(out, encoding='utf-8')
-              pathlib.Path('data-current.txt').write_text(new_name + '\n', encoding='utf-8')
-              if new_name != name:
-                  pathlib.Path(name).unlink()
-              print('total:', before, '->', len(kept), 'file:', new_name)
-          else:
-              print('nothing to prune, already clean')
-          PYEOF
       - name: Keep the Google verification tag in the head
         run: |
           python3 - <<'PYEOF'
@@ -100,27 +48,11 @@ jobs:
           python3 -c "import json,subprocess,sys;name=(open('data-current.txt').read().strip() or 'sites.json');d=json.load(open(name));subprocess.run([sys.executable,'tools/make_card.py',format(len(d['sites']),','),str(len(d['categories'])),'og.png'],check=True)"
       - name: Generate category pages and sitemap
         run: python3 tools/build_static.py
-      - name: Clear the old total left in the root page
-        run: |
-          python3 - <<'PYEOF'
-          import json, pathlib
-          meta = json.loads(pathlib.Path('/tmp/prune-meta.json').read_text())
-          old = format(meta['before'], ',')
-          new = format(meta['after'], ',')
-          if old == new:
-              print('total unchanged, nothing to replace')
-              raise SystemExit(0)
-          p = pathlib.Path('index.html')
-          s = p.read_text(encoding='utf-8')
-          hits = s.count(old)
-          p.write_text(s.replace(old, new), encoding='utf-8')
-          print('root page: replaced %d stale totals %s -> %s' % (hits, old, new))
-          PYEOF
       - name: Commit the regenerated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A c sitemap.xml index.html og.png
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0
