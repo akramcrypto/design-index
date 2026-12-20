@@ -529,6 +529,12 @@ kbd{color:#8A90A0; border-color:rgba(255,255,255,.12)}
   .ctl .home-btn{padding:0;width:32px;justify-content:center}
   .ctl .home-btn span{display:none}
 }
+
+/* ===== copy-guard: no text selection or copying outside form fields ===== */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{
+  -webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
 .cat[href*="c/stock-photos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><circle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/><path d=%22M4 17l5-5 4 4 3-3 4 4%22/></svg>")}
 .crow a[href*="c/stock-photos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><circle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/><path d=%22M4 17l5-5 4 4 3-3 4 4%22/></svg>")}
 .cat[href*="c/stock-videos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><path d=%22M10 9l5 3-5 3z%22/></svg>")}
