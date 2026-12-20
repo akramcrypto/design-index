@@ -472,6 +472,13 @@
     }
     ranked.sort(function (a, b) { return b[0] - a[0]; });
     ranked = ranked.slice(0, 4);
+    if (!ranked.length) {
+      /* nothing close: offer the biggest categories rather than a dead end */
+      var bySize = [];
+      for (i = 0; i < CATS.length; i++) bySize.push([CATS[i].n || 0, i]);
+      bySize.sort(function (a, b) { return b[0] - a[0]; });
+      ranked = bySize.slice(0, 4);
+    }
     empty.textContent = '';
     var p = el('span'); p.textContent = t('empty') + ' ';
     empty.appendChild(p);
