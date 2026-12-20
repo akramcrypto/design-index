@@ -271,7 +271,7 @@
       metaDesc: '\u0641\u0647\u0631\u0633 \u0639\u0645\u0644\u064a \u064a\u0636\u0645 8,949 \u0645\u0648\u0631\u062f \u062a\u0635\u0645\u064a\u0645 \u0641\u064a 39 \u062a\u0635\u0646\u064a\u0641\u064b\u0627: \u0635\u0648\u0631\u060c \u0623\u064a\u0642\u0648\u0646\u0627\u062a\u060c \u062e\u0637\u0648\u0637\u060c \u0623\u062f\u0648\u0627\u062a \u0628\u0631\u0645\u062c\u064a\u0629\u060c \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u063a\u064a\u0631\u0647\u0627.',
       themeLabel: '\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0645\u0638\u0647\u0631',
       langLabel: '\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0644\u063a\u0629',
-      searchAria: '\u0627\u0628\u062d\u062b \u0641\u064a \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
+      searchAria: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
       sortAria: '\u062a\u0631\u062a\u064a\u0628',
       navAria: '\u0627\u0644\u062a\u0635\u0646\u064a\u0641\u0627\u062a'
     }
@@ -520,7 +520,10 @@
        made the rows look like they had vanished */
     var bulk = !q && list.getAttribute('data-static') === '1';
     setCount(rows.length);
-    if (q) kickerEl.innerHTML = '<b>' + t('searchKicker') + '</b> &middot; ' + num(rows.length) + ' ' + t('sites');
+    if (q) {
+      kickerEl.innerHTML = '<b>' + t('searchKicker') + '</b> &middot; ' + num(rows.length) + ' ' + t('sites');
+      document.title = t('titleSearch') + ' - ' + rows.length + ' results | AKRAM / INDEX';
+    }
     empty.hidden = rows.length > 0;
     if (!rows.length && q) suggest();
     if (!rows.length) { sentinel.hidden = true; return; }
