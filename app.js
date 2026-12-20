@@ -176,7 +176,7 @@
   }
   function landing() {
     rows = []; shown = 0; state.cur = -1;
-    list.textContent = '';
+    list.textContent = ''; list.setAttribute('aria-busy','false');
     empty.hidden = true;
     sentinel.hidden = true;
     setCount(SITES.length);
@@ -214,13 +214,13 @@
   function paintHead() {
     var q = state.q.trim();
     if (q) {
-      kickerEl.innerHTML = '<b>SEARCH</b> &middot; all 35 categories';
+      kickerEl.innerHTML = '<b>SEARCH</b> &middot; all ' + CATS.length + ' categories';
       titleEl.textContent = 'Results';
     } else if (state.cat < 0) {
-      kickerEl.innerHTML = '<b>INDEX</b> &middot; 35 categories &middot; thestocks.im';
+      kickerEl.innerHTML = '<b>INDEX</b> &middot; ' + CATS.length + ' categories';
       titleEl.textContent = 'Everything';
     } else {
-      kickerEl.innerHTML = '<b>' + pad(state.cat + 1) + '</b> / 35 &middot; thestocks.im';
+      kickerEl.innerHTML = '<b>' + pad(state.cat + 1) + '</b> / ' + CATS.length;
       titleEl.textContent = CATS[state.cat].name;
     }
     titleEl.classList.remove('wipe');
