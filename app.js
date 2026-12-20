@@ -338,15 +338,19 @@
     state.cur = -1;
     var q = state.q.trim().toLowerCase();
     var global = !!q || state.cat < 0;
+    /* a generated category page already ships every row in the markup, so a sort
+       or a filter must keep the whole list on screen: paging it down to one batch
+       made the rows look like they had vanished */
+    var bulk = !q && list.getAttribute('data-static') === '1';
     setCount(rows.length);
     empty.hidden = rows.length > 0;
     if (!rows.length) { sentinel.hidden = true; return; }
-    more(q, global);
+    more(q, global, bulk);
   }
 
-  function more(q, global) {
+  function more(q, global, bulk) {
     var frag = document.createDocumentFragment();
-    var end = Math.min(shown + PAGE, rows.length);
+    var end = bulk ? rows.length : Math.min(shown + PAGE, rows.length);
     for (var i = shown; i < end; i++) frag.appendChild(makeRow(rows[i], i - shown, q, global));
     list.appendChild(frag);
     shown = end;
@@ -358,7 +362,7 @@
     if (io) io.disconnect();
     if (shown < rows.length) {
       io = new IntersectionObserver(function (ents) {
-        if (ents[0].isIntersecting) { io.disconnect(); more(q, global); }
+        if (ents[0].isIntersecting) { io.disconnect(); more(q, global, bulk); }
       }, { rootMargin: '600px 0px' });
       io.observe(sentinel);
     }
