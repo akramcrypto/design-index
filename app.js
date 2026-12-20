@@ -331,11 +331,11 @@
   }
 
   function paint() {
-    if (!state.q.trim() && state.cat < 0) { landing(); return; }
+    if (!state.q.trim() && !(state.cat >= 0)) { landing(); return; }
     rows = compute();
     /* the landing view is the 54 category rows; if anything ever computes an
        empty list there, fall back to it instead of showing a blank page */
-    if (!rows.length && !state.q.trim() && state.cat < 0) { landing(); return; }
+    if (!rows.length && !state.q.trim() && !(state.cat >= 0)) { landing(); return; }
     shown = 0;
     list.textContent = '';
     state.cur = -1;
