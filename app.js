@@ -43,16 +43,122 @@
     })(start);
   }
 
-  /* ---------- search ---------- */
-  function score(s, q) {
-    var n = s.n.toLowerCase(), d = s.d.toLowerCase(), h = s.h;
-    if (n === q) return 1000;
-    if (n.indexOf(q) === 0) return 800;
-    var i = n.indexOf(q);
-    if (i > -1) return 600 - Math.min(i, 60);
-    if (h.indexOf(q) > -1) return 420 - Math.min(h.indexOf(q), 60);
-    if (d.indexOf(q) > -1) return 200 - Math.min(d.indexOf(q), 100);
-    return -1;
+  /* ---------- search: multi-word, typo tolerant, synonym aware ---------- */
+  var SYN = {
+    icon: ['icon'], icons: ['icon'], glyph: ['icon'], glyphs: ['icon'], iconography: ['icon'],
+    font: ['typography', 'font'], fonts: ['typography', 'font'], typeface: ['typography', 'font'],
+    typefaces: ['typography', 'font'], type: ['typography'], typography: ['typography'],
+    mockup: ['mockup'], mockups: ['mockup'], mock: ['mockup'],
+    gradient: ['gradient'], gradients: ['gradient'],
+    illustration: ['illustration'], illustrations: ['illustration'], drawing: ['illustration'],
+    drawings: ['illustration'], artwork: ['illustration'], vector: ['illustration'],
+    photo: ['photo', 'stock photos'], photos: ['photo', 'stock photos'], photography: ['photo', 'stock photos'],
+    picture: ['photo'], pictures: ['photo'], image: ['image'], images: ['image'],
+    video: ['video', 'stock videos'], videos: ['video', 'stock videos'], footage: ['video'],
+    color: ['color'], colors: ['color'], colour: ['color'], colours: ['color'],
+    palette: ['color', 'palette'], palettes: ['color', 'palette'], swatch: ['color'], swatches: ['color'],
+    ai: ['ai'], gpt: ['ai'], generated: ['ai', 'generator'], generator: ['generator'], generators: ['generator'],
+    free: ['free'], gratis: ['free'], libre: ['free'],
+    kit: ['kit', 'ui kits'], kits: ['kit', 'ui kits'], uikit: ['ui kits'], uikits: ['ui kits'],
+    wireframe: ['wireframe'], wireframes: ['wireframe'],
+    prototype: ['prototyping', 'prototype'], prototyping: ['prototyping', 'prototype'],
+    animation: ['animation'], animations: ['animation'], animated: ['animation'],
+    sound: ['sound'], audio: ['sound'], music: ['sound'], podcast: ['podcast'], podcasts: ['podcast'],
+    logo: ['logo'], logos: ['logo'], branding: ['logo', 'brand'],
+    inspiration: ['inspiration'], ideas: ['inspiration'],
+    design: ['design'], designer: ['design'], designers: ['design'],
+    tool: ['tool', 'tools'], tools: ['tool', 'tools'],
+    template: ['template'], templates: ['template'],
+    photo3d: ['3d'], three: ['3d'], '3d': ['3d'], render: ['3d'], renders: ['3d'],
+    avatar: ['avatar'], avatars: ['avatar'],
+    background: ['background'], backgrounds: ['background'],
+    remove: ['remove', 'removal'], removal: ['removal'],
+    accessibility: ['accessibility'], a11y: ['accessibility'],
+    job: ['job', 'job boards'], jobs: ['job', 'job boards'], hiring: ['job', 'job boards'],
+    handoff: ['handoff'], slack: ['collaboration'], collaboration: ['collaboration'],
+    notion: ['notion'], figma: ['figma'], plugin: ['figma', 'plugin'], plugins: ['figma', 'plugin'],
+    social: ['social'], instagram: ['instagram'], twitter: ['social'], linkedin: ['social'],
+    code: ['code'], coding: ['code'], developer: ['code'], dev: ['code'],
+    presentation: ['presentation'], presentations: ['presentation'], slide: ['presentation'], slides: ['presentation'],
+    copy: ['copy', 'copywriting'], text: ['text'], writing: ['copy', 'writing'],
+    placeholder: ['placeholder'], lorem: ['placeholder', 'lorem'],
+    ux: ['ux'], research: ['research'], testing: ['testing'],
+    wireframing: ['wireframe'], flowchart: ['user flow', 'flow'], flow: ['user flow', 'flow'],
+    product: ['product'], productivity: ['productivity'],
+    placeholdertext: ['placeholder'], ipsum: ['placeholder', 'lorem'],
+    monogram: ['monogram'], letter: ['letter'], lettering: ['lettering']
+  };
+
+  function lev(a, b, max) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > max) return max + 1;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= lb; j++) prev[j] = j;
+    for (i = 1; i <= la; i++) {
+      cur[0] = i;
+      var best = cur[0];
+      for (j = 1; j <= lb; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur.slice();
+    }
+    return prev[lb];
+  }
+
+  function wordScore(s, w) {
+    var best = 0, i, v, sc;
+    var vs = SYN[w] ? [w].concat(SYN[w]) : [w];
+    for (i = 0; i < vs.length; i++) {
+      v = vs[i];
+      if (s._n === v) sc = 1100;
+      else if (s._n.indexOf(v) === 0) sc = 950;
+      else if (s._n.indexOf(v) > -1) sc = 800;
+      else if (s._h.indexOf(v) > -1) sc = 520;
+      else if (s._cn.indexOf(v) > -1) sc = 460;
+      else if (s._d.indexOf(v) > -1) sc = 320;
+      else sc = 0;
+      if (sc > best) best = sc;
+    }
+    if (best) return best;
+    if (w.length >= 4) {
+      var maxd = w.length >= 7 ? 2 : 1, t, d;
+      for (i = 0; i < s._t.length; i++) {
+        t = s._t[i];
+        if (Math.abs(t.length - w.length) > maxd) continue;
+        d = lev(w, t, maxd);
+        if (d <= maxd) { sc = 240 - d * 60; if (sc > best) best = sc; }
+      }
+    }
+    return best;
+  }
+
+  function scoreQuery(s, words) {
+    var total = 0, i, sc;
+    for (i = 0; i < words.length; i++) {
+      sc = wordScore(s, words[i]);
+      if (!sc) return -1;
+      total += sc;
+    }
+    return total;
+  }
+
+  function buildIndex() {
+    for (var i = 0; i < SITES.length; i++) {
+      var s = SITES[i];
+      s._n = s.n.toLowerCase();
+      s._d = (s.d || '').toLowerCase();
+      s._h = s.h;
+      var cn = [];
+      for (var k = 0; k < s.c.length; k++) if (CATS[s.c[k]]) cn.push(catName(CATS[s.c[k]]).toLowerCase());
+      s._cn = cn.join(' ');
+      s._t = (s._n + ' ' + s._d + ' ' + s._h + ' ' + s._cn).split(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff]+/);
+      var tk = [];
+      for (var j = 0; j < s._t.length; j++) if (s._t[j].length > 1) tk.push(s._t[j]);
+      s._t = tk;
+    }
   }
 
   /* ---------- filtering ---------- */
@@ -60,9 +166,11 @@
     var q = state.q.trim().toLowerCase();
     var out = [], i, s;
     if (q) {
+      var words = q.split(/\s+/).filter(function (w) { return w.length > 0; });
+      state.words = words;
       for (i = 0; i < SITES.length; i++) {
         s = SITES[i];
-        var sc = score(s, q);
+        var sc = scoreQuery(s, words);
         if (sc > -1) { s._s = sc; out.push(s); }
       }
       out.sort(function (a, b) { return b._s - a._s || a.n.localeCompare(b.n); });
@@ -93,18 +201,34 @@
   /* ---------- rendering ---------- */
   function highlight(node, text, q) {
     if (!q) { node.textContent = text; return; }
-    var low = text.toLowerCase(), at = low.indexOf(q), from = 0;
-    if (at < 0) { node.textContent = text; return; }
-    while (at > -1) {
-      if (at > from) node.appendChild(document.createTextNode(text.slice(from, at)));
-      var m = el('mark'); m.textContent = text.slice(at, at + q.length);
+    var words = q.split(/\s+/).filter(function (w) { return w.length > 1; });
+    if (!words.length) { node.textContent = text; return; }
+    var low = text.toLowerCase(), ranges = [], i, at;
+    for (i = 0; i < words.length; i++) {
+      at = low.indexOf(words[i]);
+      while (at > -1) {
+        ranges.push([at, at + words[i].length]);
+        at = low.indexOf(words[i], at + words[i].length);
+      }
+    }
+    if (!ranges.length) { node.textContent = text; return; }
+    ranges.sort(function (a, b) { return a[0] - b[0]; });
+    var merged = [], cur = ranges[0];
+    for (i = 1; i < ranges.length; i++) {
+      if (ranges[i][0] <= cur[1]) { if (ranges[i][1] > cur[1]) cur[1] = ranges[i][1]; }
+      else { merged.push(cur); cur = ranges[i]; }
+    }
+    merged.push(cur);
+    var from = 0;
+    for (i = 0; i < merged.length; i++) {
+      if (merged[i][0] > from) node.appendChild(document.createTextNode(text.slice(from, merged[i][0])));
+      var m = el('mark');
+      m.textContent = text.slice(merged[i][0], merged[i][1]);
       node.appendChild(m);
-      from = at + q.length;
-      at = low.indexOf(q, from);
+      from = merged[i][1];
     }
     if (from < text.length) node.appendChild(document.createTextNode(text.slice(from)));
   }
-
 
   /* ---------- language ---------- */
   var I18N = {
@@ -112,7 +236,7 @@
       allResources: 'All resources', categories: 'Categories', categoriesLower: 'categories',
       everything: 'Everything', results: 'Results', sites: 'sites',
       indexKicker: 'INDEX', searchKicker: 'SEARCH',
-      empty: 'Nothing matches. Try a shorter word.',
+      empty: 'Nothing matches. Try a shorter word.', nearby: 'Closest',
       searchPlaceholder: 'Search every site',
       sortAz: 'A\u2013Z', sortNew: 'Newest', sortRank: 'Popular', shuffle: 'Shuffle', home: 'Home',
       priceAll: 'All', priceFree: 'Free', pricePaid: 'Paid',
@@ -133,7 +257,7 @@
       sites: '\u0645\u0648\u0642\u0639\u064b\u0627',
       indexKicker: '\u0641\u0647\u0631\u0633',
       searchKicker: '\u0628\u062d\u062b',
-      empty: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c. \u062c\u0631\u0651\u0628 \u0643\u0644\u0645\u0629 \u0623\u0642\u0635\u0631.',
+      empty: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c. \u062c\u0631\u0651\u0628 \u0643\u0644\u0645\u0629 \u0623\u0642\u0635\u0631.', nearby: '\u0627\u0644\u0623\u0642\u0631\u0628',
       searchPlaceholder: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
       sortAz: '\u0623\u2013\u064a', sortNew: '\u0627\u0644\u0623\u062d\u062f\u062b', sortRank: '\u0627\u0644\u0623\u0643\u062b\u0631 \u0634\u0639\u0628\u064a\u0629',
       shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a', home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
@@ -330,6 +454,43 @@
     bar.appendChild(note);
   }
 
+  /* when nothing matches, point at the nearest categories rather than a dead end */
+  function suggest() {
+    var words = (state.words || []).filter(function (w) { return w.length > 2; });
+    var ranked = [], i, j;
+    for (i = 0; i < CATS.length; i++) {
+      var nm = catName(CATS[i]).toLowerCase(), best = 0;
+      for (j = 0; j < words.length; j++) {
+        var w = words[j], at = nm.indexOf(w);
+        if (at > -1) best = Math.max(best, 100 - at);
+        else {
+          var d = lev(w, nm.split(/\s+/)[0], 2);
+          if (d <= 2) best = Math.max(best, 60 - d * 10);
+        }
+      }
+      if (best) ranked.push([best, i]);
+    }
+    ranked.sort(function (a, b) { return b[0] - a[0]; });
+    ranked = ranked.slice(0, 4);
+    empty.textContent = '';
+    var p = el('span'); p.textContent = t('empty') + ' ';
+    empty.appendChild(p);
+    if (ranked.length) {
+      var lab = el('span', 'empty-near'); lab.textContent = t('nearby') + ': ';
+      lab.style.color = 'var(--mute)';
+      empty.appendChild(lab);
+      ranked.forEach(function (r, k) {
+        if (k) empty.appendChild(document.createTextNode(' · '));
+        var b = el('button', 'empty-cat');
+        b.type = 'button';
+        b.dataset.cat = String(r[1]);
+        b.textContent = catName(CATS[r[1]]);
+        b.style.cssText = 'font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px';
+        empty.appendChild(b);
+      });
+    }
+  }
+
   function paint() {
     if (!state.q.trim() && !(state.cat >= 0)) { landing(); return; }
     rows = compute();
@@ -347,6 +508,7 @@
     var bulk = !q && list.getAttribute('data-static') === '1';
     setCount(rows.length);
     empty.hidden = rows.length > 0;
+    if (!rows.length && q) suggest();
     if (!rows.length) { sentinel.hidden = true; return; }
     more(q, global, bulk);
   }
@@ -596,6 +758,15 @@
   });
 
   document.addEventListener('click', function (e) {
+    var sbtn = e.target && e.target.closest ? e.target.closest('.empty-cat') : null;
+    if (!sbtn) return;
+    state.q = ''; input.value = '';
+    state.cat = parseInt(sbtn.dataset.cat, 10);
+    paintHead(); paint(); writeHash();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('.seg-b') : null;
     if (!b) return;
     if (b.dataset.price) {
@@ -752,6 +923,7 @@
       }
     }
     for (var i = 0; i < SITES.length; i++) SITES[i].h = domain(SITES[i].u).toLowerCase();
+    buildIndex();
 
     var frag = document.createDocumentFragment();
     var all = el('button', 'cat');
