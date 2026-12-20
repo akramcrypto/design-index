@@ -535,6 +535,17 @@ html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;us
   -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 input,textarea,select,[contenteditable="true"],[contenteditable=""]{
   -webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* ===== focus, scrollbars, narrow screens ===== */
+:root{color-scheme:dark}
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--acc); outline-offset:2px; border-radius:6px}
+.rail{scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.18) transparent}
+.rail::-webkit-scrollbar{width:8px;height:8px}
+.rail::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px}
+.rail::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
+@media (max-width:400px){ .ctl input,.top input{font-size:13px} }
 .cat[href*="c/stock-photos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><circle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/><path d=%22M4 17l5-5 4 4 3-3 4 4%22/></svg>")}
 .crow a[href*="c/stock-photos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><circle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/><path d=%22M4 17l5-5 4 4 3-3 4 4%22/></svg>")}
 .cat[href*="c/stock-videos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><path d=%22M10 9l5 3-5 3z%22/></svg>")}
