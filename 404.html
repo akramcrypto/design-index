@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | AKRAM / INDEX</title>
+<meta name="description" content="That page is not here. Search the index of design resources instead.">
+<meta property="og:title" content="Page not found | AKRAM / INDEX">
+<meta property="og:description" content="That page is not here. Search the index instead.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akramcrypto.github.io/design-index/">
+<meta property="og:image" content="https://akramcrypto.github.io/design-index/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://akramcrypto.github.io/design-index/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="jbmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js?v=20261220d"></script>
+<link rel="stylesheet" href="style.css?v=20261220l">
+
+<meta name="google-site-verification" content="6V3gQ--U8GFQ39H9Q6ry-WRy7DEXvVF8TSgAtjPo0Fw" />
+</head><body>
+<header class="top">
+  <a class="mark" href="./" aria-label="AKRAM / INDEX, home">
+    <span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span>
+  </a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="./" aria-label="Home">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
+    </a>
+  </div>
+</header>
+<main class="wrap" style="display:block">
+  <div class="main" style="padding:56px 32px">
+    <p class="kicker"><b>404</b> &middot; not found</p>
+    <h1 id="title" style="margin:10px 0 6px">This page is not here</h1>
+    <p style="color:var(--mute);max-width:52ch;line-height:1.6">The address may be mistyped, or the entry may have been removed from the index. Everything lives on the index page: 54 categories, searchable in one keystroke.</p>
+    <p style="margin-top:22px"><a class="home-btn" href="./" style="display:inline-flex;text-decoration:none">Back to the index</a></p>
+  </div>
+</main>
+<script>
+  var q = document.getElementById('q');
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var v = q.value.trim();
+    if (v) location.href = './#/search/' + encodeURIComponent(v);
+  });
+</script>
+</body>
+</html>
