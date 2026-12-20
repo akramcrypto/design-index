@@ -47,6 +47,88 @@ def share_tags(page):
 def esc(s):
     return html.escape(s or '', quote=True)
 
+
+def display_order(cats):
+    """Most Searched first, children right after their parent: the same order the app uses."""
+    order = [i for i, c in enumerate(cats) if c.get('parent') is None]
+    ms = next((i for i, c in enumerate(cats) if c['id'] == 'most-searched'), -1)
+    if ms > 0 and ms in order:
+        order.remove(ms)
+        order.insert(0, ms)
+    seq = []
+    for i in order:
+        seq.append(i)
+        seq.extend(j for j, c in enumerate(cats) if c.get('parent') == i)
+    return seq
+
+
+CROW = ('<li class="crow"><a href="./c/%s/"><span class="crow-n">%02d</span>'
+        '<span class="crow-t">%s</span><span class="crow-c">%s</span>'
+        '<span class="crow-s" dir="ltr">%s</span>'
+        '<svg class="arw" viewBox="0 0 12 12"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a></li>')
+
+
+def root_rows(cats, sites, members, seq):
+    out = []
+    for pos, i in enumerate(seq):
+        c = cats[i]
+        mem = members.get(i, [])
+        sample = '  \u00b7  '.join(sites[j]['n'] for j in mem[:3])
+        out.append(CROW % (c['id'], pos + 1, esc(c['name']), f"{c['n']:,}", esc(sample)))
+    return '\n'.join(out)
+
+
+def write_404(root_html):
+    """A real page, not a dead end: same head, same header, a search that works."""
+    head = root_html[:root_html.index('</head>') + 7]
+    head = head.replace('<title>Index \u00b7 design resources</title>',
+                        '<title>Page not found | AKRAM / INDEX</title>')
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="That page is not here. Search the index of design resources instead.">',
+                  head, count=1)
+    head = re.sub(r'<meta property="og:title" content="[^"]*">',
+                  '<meta property="og:title" content="Page not found | AKRAM / INDEX">', head, count=1)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">',
+                  '<meta property="og:description" content="That page is not here. Search the index instead.">',
+                  head, count=1)
+    head = re.sub(r'<link rel="canonical"[^>]*>', '', head)
+    body = """<body>
+<header class="top">
+  <a class="mark" href="./" aria-label="AKRAM / INDEX, home">
+    <span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span>
+  </a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="./" aria-label="Home">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
+    </a>
+  </div>
+</header>
+<main class="wrap" style="display:block">
+  <div class="main" style="padding:56px 32px">
+    <p class="kicker"><b>404</b> &middot; not found</p>
+    <h1 id="title" style="margin:10px 0 6px">This page is not here</h1>
+    <p style="color:var(--mute);max-width:52ch;line-height:1.6">The address may be mistyped, or the entry may have been removed from the index. Everything lives on the index page: 54 categories, searchable in one keystroke.</p>
+    <p style="margin-top:22px"><a class="home-btn" href="./" style="display:inline-flex;text-decoration:none">Back to the index</a></p>
+  </div>
+</main>
+<script>
+  var q = document.getElementById('q');
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var v = q.value.trim();
+    if (v) location.href = './#/search/' + encodeURIComponent(v);
+  });
+</script>
+</body>
+</html>
+"""
+    (ROOT / '404.html').write_text(head + body, encoding='utf-8')
+
+
 def main():
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
@@ -62,6 +144,8 @@ def main():
     def row(i):
         s = sites[i]
         dom = (s['u'].split('//')[-1]).split('/')[0]
+        if dom.startswith('www.'):
+            dom = dom[4:]
         return ('<li class="row in"><a href="%s" rel="noopener" target="_blank">'
                 '<span class="row-n">%s</span><span class="row-d">%s</span>'
                 '<span class="row-u">%s</span></a></li>') % (esc(s['u']), esc(s['n']), esc(s['d']), esc(dom))
@@ -144,8 +228,20 @@ def main():
     root = re.sub(r'(<span id="foot-n">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(sites):,}" + m.group(2), root, count=1)
     root = re.sub(r'(<span id="foot-c">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(cats):,}" + m.group(2), root, count=1)
     root = share_tags(root)
+    # the served markup carries the same rows, rail and counts as the category pages
+    seq = display_order(cats)
+    root = re.sub(r'(<ol class="list" id="list"[^>]*>).*?(</ol>)',
+                  lambda m: m.group(1) + '\n' + root_rows(cats, sites, members, seq) + '\n' + m.group(2),
+                  root, count=1, flags=re.S)
+    root = re.sub(r'<nav class="rail"[^>]*>.*?</nav>',
+                  '<nav class="rail" id="rail" aria-label="Categories">\n' + sidebar(None, './') + '\n</nav>',
+                  root, count=1, flags=re.S)
+    root = re.sub(r'(<p class="kicker" id="kicker">).*?(</p>)',
+                  lambda m: m.group(1) + '<b>INDEX</b> &middot; %d categories' % len(cats) + m.group(2),
+                  root, count=1, flags=re.S)
     if root != tpl:
         (ROOT / 'index.html').write_text(root, encoding='utf-8')
+    write_404(root)
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm.append('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (BASE, today))
