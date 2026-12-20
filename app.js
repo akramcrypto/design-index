@@ -114,7 +114,7 @@
       indexKicker: 'INDEX', searchKicker: 'SEARCH',
       empty: 'Nothing matches. Try a shorter word.',
       searchPlaceholder: 'Search every site',
-      sortAz: 'A\u2013Z', sortNew: 'Newest', sortRank: 'Popular', shuffle: 'Shuffle',
+      sortAz: 'A\u2013Z', sortNew: 'Newest', sortRank: 'Popular', shuffle: 'Shuffle', home: 'Home',
       priceAll: 'All', priceFree: 'Free', pricePaid: 'Paid',
       priceNote: 'Pricing checked on these 250 sites only. {u} of them are unconfirmed.',
       skip: 'Skip to results',
@@ -136,7 +136,7 @@
       empty: '\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c. \u062c\u0631\u0651\u0628 \u0643\u0644\u0645\u0629 \u0623\u0642\u0635\u0631.',
       searchPlaceholder: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
       sortAz: '\u0623\u2013\u064a', sortNew: '\u0627\u0644\u0623\u062d\u062f\u062b', sortRank: '\u0627\u0644\u0623\u0643\u062b\u0631 \u0634\u0639\u0628\u064a\u0629',
-      shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a',
+      shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a', home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
       priceAll: '\u0627\u0644\u0643\u0644', priceFree: '\u0645\u062c\u0627\u0646\u064a', pricePaid: '\u0645\u062f\u0641\u0648\u0639',
       priceNote: '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u062a\u062d\u0642\u0642\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0640 250 \u0645\u0648\u0642\u0639\u064b\u0627 \u0641\u0642\u0637. \u0645\u0646\u0647\u0627 {u} \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629.',
       skip: '\u062a\u062e\u0637\u0651 \u0625\u0644\u0649 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
@@ -213,6 +213,8 @@
     input.setAttribute('aria-label', t('searchAria'));
 
     $('#lang').setAttribute('aria-label', t('langLabel'));
+    var hb = document.querySelector('.home-btn');
+    if (hb) { var hl = t('home'); hb.setAttribute('aria-label', hl); hb.querySelector('span').textContent = hl; }
     $('#lang').setAttribute('title', t('langLabel'));
     var seg = document.querySelector('.seg'); if (seg) seg.setAttribute('aria-label', t('sortAria'));
     var nav = document.querySelector('.rail'); if (nav) nav.setAttribute('aria-label', t('navAria'));
@@ -655,6 +657,20 @@
      same code works at / and at /c/<slug>/ without hardcoding a prefix. */
   var _scriptEl = document.querySelector('script[src*="app.js"]');
   var DATA_BASE = _scriptEl ? _scriptEl.getAttribute('src').replace(/app\.js(\?.*)?$/, '') : '';
+
+  /* header home button: lands on the site root, never on a hash route */
+  (function homeButton(){
+    var ctl = document.querySelector('.ctl');
+    if (!ctl || document.querySelector('.home-btn')) return;
+    var a = document.createElement('a');
+    a.className = 'home-btn';
+    a.href = DATA_BASE || './';
+    a.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span></span>';
+    var lab = t('home');
+    a.setAttribute('aria-label', lab);
+    a.querySelector('span').textContent = lab;
+    ctl.insertBefore(a, ctl.firstChild);
+  })();
   function loadSites() {
     var fixed = _srcMeta && _srcMeta.getAttribute('content');
     if (fixed && !/^https?:/.test(fixed)) { fixed = DATA_BASE + fixed.replace(/^\.\//, ''); }
