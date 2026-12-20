@@ -564,6 +564,9 @@
   list.addEventListener('click', function (e) {
     var a = e.target.closest('.crow a');
     if (!a) return;
+    /* statically generated rows are real links with no data index: let the
+       browser follow the href instead of swallowing the click */
+    if (a.dataset.cat === undefined) return;
     e.preventDefault();
     state.cat = parseInt(a.dataset.cat, 10);
     state.q = ''; input.value = '';
