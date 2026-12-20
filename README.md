@@ -1,34 +1,37 @@
 # AKRAM / INDEX
 
-A working index of **8,933 sites across 38 categories**: stock photos, icons, type, code, AI tools and more.
+The internet, indexed. A curated index of **8,933 websites, tools and creative resources** across **38 categories**.
 
 Live: https://akramcrypto.github.io/design-index/
 
 By akram.
 
-## What it does
+## What is here
 
-- 38 categories in the left rail, each with its real count
-- search across every site from any page (`/` focuses the field)
-- `A–Z` / `Newest` sort, shuffle for a random pick
-- arrow keys move through results, Enter opens
-- shareable links per category and per search
+- **Explore** — editorial home: hero search, recently added, categories, collections, random discovery.
+- **Categories** — 38 shelves, every count computed from the data.
+- **Search** — `⌘K` / `Ctrl K` or `/` opens the palette; type, arrow keys move, `↵` opens the site, `⌥↵` opens details. Full results page with category filters and sort.
+- **Favorites** — saved in this browser (localStorage), never synced to an account.
+- **Collections** — eight groups built from real categories for a job rather than a folder.
+- **Details** — every resource has a drawer with its description, domain, categories, date and related entries, at a shareable `#/r/<id>` link.
 
-## Files
+Recently added only lists the 4,973 entries that carry a date; the rest have none in the source and are listed alphabetically.
+
+## Stack
+
+Static, no framework, no build step, no dependencies. GitHub Pages from `main` / root.
 
 | file | what |
 | --- | --- |
-| `index.html` | the page |
-| `style.css` | all styling |
-| `app.js` | filtering, search, routing, rendering |
-| `sites.json` | the data: 38 categories, 8,933 sites |
+| `index.html` | shell, nav, palette and drawer containers |
+| `style.css` | the design system and every component |
+| `app.js` | index, search, routing, rendering, favorites |
+| `sites.json` | the data: 38 categories, 8,933 resources |
 | `og.png` | social card |
-| `*.woff2` | Bricolage Grotesque + JetBrains Mono (SIL OFL) |
-
-No build step, no dependencies. `sites.json` is read once and filtered in the browser.
+| `geist*.woff2` | Geist and Geist Mono, self-hosted |
 
 ## Data
 
-Every name, URL and description comes from a list that was actually read: the library behind thestocks.im (5,341 sites, 35 categories, read 20 Dec 2026) plus 3,592 sites added from public curated awesome-lists on GitHub (design, icons, fonts, illustration, stock, accessibility, UI kits, AI tools). Each added link was requested and confirmed to resolve before it was kept; dead links were dropped.
+Entries were collected from thestocks.im's library and from public curated lists that were actually fetched, then deduplicated by site and HTTP-checked one by one; links that did not resolve were dropped rather than shipped. Names and descriptions are the sources' own words. Counts in the UI are always computed from `sites.json`, never hardcoded.
 
-Deduplication is by site: one entry per domain, and one per project on multi-project hosts (a GitHub repo, a Figma community file). Names and descriptions are the source's own words; nothing was written to fill space. Tracking parameters were stripped from outbound links.
+To rebuild the counts after editing `sites.json`, no build step is needed: reload the page.
