@@ -468,6 +468,12 @@ kbd{color:#8A90A0; border-color:rgba(255,255,255,.12)}
 
 /* ===== dark mobile ===== */
 @media (max-width:940px){
+  /* the category strip is gone: navigation goes through the rows in the content */
+  .rail{display:none !important}
+  .wrap{grid-template-columns:1fr}
+  .main{border-radius:16px}
+}
+@media (max-width:940px){
   .rail{
     top:calc(var(--top) + 10px); height:auto; padding:8px; border-radius:14px;
     background:rgba(20,21,25,.9);
@@ -501,6 +507,27 @@ kbd{color:#8A90A0; border-color:rgba(255,255,255,.12)}
   .crow a::before{width:28px; height:28px; border-radius:8px; background-size:14px 14px}
   .crow-t{font-size:1.05rem}
   .cat::before{width:20px; height:20px; border-radius:6px; background-size:12px 12px}
+}
+
+/* ===== header home button ===== */
+.ctl .home-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+  color:var(--ink);font:inherit;font-size:13px;font-weight:600;letter-spacing:.01em;
+  text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.ctl .home-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.ctl .home-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}
+.ctl .home-btn:active{transform:translateY(1px)}
+@media (max-width:760px){
+  .ctl .home-btn{height:32px;padding:0 10px;gap:6px;font-size:12.5px}
+  .ctl .home-btn svg{width:14px;height:14px}
+  #lang{padding:0 8px;font-size:12.5px}
+  .brand{font-size:15px}
+  #q{min-width:0}
+}
+@media (max-width:400px){
+  .ctl .home-btn{padding:0;width:32px;justify-content:center}
+  .ctl .home-btn span{display:none}
 }
 .cat[href*="c/stock-photos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><circle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/><path d=%22M4 17l5-5 4 4 3-3 4 4%22/></svg>")}
 .crow a[href*="c/stock-photos/"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23C6C9D2%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27><rect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%223%22/><circle cx=%228.5%22 cy=%229.5%22 r=%221.5%22/><path d=%22M4 17l5-5 4 4 3-3 4 4%22/></svg>")}
