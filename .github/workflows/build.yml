@@ -26,12 +26,12 @@ jobs:
         with:
           python-version: '3.x'
       - name: Generate category pages and sitemap
-        run: python3 tools/build.py
+        run: python3 tools/build_static.py
       - name: Commit the regenerated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A c sitemap.xml
+          git add -A c sitemap.xml index.html
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0
