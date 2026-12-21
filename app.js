@@ -820,15 +820,6 @@
     list.focus();
   });
 
-  $('#shuffle').addEventListener('click', function () {
-    whenData(function () { openRandom(); });
-  });
-  function openRandom() {
-    var pool = compute();
-    if (!pool.length) return;
-    var s = pool[Math.floor(Math.random() * pool.length)];
-    window.open(s.u, '_blank', 'noopener');
-  }
 
   window.addEventListener('hashchange', function () {
     quiet = true;
