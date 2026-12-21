@@ -300,7 +300,7 @@ NEWS_ITEM = ('<li class="ncard"><a class="ncard-a" href="%s" target="_blank" rel
              '<span class="nbody">'
              '<span class="nhead">%s</span>'
              '<span class="nmeta"><span class="nsrc">%s</span><span class="ntime" data-ts="__TS__">%s</span></span>'
-             '<span class="nopen">Read on %s</span>'
+             '<span class="nopen" data-src="%s">Read on %s</span>'
              '</span></a></li>')
 
 
@@ -373,7 +373,7 @@ def build_news_page(tpl):
             label = d.strftime('%A, %d %B %Y')
         except Exception:
             pass
-        body.append('<h2 class="nday">%s</h2>' % esc(label))
+        body.append('<h2 class="nday" data-day="%s">%s</h2>' % (esc(day), esc(label)))
         body.append('<ul class="ncards">')
         for it in days[day]:
             when = ''
@@ -383,7 +383,7 @@ def build_news_page(tpl):
                 pass
             body.append(NEWS_ITEM.replace('__TS__', str(int(it.get('ts') or 0))) % (
                 esc(it['u']), _thumb(it.get('i', ''), it['s']),
-                esc(it['t']), esc(it['s']), when, esc(it['s'])))
+                esc(it['t']), esc(it['s']), when, esc(it['s']), esc(it['s'])))
         body.append('</ul>')
 
     sources = ', '.join(sorted({it['s'] for it in items}))
@@ -393,15 +393,25 @@ def build_news_page(tpl):
   <a class="mark" href="../" aria-label="AKRAM / INDEX, home">
     <span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span>
   </a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+    <kbd id="hint">/</kbd>
+  </div>
   <div class="ctl">
     <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
+    <button class="shuffle" id="shuffle" type="button" title="Open a random site" aria-label="Open a random site">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h3l6 8h3M2 12h3l2.2-3M11 1.5L14 4l-3 2.5M11 9.5L14 12l-3 2.5"/></svg>
+      <span>Shuffle</span>
+    </button>
   </div>
 </header>
 <main class="wrap" style="display:block">
   <div class="main nmain" style="padding:40px 32px 64px">
-    <p class="kicker"><b>NEWS</b> &middot; technology and AI</p>
+    <p class="kicker" id="nkick"><b>NEWS</b> &middot; technology and AI</p>
     <h1 id="title" style="margin:10px 0 8px">Latest stories</h1>
-    <p class="nmeta">__TOTAL__ stories &middot; updated __UPDATED__</p>
+    <p class="nmeta"><span id="ncount" data-n="__TOTAL__">__TOTAL__ stories</span> &middot; <span id="nupdl">updated</span> __UPDATED__</p>
     <p class="nmeta">__SOURCES__</p>
 __BODY__
     <p class="nmore-wrap"><button class="nmore" id="nmore" type="button">Load more stories</button></p>
@@ -410,6 +420,101 @@ __BODY__
     </footer>
   </div>
 </main>
+<script>
+(function () {
+  var KEY = 'idx-lang';
+  var I18N = {
+    en: { latest: 'Latest stories', kicker: 'NEWS \u00b7 technology and AI',
+          stories: function (n) { return n + ' stories'; }, updated: 'updated',
+          read: 'Read on ', more: 'Load more stories', loading: 'Loading...',
+          failed: 'Could not load more', search: 'Search every site',
+          home: 'Home', shuffle: 'Shuffle', langLabel: 'Switch language',
+          title: 'News \u00b7 technology and AI | AKRAM / INDEX' },
+    ar: { latest: '\u0623\u062d\u062f\u062b \u0627\u0644\u0623\u062e\u0628\u0627\u0631',
+          kicker: '\u0623\u062e\u0628\u0627\u0631 \u00b7 \u0627\u0644\u062a\u0642\u0646\u064a\u0629 \u0648\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
+          stories: function (n) { return n + ' \u062e\u0628\u0631\u064b\u0627'; },
+          updated: '\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b',
+          read: '\u0627\u0642\u0631\u0623 \u0639\u0644\u0649 ',
+          more: '\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0632\u064a\u062f',
+          loading: '\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u0645\u064a\u0644...',
+          failed: '\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0632\u064a\u062f',
+          search: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
+          home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
+          shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a',
+          langLabel: '\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629',
+          title: '\u0623\u062d\u062f\u062b \u0627\u0644\u0623\u062e\u0628\u0627\u0631 | AKRAM / INDEX' }
+  };
+  var lang = 'en';
+  function t(k) { return I18N[lang][k]; }
+  function dayLabel(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    try {
+      return d.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-GB',
+        { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    } catch (e) { return iso; }
+  }
+  function apply() {
+    var d = document.documentElement;
+    d.setAttribute('lang', lang);
+    d.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    var lb = document.getElementById('lang');
+    lb.textContent = lang === 'ar' ? 'EN' : 'AR';
+    lb.setAttribute('aria-label', t('langLabel'));
+    lb.setAttribute('title', t('langLabel'));
+    document.title = t('title');
+    var kick = document.getElementById('nkick'); if (kick) kick.textContent = t('kicker');
+    var h1 = document.getElementById('title'); if (h1) h1.textContent = t('latest');
+    var cnt = document.getElementById('ncount');
+    if (cnt) cnt.textContent = t('stories')(cnt.getAttribute('data-n') || '');
+    var upd = document.getElementById('nupdl'); if (upd) upd.textContent = t('updated');
+    var q = document.getElementById('q');
+    if (q) { q.placeholder = t('search'); q.setAttribute('aria-label', t('search')); }
+    var hb = document.querySelector('.home-btn span'); if (hb) hb.textContent = t('home');
+    var shb = document.querySelector('.shuffle span'); if (shb) shb.textContent = t('shuffle');
+    var more = document.getElementById('nmore');
+    if (more && !more.disabled) more.textContent = t('more');
+    Array.prototype.forEach.call(document.querySelectorAll('.nopen[data-src]'), function (e) {
+      e.textContent = t('read') + e.getAttribute('data-src');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.nday[data-day]'), function (e) {
+      e.textContent = dayLabel(e.getAttribute('data-day'));
+    });
+  }
+  try { var saved = localStorage.getItem(KEY); if (saved === 'ar') lang = 'ar'; } catch (e) {}
+  window.NEWS = { t: t, dayLabel: dayLabel, lang: function () { return lang; }, apply: apply };
+  apply();
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    apply();
+  });
+
+  // search lives on the index; from here a query opens the index on its results
+  var q = document.getElementById('q');
+  function go() {
+    var v = q.value.trim();
+    if (v) location.href = '../#/search/' + encodeURIComponent(v);
+  }
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+
+  // shuffle reads the index only when it is asked for
+  document.getElementById('shuffle').addEventListener('click', function () {
+    var meta = document.querySelector('meta[name="sites-src"]');
+    var src = (meta && meta.getAttribute('content')) || 'sites.json';
+    fetch('../' + src).then(function (r) { return r.json(); }).then(function (d) {
+      var sites = d.sites || [];
+      var pick = sites[Math.floor(Math.random() * sites.length)];
+      if (pick && pick.u) window.open(pick.u, '_blank', 'noopener');
+      else location.href = '../';
+    }).catch(function () { location.href = '../'; });
+  });
+})();
+</script>
 <script>
 (function () {
   var PAGE = 30, shown = __FIRST__, items = null, btn = document.getElementById('nmore');
@@ -437,7 +542,7 @@ __BODY__
     return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
       '<span class="nbody"><span class="nhead">' + esc(it.t) + '</span>' +
       '<span class="nmeta"><span class="nsrc">' + esc(it.s) + '</span><span class="ntime">' + when + '</span></span>' +
-      '<span class="nopen">Read on ' + esc(it.s) + '</span></span></a></li>';
+      '<span class="nopen" data-src="' + esc(it.s) + '">' + NEWS.t('read') + esc(it.s) + '</span></span></a></li>';
   }
   function render() {
     var next = items.slice(shown, shown + PAGE);
@@ -446,7 +551,7 @@ __BODY__
     var currentDay = heads.length ? heads[heads.length - 1].textContent : null;
     var ul = null;
     next.forEach(function (it) {
-      var dl = dayLabel(it.ts);
+      var dl = NEWS.dayLabel(new Date(it.ts * 1000).toISOString().slice(0, 10));
       if (dl !== currentDay) {
         var h = document.createElement('h2'); h.className = 'nday'; h.textContent = dl;
         frag.appendChild(h);
@@ -469,13 +574,13 @@ __BODY__
     if (shown >= items.length && btn.parentNode) btn.parentNode.removeChild(btn);
   }
   btn.addEventListener('click', function () {
-    btn.disabled = true; btn.textContent = 'Loading...';
-    if (items) { btn.disabled = false; btn.textContent = 'Load more stories'; render(); return; }
+    btn.disabled = true; btn.textContent = NEWS.t('loading');
+    if (items) { btn.disabled = false; btn.textContent = NEWS.t('more'); render(); return; }
     fetch('../news.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
       items = d.items || [];
-      btn.disabled = false; btn.textContent = 'Load more stories';
+      btn.disabled = false; btn.textContent = NEWS.t('more');
       render();
-    }).catch(function () { btn.disabled = false; btn.textContent = 'Could not load more'; });
+    }).catch(function () { btn.disabled = false; btn.textContent = NEWS.t('failed'); });
   });
 })();
 </script>
