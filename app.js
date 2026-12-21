@@ -1033,6 +1033,9 @@
     /* a generated page needs nothing from the index to show its rows: the fetch
        starts on the first interaction that actually uses it (search, sort, price,
        shuffle, language), so the first paint never waits on 1.2 MB */
+    /* ...except a search link: arriving on #/search/<q> from another page is the
+       visitor asking for results, so the index loads at once and the route applies */
+    if (/^#\/?search\//.test(location.hash || '')) { warm(); return; }
 
   })();
 
