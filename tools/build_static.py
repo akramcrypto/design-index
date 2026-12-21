@@ -19,6 +19,13 @@ def read_data_name():
             return name
     return 'sites.json'
 
+def css_version():
+    p = ROOT / 'style.css'
+    if not p.exists():
+        return ''
+    return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
+
+
 def app_version():
     p = ROOT / 'app.js'
     if not p.exists():
@@ -135,6 +142,7 @@ def main():
     cats, sites = data['categories'], data['sites']
     tpl = (ROOT / 'index.html').read_text(encoding='utf-8')
     ver = app_version()
+    cssver = css_version()
 
     members = {}
     for i, s in enumerate(sites):
@@ -198,8 +206,9 @@ def main():
         page = page.replace('</head>',
                             '<link rel="canonical" href="%s">\n'
                             '<script type="application/ld+json">%s</script>\n</head>' % (url, ld), 1)
-        # relative assets, no version query on app.js (the generator owns the version)
-        page = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js', page)
+        # relative assets, versioned from their own bytes so a deploy lands everywhere at once
+        page = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, page)
+        page = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, page)
         for a in ['style.css', 'app.js', 'theme.js', 'favicon.svg', 'bricolage-latin.woff2',
                   'bricolage-latin-ext.woff2', 'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
                   'plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'og.png']:
@@ -227,6 +236,8 @@ def main():
     root = re.sub(r'(<span id="num">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(sites):,}" + m.group(2), root, count=1)
     root = re.sub(r'(<span id="foot-n">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(sites):,}" + m.group(2), root, count=1)
     root = re.sub(r'(<span id="foot-c">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(cats):,}" + m.group(2), root, count=1)
+    root = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, root)
+    root = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, root)
     root = share_tags(root)
     # the served markup carries the same rows, rail and counts as the category pages
     seq = display_order(cats)
