@@ -312,8 +312,9 @@ def _thumb(img, source, logos=None):
                 'onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>') % esc(img)
     logo = (logos or {}).get(source)
     if logo:
+        px = min(64, int(logo.get('px') or 64))
         return ('<span class="nthumb nthumb-ph"><img class="nlogo-img" src="../assets/logos/%s" '
-                'alt="" width="64" height="64" loading="lazy" decoding="async"></span>') % esc(logo)
+                'alt="" width="%d" height="%d" loading="lazy" decoding="async"></span>') % (esc(logo['f']), px, px)
     return '<span class="nthumb nthumb-ph" aria-hidden="true"></span>'
 
 
@@ -322,8 +323,8 @@ NLOGO = '<svg class="nlogo" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" 
 
 NMORE_CSS = (
     '.nmeta #ncount,.nmeta #nupdl{white-space:nowrap}'
-    '.nthumb-ph .nlogo-img{width:64px;height:64px;object-fit:contain;display:block}'
-    '@media (max-width:640px){.nthumb-ph .nlogo-img{width:54px;height:54px}}'
+    '.nthumb-ph .nlogo-img{max-width:64px;max-height:64px;object-fit:contain;display:block}'
+    '@media (max-width:640px){.nthumb-ph .nlogo-img{max-width:56px;max-height:56px}}'
     '.nthumb-ph .nlogo{width:72px;height:72px;display:block;opacity:.94}'
     '@media (max-width:640px){.nthumb-ph .nlogo{width:58px;height:58px}}'
     '.nmore-wrap{margin:28px 0 0;text-align:center}.nmore{font:inherit;font-size:.9rem;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--hair);border-radius:999px;padding:11px 22px;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease)}.nmore:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}.nmore[disabled]{opacity:.6;cursor:default}'
@@ -539,7 +540,7 @@ __BODY__
     var img = it.i
       ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'
       : (LOGOS[it.s]
-          ? '<span class="nthumb nthumb-ph"><img class="nlogo-img" src="../assets/logos/' + esc(LOGOS[it.s]) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></span>'
+          ? '<span class="nthumb nthumb-ph"><img class="nlogo-img" src="../assets/logos/' + esc(LOGOS[it.s].f) + '" alt="" width="' + Math.min(64, LOGOS[it.s].px) + '" height="' + Math.min(64, LOGOS[it.s].px) + '" loading="lazy" decoding="async"></span>'
           : '<span class="nthumb nthumb-ph" aria-hidden="true"></span>');
     var when = it.ts ? localHM(it.ts) : '';
     return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
@@ -623,6 +624,7 @@ LOGO_CANDIDATES = [
     ('MIT Technology Review', 'mit-technology-review',
      ['https://www.technologyreview.com/static/media/favicon.1cfcdb44759a0f93ddf5feb5405dd4cc.ico']),
     ('Wired', 'wired', ['https://www.wired.com/apple-touch-icon.png',
+                        'https://www.wired.com/apple-touch-icon-precomposed.png',
                         'https://www.wired.com/verso/static/wired-us/assets/favicon.ico']),
     ('Engadget', 'engadget', ['https://www.engadget.com/img/engadget-favicon.png',
                               'https://www.engadget.com/apple-touch-icon.png']),
@@ -638,7 +640,8 @@ LOGO_CANDIDATES = [
     ('web.dev', 'web-dev', ['https://www.gstatic.com/devrel-devsite/prod/v44f2b410b630921124fa07b0778c464f7712d8f06e1bd27c873fa41e09eb5079/web/images/touchicon-180.png']),
     ('A List Apart', 'a-list-apart',
      ['https://alistapart.com/wp-content/uploads/2019/03/cropped-icon_navigation-laurel-512.jpg',
-      'https://alistapart.com/apple-touch-icon.png']),
+      'https://alistapart.com/apple-touch-icon.png']),  # the laurel is their mark; the
+                                                         # apple-touch-icon is a blank plate
 ]
 
 
@@ -653,18 +656,45 @@ def logo_manifest():
         return {}
 
 
+def logo_ok(path):
+    """A stored logo is usable when it is big enough and actually shows something."""
+    try:
+        from PIL import Image
+        im = Image.open(path)
+        im.load()
+    except Exception:
+        return False
+    if min(im.size) < 24:
+        return False
+    flat = im.convert('RGBA').resize((16, 16))
+    px = [q for q in flat.getdata() if q[3] > 8]
+    if not px:
+        return False
+    return max(max(q[i] for q in px) - min(q[i] for q in px) for i in range(3)) >= 24
+
+
 def fetch_logos():
     from PIL import Image
     import io, urllib.request
     out = ROOT / 'assets' / 'logos'
     out.mkdir(parents=True, exist_ok=True)
+    # an older manifest stored bare file names; those logos were sized by guesswork,
+    # so a format change is the cue to fetch the set again rather than trust them
+    old_manifest = logo_manifest()
+    if old_manifest and any(not isinstance(v, dict) for v in old_manifest.values()):
+        for stale in out.glob('*.png'):
+            stale.unlink()
+        print('logo manifest changed shape, fetching the set again')
     manifest, missed = {}, []
     for name, slug, urls in LOGO_CANDIDATES:
         dest = out / (slug + '.png')
-        if dest.exists():
-            manifest[name] = dest.name
+        if dest.exists() and logo_ok(dest):
+            manifest[name] = {'f': dest.name, 'px': min(LOGO_BOX, min(Image.open(dest).size))}
             print('%-22s cached' % name)
             continue
+        if dest.exists():
+            print('%-22s stored file is unusable, fetching again' % name)
+            dest.unlink()
         for url in urls:
             try:
                 req = urllib.request.Request(url, headers={'User-Agent': LOGO_UA})
@@ -672,15 +702,23 @@ def fetch_logos():
                     raw = r.read()
                 im = Image.open(io.BytesIO(raw))
                 im.load()
+                if min(im.size) < 24:
+                    raise ValueError('too small (%dx%d)' % im.size)
+                flat = im.convert('RGBA').resize((16, 16))
+                px = [q for q in flat.getdata() if q[3] > 8]
+                if not px or max(max(q[i] for q in px) - min(q[i] for q in px) for i in range(3)) < 24:
+                    raise ValueError('empty plate, nothing drawn')
                 im = im.convert('RGBA')
                 w, h = im.size
-                scale = min(LOGO_BOX / float(w), LOGO_BOX / float(h))
+                # never upscale: a 32px icon stays 32px and stays sharp on the card
+                side = min(LOGO_BOX, min(w, h))
+                scale = side / float(min(w, h))
                 im = im.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.LANCZOS)
-                canvas = Image.new('RGBA', (LOGO_BOX, LOGO_BOX), (0, 0, 0, 0))
-                canvas.paste(im, ((LOGO_BOX - im.width) // 2, (LOGO_BOX - im.height) // 2), im)
+                canvas = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+                canvas.paste(im, ((side - im.width) // 2, (side - im.height) // 2), im)
                 canvas.save(dest, 'PNG', optimize=True)
-                manifest[name] = dest.name
-                print('%-22s %s' % (name, url))
+                manifest[name] = {'f': dest.name, 'px': side}
+                print('%-22s %-4s %s' % (name, '%dpx' % side, url))
                 break
             except Exception as exc:
                 print('%-22s %s -> %s' % (name, url, exc))
