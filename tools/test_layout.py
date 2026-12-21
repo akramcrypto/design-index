@@ -191,6 +191,28 @@ def main():
             print('FAIL typed search after the index boot  field %r, %s rows' % (typed, found))
         else:
             print('ok   typed search after the index boot  field %r, %d rows' % (typed, found))
+
+        # the saved list's star and details have to be styled like the row ones,
+        # not fall back to the browser's default button
+        tab.cmd('Page.navigate', url=base + '?cb=%d' % time.time())
+        time.sleep(1.4)
+        tab.evaluate("localStorage.setItem('idx-saved', JSON.stringify([{u:'https://alistapart.com/',n:'A List Apart',d:'',c:'',s:''}])); 1")
+        tab.cmd('Page.navigate', url=base + 'saved/?cb=%d' % time.time())
+        time.sleep(1.8)
+        ctl = tab.evaluate("(function(){var b=document.querySelector('.sv-x .row-fav');if(!b)return null;"
+                           "var r=b.getBoundingClientRect();var s=getComputedStyle(b);var g=b.querySelector('svg');"
+                           "return JSON.stringify({w:Math.round(r.width),bg:s.backgroundColor,"
+                           "svg:g?Math.round(g.getBoundingClientRect().width):0})})()")
+        rows += 1
+        good = False
+        if ctl:
+            c = json.loads(ctl)
+            good = c['w'] >= 28 and c['svg'] >= 12 and c['bg'] in ('rgba(0, 0, 0, 0)', 'transparent')
+        if good:
+            print('ok   saved page controls are styled  %s' % ctl)
+        else:
+            fails += 1
+            print('FAIL saved page controls are unstyled  %s' % ctl)
     finally:
         proc.terminate()
 
