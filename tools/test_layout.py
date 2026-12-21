@@ -36,8 +36,11 @@ MEASURE = r"""
     lang: !!document.querySelector('#lang'),
     search: !!document.querySelector('#q')
   };
+  const bg = getComputedStyle(document.body, '::before');
+  const bgInfo = { position: bg.position, attachment: bg.backgroundAttachment,
+                   image: (bg.backgroundImage || '').indexOf('bg-') > -1 };
   const q = document.querySelector('#q');
-  const out = { vw: vw, scrollW: document.documentElement.scrollWidth, q: q ? box(q) : null, ctl: ctl,
+  const out = { vw: vw, scrollW: document.documentElement.scrollWidth, q: q ? box(q) : null, ctl: ctl, bg: bgInfo,
                 headerH: 0, header: [], pbar: [], problems: [] };
   const top = document.querySelector('.top');
   if (top) {
@@ -127,6 +130,13 @@ def main():
                 time.sleep(1.4)
                 data = json.loads(tab.evaluate(MEASURE))
                 problems = list(data['problems'])
+                bgd = data['bg']
+                if bgd['position'] != 'fixed':
+                    problems.append('background is not a fixed layer (%s)' % bgd['position'])
+                if bgd['attachment'] == 'fixed':
+                    problems.append('background-attachment:fixed is back')
+                if not bgd['image']:
+                    problems.append('no background image')
                 missing = [k for k, v in data['ctl'].items() if not v]
                 if missing:
                     problems.append('header is missing ' + ', '.join(missing))
