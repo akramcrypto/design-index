@@ -820,9 +820,11 @@ def domain_of(u):
     return host[4:] if host.startswith('www.') else host
 
 
-def site_slug(u):
+def site_slug(u, name=''):
+    """Two entries can share a URL (Lorem Picsum and Unsplash.it do). The name is
+    part of the hash, so each entry still gets a page of its own."""
     base = re.sub(r'[^a-z0-9]+', '-', domain_of(u).lower()).strip('-') or 'site'
-    return base + '-' + h32(u)
+    return base + '-' + h32(u + '\n' + (name or ''))
 
 
 def norm_url(u):
@@ -918,7 +920,7 @@ def site_page(site, cat, catid, pos, total, related, price, cssver, favver):
     name = site['n']
     text = (site.get('d') or '').strip() or ('A resource listed under %s in the AKRAM / INDEX.' % cat)
     dom = domain_of(site['u'])
-    url = BASE + 's/%s/' % site_slug(site['u'])
+    url = BASE + 's/%s/' % site_slug(site['u'], name)
     title = '%s - %s | AKRAM / INDEX' % (name, cat)
     desc = text if len(text) <= 110 else text[:107].rstrip() + '...'
     desc = '%s | %s resource in AKRAM / INDEX.' % (desc, cat)
@@ -938,7 +940,7 @@ def site_page(site, cat, catid, pos, total, related, price, cssver, favver):
     if site.get('r'):
         meta.append('    <div><dt>Traffic rank</dt><dd dir="ltr">%s</dd></div>' % f"{site['r']:,}")
     meta.append('    <div><dt>In this category</dt><dd dir="ltr">%s of %s</dd></div>' % (f"{pos:,}", f"{total:,}"))
-    rel = '\n'.join(REL_ITEM % (site_slug(o['u']), esc(o['n']),
+    rel = '\n'.join(REL_ITEM % (site_slug(o['u'], o['n']), esc(o['n']),
                                 esc((o.get('d') or '')[:88]), esc(domain_of(o['u'])))
                     for o in related)
     page = SITE_HEAD
@@ -946,7 +948,7 @@ def site_page(site, cat, catid, pos, total, related, price, cssver, favver):
                  ('__OG__', BASE + 'og.png'), ('__CSS__', cssver), ('__LD__', ld),
                  ('__CATID__', catid), ('__CATNAME__', esc(cat)), ('__NAME__', esc(name)),
                  ('__TEXT__', esc(text)), ('__LINK__', esc(site['u'])), ('__DOMAIN__', esc(dom)),
-                 ('__SLUG__', site_slug(site['u'])), ('__PRICING__', esc(price)),
+                 ('__SLUG__', site_slug(site['u'], name)), ('__PRICING__', esc(price)),
                  ('__META__', '\n'.join(meta)), ('__RELATED__', rel),
                  ('__POS__', f"{pos:,}"), ('__TOTAL__', f"{total:,}"), ('__FAV__', favver)):
         page = page.replace(k, v)
@@ -982,7 +984,7 @@ def build_site_pages(cats, sites, members, price, cssver, favver):
         pv = price.get(norm_url(site['u']))
         html_text = site_page(site, cat, cid, pos, total, related,
                               PRICE_WORD.get(pv, 'Not confirmed'), cssver, favver)
-        d = out_root / site_slug(site['u'])
+        d = out_root / site_slug(site['u'], name)
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(html_text, encoding='utf-8')
         count += 1
@@ -1119,7 +1121,7 @@ def main():
             chip = '<span class="chip chip-p">%s</span>' % PRICE_WORD[pv]
         else:
             chip = '<span class="chip" hidden aria-hidden="true"></span>'
-        slug = site_slug(s['u'])
+        slug = site_slug(s['u'], s['n'])
         # the site itself is still the whole click target; the two controls after
         # it are the only extra stops: save it, or open its page in the index
         return ('<li class="row in">'
@@ -1246,13 +1248,13 @@ def main():
     sm.append('  <url><loc>%ssaved/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>' % (BASE, today))
     for site in sites:
         sm.append('  <url><loc>%ss/%s/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>'
-                  % (BASE, site_slug(site['u']), today))
+                  % (BASE, site_slug(site['u'], site['n']), today))
     sm.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
     (ROOT / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
     page_count, page_bytes = build_site_pages(cats, sites, members, price, cssver, favver)
     build_saved_page(cssver, favver, savedver, len(sites))
-    print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(sm) - 2, data_name, ver))
+    print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(sm) - 3, data_name, ver))
     print('built in %.1fs; site pages %.1f MB of the repo' % (time.time() - started, page_bytes / 1048576.0))
 
 if __name__ == '__main__':

@@ -37,11 +37,13 @@
     for (var i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; }
     return ('0000000' + h.toString(16)).slice(-8);
   }
-  function slugOf(u) {
+  function slugOf(u, name) {
     var base = domain(u).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'site';
-    return base + '-' + h32(u);
+    /* the name is part of the hash: two entries can share a URL and still need
+       a page each */
+    return base + '-' + h32(u + '\n' + (name || ''));
   }
-  function siteHref(u) { return DATA_BASE + 's/' + slugOf(u) + '/'; }
+  function siteHref(u, name) { return DATA_BASE + 's/' + slugOf(u, name) + '/'; }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function fmt(n) { return n.toLocaleString('en-US'); }
 
@@ -424,13 +426,13 @@
     b.setAttribute('data-n', s.n || '');
     b.setAttribute('data-d', s.d || '');
     b.setAttribute('data-c', catLabel || '');
-    b.setAttribute('data-s', slugOf(s.u));
+    b.setAttribute('data-s', slugOf(s.u, s.n));
     b.setAttribute('data-label', s.n || 'site');
     b.setAttribute('aria-pressed', 'false');
     b.setAttribute('title', 'Save ' + (s.n || 'site'));
     b.setAttribute('aria-label', 'Save ' + (s.n || 'site'));
     var m = el('a', 'row-more');
-    m.href = siteHref(s.u);
+    m.href = siteHref(s.u, s.n);
     m.innerHTML = SVG_INFO;
     m.setAttribute('title', 'Details \u00b7 ' + (s.n || ''));
     m.setAttribute('aria-label', 'Details for ' + (s.n || 'site'));
