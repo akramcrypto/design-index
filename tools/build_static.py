@@ -136,6 +136,215 @@ def write_404(root_html):
     (ROOT / '404.html').write_text(head + body, encoding='utf-8')
 
 
+
+# ---------------------------------------------------------------- news ----
+# One place to edit the feeds. Verified working: The Verge (Atom), TechCrunch,
+# Ars Technica, Hacker News, OpenAI, Hugging Face.
+FEEDS = [
+    ('The Verge', 'https://www.theverge.com/rss/index.xml'),
+    ('TechCrunch', 'https://techcrunch.com/feed/'),
+    ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index'),
+    ('Hacker News', 'https://hnrss.org/frontpage'),
+    ('OpenAI', 'https://openai.com/blog/rss.xml'),
+    ('Hugging Face', 'https://huggingface.co/blog/feed.xml'),
+]
+NEWS_CAP = 150
+NEWS_UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
+           '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36')
+
+
+def _strip_html(text):
+    text = re.sub(r'<[^>]+>', ' ', text or '')
+    text = (text.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
+                .replace('&quot;', '"').replace('&#39;', "'").replace('&nbsp;', ' '))
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def _parse_feed(raw, source):
+    import xml.etree.ElementTree as ET
+    out = []
+    root = ET.fromstring(raw)
+    ns = {'a': 'http://www.w3.org/2005/Atom'}
+    entries = root.findall('.//item') or root.findall('.//a:entry', ns)
+    for e in entries:
+        def t(tag, _ns=None):
+            if tag.startswith('a:'):
+                el = e.find(tag, _ns or ns)
+            else:
+                el = e.find(tag)
+                if el is None:
+                    el = e.find('{%s}%s' % (ns['a'], tag))
+            return (el.text or '').strip() if el is not None and el.text else ''
+        title = _strip_html(t('title'))
+        link = t('link')
+        if not link:
+            le = e.find('a:link', ns)
+            if le is not None:
+                link = le.get('href', '')
+        desc = _strip_html(t('description') or t('a:summary', ns) or t('a:content', ns))
+        date = t('pubDate') or t('a:updated', ns) or t('a:published', ns)
+        if not title or not link:
+            continue
+        out.append({'s': source, 't': title[:180], 'u': link, 'd': desc[:260], 'p': date})
+    return out
+
+
+def fetch_news():
+    import urllib.request, email.utils, datetime
+    items, failed = [], []
+    for name, url in FEEDS:
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': NEWS_UA,
+                                                       'Accept': 'application/rss+xml,application/xml,text/xml,*/*'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                raw = r.read()
+            got = _parse_feed(raw, name)
+            if not got:
+                failed.append(name)
+            items.extend(got)
+            print('%-14s %d items' % (name, len(got)))
+        except Exception as exc:
+            failed.append(name)
+            print('%-14s FAILED %s' % (name, exc))
+
+    def stamp(it):
+        try:
+            return email.utils.parsedate_to_datetime(it['p']).timestamp()
+        except Exception:
+            return 0
+    for it in items:
+        try:
+            it['ts'] = int(email.utils.parsedate_to_datetime(it['p']).timestamp())
+        except Exception:
+            it['ts'] = 0
+    seen, uniq = set(), []
+    for it in sorted(items, key=lambda x: -x['ts']):
+        key = it['u'].split('?')[0].rstrip('/')
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(it)
+    per, balanced = {}, []
+    for it in uniq:
+        per[it['s']] = per.get(it['s'], 0) + 1
+        if per[it['s']] <= 25:
+            balanced.append(it)
+    uniq = balanced[:NEWS_CAP]
+
+    path = ROOT / 'news.json'
+    old = []
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding='utf-8')).get('items', [])
+        except Exception:
+            old = []
+    if not uniq:
+        print('no items fetched; keeping the existing news.json untouched')
+        return old, failed
+    # merge: new items first, then anything still recent from the previous run
+    merged, keys = [], set()
+    for it in uniq + old:
+        k = it['u'].split('?')[0].rstrip('/')
+        if k in keys:
+            continue
+        keys.add(k)
+        merged.append(it)
+    merged = merged[:NEWS_CAP]
+    path.write_text(json.dumps({'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+                                'items': merged}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('wrote news.json with %d items' % len(merged))
+    return merged, failed
+
+
+NEWS_ITEM = ('<li class="nitem"><a href="%s" target="_blank" rel="noopener noreferrer">'
+             '<span class="nsrc">%s</span><span class="ntime">%s</span>'
+             '<span class="nhead">%s</span><span class="nsum">%s</span></a></li>')
+
+
+def build_news_page(tpl):
+    import datetime
+    path = ROOT / 'news.json'
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding='utf-8'))
+    items = data.get('items', [])
+    head = tpl[:tpl.index('</head>') + 7]
+    head = head.replace('<title>Index · design resources</title>',
+                        '<title>News · technology and AI | AKRAM / INDEX</title>')
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="The latest technology and AI stories, updated hourly from The Verge, TechCrunch, Ars Technica, Hacker News, OpenAI and Hugging Face.">', head, count=1)
+    head = re.sub(r'<meta property="og:title" content="[^"]*">',
+                  '<meta property="og:title" content="News · technology and AI | AKRAM / INDEX">', head, count=1)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">',
+                  '<meta property="og:description" content="The latest technology and AI stories, updated hourly.">', head, count=1)
+    head = re.sub(r'<link rel="canonical"[^>]*>', '', head)
+    head = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + app_version(), head)
+    head = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + css_version(), head)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
+                     "name": "News · technology and AI", "numberOfItems": len(items),
+                     "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": it['t'],
+                                          "url": it['u']} for k, it in enumerate(items[:50])]},
+                    ensure_ascii=False)
+    head = head.replace('</head>', '<link rel="canonical" href="%snews/">\n'
+                        '<script type="application/ld+json">%s</script>\n</head>' % (BASE, ld), 1)
+
+    days, order = {}, []
+    for it in items:
+        try:
+            day = datetime.datetime.utcfromtimestamp(it['ts']).strftime('%Y-%m-%d') if it.get('ts') else 'Undated'
+        except Exception:
+            day = 'Undated'
+        if day not in days:
+            days[day] = []
+            order.append(day)
+        days[day].append(it)
+    body = []
+    for day in order:
+        label = day
+        try:
+            d = datetime.datetime.strptime(day, '%Y-%m-%d')
+            label = d.strftime('%A, %d %B %Y')
+        except Exception:
+            pass
+        body.append('<h2 class="nday">%s</h2>' % esc(label))
+        body.append('<ul class="nlist">')
+        for it in days[day]:
+            when = ''
+            try:
+                when = datetime.datetime.utcfromtimestamp(it['ts']).strftime('%H:%M')
+            except Exception:
+                pass
+            body.append(NEWS_ITEM % (esc(it['u']), esc(it['s']), when, esc(it['t']), esc(it['d'])))
+        body.append('</ul>')
+
+    page = head + """
+<body data-news="1">
+<header class="top">
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home">
+    <span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span>
+  </a>
+  <div class="ctl">
+    <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="home-btn" href="../news/" aria-label="News"><span>News</span></a>
+  </div>
+</header>
+<main class="wrap" style="display:block">
+  <div class="main" style="padding:40px 32px 64px">
+    <p class="kicker"><b>NEWS</b> &middot; technology and AI</p>
+    <h1 id="title" style="margin:10px 0 8px">Latest stories</h1>
+    <p class="nmeta">Updated %s &middot; The Verge, TechCrunch, Ars Technica, Hacker News, OpenAI, Hugging Face</p>
+    %s
+  </div>
+</main>
+</body>
+</html>
+""" % (esc(data.get('updated', '')), '\n    '.join(body))
+    (ROOT / 'news').mkdir(exist_ok=True)
+    (ROOT / 'news' / 'index.html').write_text(page, encoding='utf-8')
+    print('wrote news/index.html with %d items' % len(items))
+    return page
+
+
 def main():
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
@@ -209,7 +418,7 @@ def main():
         # relative assets, versioned from their own bytes so a deploy lands everywhere at once
         page = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, page)
         page = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, page)
-        for a in ['style.css', 'app.js', 'theme.js', 'favicon.svg', 'bricolage-latin.woff2',
+        for a in ['news/', 'style.css', 'app.js', 'theme.js', 'favicon.svg', 'bricolage-latin.woff2',
                   'bricolage-latin-ext.woff2', 'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
                   'plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'og.png']:
             page = page.replace('href="%s' % a, 'href="../../%s' % a).replace('src="%s' % a, 'src="../../%s' % a)
@@ -254,8 +463,12 @@ def main():
         (ROOT / 'index.html').write_text(root, encoding='utf-8')
     write_404(root)
 
+    if (ROOT / 'news.json').exists():
+        build_news_page(root)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm.append('  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>' % (BASE, today))
+    if (ROOT / 'news.json').exists():
+        sm.append('  <url><loc>%snews/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>' % (BASE, today))
     for c in cats:
         sm.append('  <url><loc>%sc/%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % (BASE, c['id'], today))
     sm.append('</urlset>')
@@ -263,4 +476,7 @@ def main():
     print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(cats) + 1, data_name, ver))
 
 if __name__ == '__main__':
+    import sys
+    if '--news' in sys.argv:
+        fetch_news()
     main()
