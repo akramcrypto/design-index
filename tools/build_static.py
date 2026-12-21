@@ -112,6 +112,7 @@ def write_404(root_html):
     <a class="home-btn" href="./" aria-label="Home">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
     </a>
+    <a class="home-btn news-btn" href="news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
   </div>
 </header>
 <main class="wrap" style="display:block">
@@ -304,18 +305,25 @@ NEWS_ITEM = ('<li class="ncard"><a class="ncard-a" href="%s" target="_blank" rel
              '</span></a></li>')
 
 
-def _thumb(img, source):
+def _thumb(img, source, logos=None):
     if img:
         return ('<span class="nthumb"><img src="%s" alt="" width="480" height="270" loading="lazy" '
                 'decoding="async" referrerpolicy="no-referrer" '
                 'onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>') % esc(img)
-    return '<span class="nthumb nthumb-ph" aria-hidden="true">' + NLOGO + '</span>'
+    logo = (logos or {}).get(source)
+    if logo:
+        return ('<span class="nthumb nthumb-ph"><img class="nlogo-img" src="../assets/logos/%s" '
+                'alt="" width="64" height="64" loading="lazy" decoding="async"></span>') % esc(logo)
+    return '<span class="nthumb nthumb-ph" aria-hidden="true"></span>'
 
 
 NLOGO = '<svg class="nlogo" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="8" height="36" rx="4" fill="#FF4A1C"/><rect x="27" y="14" width="8" height="36" rx="4" fill="#EDEAE3"/><rect x="40" y="14" width="8" height="24" rx="4" fill="#EDEAE3"/></svg>'
 
 
 NMORE_CSS = (
+    '.nmeta #ncount,.nmeta #nupdl{white-space:nowrap}'
+    '.nthumb-ph .nlogo-img{width:64px;height:64px;object-fit:contain;display:block}'
+    '@media (max-width:640px){.nthumb-ph .nlogo-img{width:54px;height:54px}}'
     '.nthumb-ph .nlogo{width:72px;height:72px;display:block;opacity:.94}'
     '@media (max-width:640px){.nthumb-ph .nlogo{width:58px;height:58px}}'
     '.nmore-wrap{margin:28px 0 0;text-align:center}.nmore{font:inherit;font-size:.9rem;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--hair);border-radius:999px;padding:11px 22px;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease)}.nmore:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}.nmore[disabled]{opacity:.6;cursor:default}'
@@ -358,6 +366,7 @@ def build_news_page(tpl):
     head = head.replace('</head>', '<link rel="canonical" href="%snews/">\n'
                         '<script type="application/ld+json">%s</script>\n%s</head>' % (BASE, ld, nmore), 1)
 
+    logos = logo_manifest()
     days, order = {}, []
     total = len(items)
     first = items[:NEWS_FIRST_PAGE]
@@ -387,7 +396,7 @@ def build_news_page(tpl):
             except Exception:
                 pass
             body.append(NEWS_ITEM.replace('__TS__', str(int(it.get('ts') or 0))) % (
-                esc(it['u']), _thumb(it.get('i', ''), it['s']),
+                esc(it['u']), _thumb(it.get('i', ''), it['s'], logos),
                 esc(it['t']), esc(it['s']), when, esc(it['s']), esc(it['s'])))
         body.append('</ul>')
 
@@ -405,11 +414,8 @@ def build_news_page(tpl):
   </div>
   <div class="ctl">
     <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="home-btn news-btn" href="../news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
     <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
-    <button class="shuffle" id="shuffle" type="button" title="Open a random site" aria-label="Open a random site">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h3l6 8h3M2 12h3l2.2-3M11 1.5L14 4l-3 2.5M11 9.5L14 12l-3 2.5"/></svg>
-      <span>Shuffle</span>
-    </button>
   </div>
 </header>
 <main class="wrap" style="display:block">
@@ -433,7 +439,7 @@ __BODY__
           stories: function (n) { return n + ' stories'; }, updated: 'updated',
           read: 'Read on ', more: 'Load more stories', loading: 'Loading...',
           failed: 'Could not load more', search: 'Search every site',
-          home: 'Home', shuffle: 'Shuffle', langLabel: 'Switch language',
+          home: 'Home', news: 'News', langLabel: 'Switch language',
           title: 'News \u00b7 technology and AI | AKRAM / INDEX' },
     ar: { latest: '\u0623\u062d\u062f\u062b \u0627\u0644\u0623\u062e\u0628\u0627\u0631',
           kicker: '\u0623\u062e\u0628\u0627\u0631 \u00b7 \u0627\u0644\u062a\u0642\u0646\u064a\u0629 \u0648\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
@@ -445,7 +451,7 @@ __BODY__
           failed: '\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0632\u064a\u062f',
           search: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
           home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
-          shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a',
+          news: '\u0627\u0644\u0623\u062e\u0628\u0627\u0631',
           langLabel: '\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629',
           title: '\u0623\u062d\u062f\u062b \u0627\u0644\u0623\u062e\u0628\u0627\u0631 | AKRAM / INDEX' }
   };
@@ -477,7 +483,7 @@ __BODY__
     var q = document.getElementById('q');
     if (q) { q.placeholder = t('search'); q.setAttribute('aria-label', t('search')); }
     var hb = document.querySelector('.home-btn span'); if (hb) hb.textContent = t('home');
-    var shb = document.querySelector('.shuffle span'); if (shb) shb.textContent = t('shuffle');
+    var nb = document.querySelector('.news-btn span'); if (nb) nb.textContent = t('news');
     var more = document.getElementById('nmore');
     if (more && !more.disabled) more.textContent = t('more');
     Array.prototype.forEach.call(document.querySelectorAll('.nopen[data-src]'), function (e) {
@@ -507,22 +513,11 @@ __BODY__
     if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
   });
 
-  // shuffle reads the index only when it is asked for
-  document.getElementById('shuffle').addEventListener('click', function () {
-    var meta = document.querySelector('meta[name="sites-src"]');
-    var src = (meta && meta.getAttribute('content')) || 'sites.json';
-    fetch('../' + src).then(function (r) { return r.json(); }).then(function (d) {
-      var sites = d.sites || [];
-      var pick = sites[Math.floor(Math.random() * sites.length)];
-      if (pick && pick.u) window.open(pick.u, '_blank', 'noopener');
-      else location.href = '../';
-    }).catch(function () { location.href = '../'; });
-  });
 })();
 </script>
 <script>
 (function () {
-  var NLOGO_JS = '<svg class="nlogo" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="8" height="36" rx="4" fill="#FF4A1C"/><rect x="27" y="14" width="8" height="36" rx="4" fill="#EDEAE3"/><rect x="40" y="14" width="8" height="24" rx="4" fill="#EDEAE3"/></svg>';
+  var LOGOS = __LOGOS__;
   var PAGE = 30, shown = __FIRST__, items = null, btn = document.getElementById('nmore');
   var host = document.querySelector('.nmain');
   if (!btn) return;
@@ -543,7 +538,9 @@ __BODY__
   function card(it) {
     var img = it.i
       ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'
-      : '<span class="nthumb nthumb-ph" aria-hidden="true">' + NLOGO_JS + '</span>';
+      : (LOGOS[it.s]
+          ? '<span class="nthumb nthumb-ph"><img class="nlogo-img" src="../assets/logos/' + esc(LOGOS[it.s]) + '" alt="" width="64" height="64" loading="lazy" decoding="async"></span>'
+          : '<span class="nthumb nthumb-ph" aria-hidden="true"></span>');
     var when = it.ts ? localHM(it.ts) : '';
     return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
       '<span class="nbody"><span class="nhead">' + esc(it.t) + '</span>' +
@@ -601,11 +598,99 @@ __BODY__
         pass
     page = (page.replace('__TOTAL__', str(total)).replace('__UPDATED__', esc(stamp))
                 .replace('__SOURCES__', esc(sources)).replace('__BODY__', '\n    '.join(body))
-                .replace('__FIRST__', str(NEWS_FIRST_PAGE)))
+                .replace('__FIRST__', str(NEWS_FIRST_PAGE))
+                .replace('__LOGOS__', json.dumps(logos, ensure_ascii=False)))
     (ROOT / 'news').mkdir(exist_ok=True)
     (ROOT / 'news' / 'index.html').write_text(page, encoding='utf-8')
     print('wrote news/index.html with %d items' % len(items))
     return page
+
+
+# ------------------------------------------------------------------ logos ---- #
+# Each outlet's own published mark, fetched once and kept in the repo. The news
+# page only ever points at assets/logos/<slug>.png, so no page view calls an
+# outlet and nothing is hotlinked from a third-party logo service.
+LOGO_BOX = 96
+LOGO_UA = NEWS_UA
+LOGO_CANDIDATES = [
+    ('The Verge', 'the-verge', ['https://www.theverge.com/static-assets/icons/apple-touch-icon.png']),
+    ('TechCrunch', 'techcrunch', ['https://techcrunch.com/wp-content/uploads/2015/02/cropped-cropped-favicon-gradient.png?w=180']),
+    ('Ars Technica', 'ars-technica', ['https://cdn.arstechnica.net/wp-content/uploads/2016/10/cropped-ars-logo-512_480-300x300.png']),
+    ('Hacker News', 'hacker-news', ['https://news.ycombinator.com/apple-touch-icon.png',
+                                    'https://news.ycombinator.com/favicon.ico']),
+    ('OpenAI', 'openai', ['https://openai.com/apple-icon.png', 'https://openai.com/favicon.ico']),
+    ('Hugging Face', 'hugging-face', ['https://huggingface.co/favicon.ico']),
+    ('MIT Technology Review', 'mit-technology-review',
+     ['https://www.technologyreview.com/static/media/favicon.1cfcdb44759a0f93ddf5feb5405dd4cc.ico']),
+    ('Wired', 'wired', ['https://www.wired.com/apple-touch-icon.png',
+                        'https://www.wired.com/verso/static/wired-us/assets/favicon.ico']),
+    ('Engadget', 'engadget', ['https://www.engadget.com/img/engadget-favicon.png',
+                              'https://www.engadget.com/apple-touch-icon.png']),
+    ('The Register', 'the-register',
+     ['https://www.theregister.com/view-resources/dachser2/public/theregister/favicons/apple-touch-icon.png']),
+    ('Google DeepMind', 'google-deepmind', ['https://deepmind.google/favicon.ico']),
+    ('GitHub Blog', 'github-blog', ['https://github.blog/apple-touch-icon.png',
+                                    'https://github.blog/favicon.png']),
+    ('Smashing Magazine', 'smashing-magazine', ['https://www.smashingmagazine.com/images/favicon/favicon.png',
+                                                'https://www.smashingmagazine.com/favicon.ico']),
+    ('CSS-Tricks', 'css-tricks', ['https://css-tricks.com/apple-touch-icon.png']),
+    ('NN/g', 'nngroup', ['https://media.nngroup.com/static/img/favicon.ico']),
+    ('web.dev', 'web-dev', ['https://www.gstatic.com/devrel-devsite/prod/v44f2b410b630921124fa07b0778c464f7712d8f06e1bd27c873fa41e09eb5079/web/images/touchicon-180.png']),
+    ('A List Apart', 'a-list-apart',
+     ['https://alistapart.com/wp-content/uploads/2019/03/cropped-icon_navigation-laurel-512.jpg',
+      'https://alistapart.com/apple-touch-icon.png']),
+]
+
+
+def logo_manifest():
+    """{source name: file name} for the logos already in the repo."""
+    p = ROOT / 'assets' / 'logos' / 'logos.json'
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def fetch_logos():
+    from PIL import Image
+    import io, urllib.request
+    out = ROOT / 'assets' / 'logos'
+    out.mkdir(parents=True, exist_ok=True)
+    manifest, missed = {}, []
+    for name, slug, urls in LOGO_CANDIDATES:
+        dest = out / (slug + '.png')
+        if dest.exists():
+            manifest[name] = dest.name
+            print('%-22s cached' % name)
+            continue
+        for url in urls:
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': LOGO_UA})
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    raw = r.read()
+                im = Image.open(io.BytesIO(raw))
+                im.load()
+                im = im.convert('RGBA')
+                w, h = im.size
+                scale = min(LOGO_BOX / float(w), LOGO_BOX / float(h))
+                im = im.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.LANCZOS)
+                canvas = Image.new('RGBA', (LOGO_BOX, LOGO_BOX), (0, 0, 0, 0))
+                canvas.paste(im, ((LOGO_BOX - im.width) // 2, (LOGO_BOX - im.height) // 2), im)
+                canvas.save(dest, 'PNG', optimize=True)
+                manifest[name] = dest.name
+                print('%-22s %s' % (name, url))
+                break
+            except Exception as exc:
+                print('%-22s %s -> %s' % (name, url, exc))
+        else:
+            missed.append(name)
+            print('%-22s no logo, palette tile it is' % name)
+    (out / 'logos.json').write_text(json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + '\n',
+                                    encoding='utf-8')
+    print('%d logos stored, %d fell back%s' % (len(manifest), len(missed),
+                                               (': ' + ', '.join(missed)) if missed else ''))
 
 
 def main():
@@ -740,6 +825,10 @@ def main():
 
 if __name__ == '__main__':
     import sys
+    if '--logos' in sys.argv:
+        # fetch the outlets' marks only, no page build
+        fetch_logos()
+        sys.exit(0)
     if '--news' in sys.argv:
         fetch_news()
     main()
