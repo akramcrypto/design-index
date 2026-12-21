@@ -686,27 +686,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
    The row keeps one job: the site itself opens on the main click. The two
    small controls after it are the only new targets (save, details).
    ===================================================================== */
-.row{display:flex;align-items:center;border-bottom:1px solid var(--hair)}
+.row{display:flex;align-items:center;background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.10);border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.22);
+  transition:background .18s var(--ease),border-color .18s var(--ease)}
+.row:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.2)}
 .row .row-main{display:grid;grid-template-columns:36px minmax(0,1fr) auto 152px 13px;gap:15px;align-items:center;
   padding:11px 6px 11px 12px;flex:1 1 auto;min-width:0;text-decoration:none;color:inherit;position:relative;
-  border-bottom:0;transition:background .18s var(--ease)}
+  background:none;border:0;border-radius:14px 0 0 14px;box-shadow:none;
+  transition:background .18s var(--ease)}
 .row .row-main::before{content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:2px;
   background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform .22s var(--ease)}
-.row .row-main:hover{background:var(--wash)}
 .row .row-main:hover::before{transform:scaleY(1)}
-.row .row-main:focus-visible{outline:1px solid rgba(255,74,28,.6);outline-offset:-1px;background:var(--wash-strong)}
-.row.is-cur .row-main{background:rgba(255,74,28,.06)}
+.row .row-main:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:12px}
 .row.is-cur .row-main::before{transform:scaleY(1)}
 .row .row-main:hover .mono{color:var(--ink);border-color:rgba(255,74,28,.45);background:rgba(255,74,28,.07)}
 .row .row-main:hover .dom{color:var(--mute)}
 .row .row-main:hover .arw{stroke:var(--acc);transform:translate(2px,-2px)}
-.row-x{display:flex;align-items:center;gap:1px;padding-inline:2px 6px}
-.row-fav,.row-more{width:30px;height:30px;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;
-  background:none;color:var(--dim);cursor:pointer;padding:0;text-decoration:none;
-  transition:color .18s var(--ease),border-color .18s var(--ease),background .18s var(--ease)}
+.row-x{display:flex;align-items:center;gap:1px;padding-inline:2px 8px}
+.row-fav,.row-more{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;
+  background:none;box-shadow:none;color:var(--dim);cursor:pointer;padding:0;text-decoration:none;
+  transition:color .18s var(--ease),background .18s var(--ease)}
 .row-fav svg,.row-more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;
   stroke-linecap:round;stroke-linejoin:round}
-.row-fav:hover,.row-more:hover{color:var(--ink);border-color:var(--line);background:var(--wash)}
+.row-fav:hover,.row-more:hover{color:var(--ink);background:rgba(255,255,255,.12)}
 .row-fav:focus-visible,.row-more:focus-visible{outline:2px solid var(--acc);outline-offset:1px;color:var(--ink)}
 .row-fav.is-on{color:var(--acc)}
 .row-fav.is-on svg{fill:rgba(255,74,28,.85);stroke:var(--acc)}
@@ -714,12 +716,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @keyframes favpop{50%{transform:scale(1.24)}}
 @media (max-width:940px){
   .row .row-main{grid-template-columns:32px minmax(0,1fr) 12px;gap:11px;padding:11px 2px 11px 8px}
-  .row-x{padding-inline:0 2px}
+  .row-x{padding-inline:0 4px}
   .row-fav,.row-more{width:28px;height:28px}
 }
 
 /* ---------- pricing filter ---------- */
-.pbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0}
+.pbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 14px}
 .pbar[hidden]{display:none}
 .pseg .seg-b{display:inline-flex;align-items:baseline;gap:6px}
 .pb-n{font-size:9px;opacity:.55;font-variant-numeric:tabular-nums}
@@ -812,4 +814,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media (max-width:400px){
   .ctl .saved-btn{padding:0;width:32px;justify-content:center}
   .ctl .saved-btn span:not(.saved-n){display:none}
+}
+
+/* the hidden attribute has to win over a display rule, everywhere */
+[hidden]{display:none !important}
+
+/* the filter bar scrolls sideways instead of wrapping on a phone */
+.pbar .pseg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pbar .pseg::-webkit-scrollbar{display:none}
+.pseg .seg-b{white-space:nowrap}
+
+@media (max-width:640px){
+  /* the arrow only says "this opens elsewhere"; the row still does, and the
+     save and details controls need the room more */
+  .row .row-main .arw{display:none}
+  .row .row-main{grid-template-columns:32px minmax(0,1fr)}
 }

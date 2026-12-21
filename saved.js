@@ -59,7 +59,7 @@
     clearBtn.hidden = list.length < 2;
     noteEl.textContent = list.length
       ? fmt(list.length) + (list.length === 1 ? ' site saved' : ' sites saved') + ' in this browser. Nothing is uploaded.'
-      : 'Nothing saved yet.';
+      : '';
     if (!list.length) { shareBtn.hidden = true; shareBox.hidden = true; shareNote.hidden = true; }
     else { shareBtn.hidden = false; }
     if (window.FAV) FAV.sync();
