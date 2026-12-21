@@ -405,6 +405,9 @@ def build_news_page(tpl):
     <p class="nmeta">__SOURCES__</p>
 __BODY__
     <p class="nmore-wrap"><button class="nmore" id="nmore" type="button">Load more stories</button></p>
+    <footer class="foot">
+      <p class="foot-a">By akram</p>
+    </footer>
   </div>
 </main>
 <script>
