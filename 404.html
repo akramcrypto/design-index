@@ -20,10 +20,10 @@
 <link rel="preload" href="jbmono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <script src="theme.js?v=20261220d"></script>
-<link rel="stylesheet" href="style.css?v=f8faf358">
+<link rel="stylesheet" href="style.css?v=2dfe1c79">
 
 <meta name="google-site-verification" content="6V3gQ--U8GFQ39H9Q6ry-WRy7DEXvVF8TSgAtjPo0Fw" />
-<meta name="build" content="20261221123813">
+<meta name="build" content="20261221124122">
 <script>(function(){var m=document.querySelector('meta[name="build"]');if(!m)return;var me=m.getAttribute('content');function go(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.build||d.build===me)return;var n=0;try{n=parseInt(sessionStorage.getItem('vb-n')||'0',10);if(n>=2)return;if(sessionStorage.getItem('vb-b')===d.build)return;sessionStorage.setItem('vb-n',String(n+1));sessionStorage.setItem('vb-b',d.build);}catch(e){}var s=location.search,q=s?(s+'&'):'?';location.replace(location.pathname+q+'vb='+encodeURIComponent(d.build)+(location.hash||''));}).catch(function(){});}catch(e){}}if(document.readyState==='complete'){setTimeout(go,800);}else{window.addEventListener('load',function(){setTimeout(go,800);});}})();</script>
 </head><body>
 <header class="top">
@@ -38,7 +38,9 @@
     <a class="home-btn" href="./" aria-label="Home">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
     </a>
+    <a class="home-btn" href="./" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
     <a class="saved-btn" href="saved/" aria-label="Saved sites" title="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
     <a class="home-btn news-btn" href="news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
   </div>
 </header>
@@ -50,6 +52,7 @@
     <p style="margin-top:22px"><a class="home-btn" href="./" style="display:inline-flex;text-decoration:none">Back to the index</a></p>
   </div>
 </main>
+<script src="fav.js?v=f18fdd52"></script>
 <script>
   var q = document.getElementById('q');
   q.addEventListener('keydown', function (e) {

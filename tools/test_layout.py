@@ -29,8 +29,15 @@ MEASURE = r"""
   const box = (el) => { const b = el.getBoundingClientRect(); return {l: Math.round(b.left), r: Math.round(b.right), w: Math.round(b.width)}; };
   const cut = (el, b) => b.r > vw + 0.5 || b.l < -0.5 ||
         (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible');
+  const ctl = {
+    home: !!document.querySelector('.ctl .home-btn:not(.news-btn):not(.saved-btn)'),
+    saved: !!document.querySelector('.ctl .saved-btn'),
+    news: !!document.querySelector('.ctl .news-btn'),
+    lang: !!document.querySelector('#lang'),
+    search: !!document.querySelector('#q')
+  };
   const q = document.querySelector('#q');
-  const out = { vw: vw, scrollW: document.documentElement.scrollWidth, q: q ? box(q) : null,
+  const out = { vw: vw, scrollW: document.documentElement.scrollWidth, q: q ? box(q) : null, ctl: ctl,
                 headerH: 0, header: [], pbar: [], problems: [] };
   const top = document.querySelector('.top');
   if (top) {
@@ -120,6 +127,9 @@ def main():
                 time.sleep(1.4)
                 data = json.loads(tab.evaluate(MEASURE))
                 problems = list(data['problems'])
+                missing = [k for k, v in data['ctl'].items() if not v]
+                if missing:
+                    problems.append('header is missing ' + ', '.join(missing))
                 qw = data['q']['w'] if data['q'] else 0
                 if qw < MIN_SEARCH:
                     problems.append('search field only %dpx' % qw)

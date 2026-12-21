@@ -17,7 +17,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
@@ -95,7 +95,7 @@ kbd{font-family:"JBM",monospace; font-size:10px; color:var(--dim); border:1px so
   color:var(--mute); margin:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
 .kicker b{color:var(--acc); font-weight:500}
 .title{font-family:"Bricolage","Helvetica Neue",sans-serif; font-optical-sizing:auto; font-weight:500;
-  font-stretch:96%; font-size:clamp(2.35rem,5.1vw,4.5rem); line-height:.9; letter-spacing:-.035em;
+  font-stretch:96%; font-size:clamp(2.35rem,5.1vw,4.5rem); font-family:"Bricolage","Helvetica Neue","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif; line-height:.9; letter-spacing:-.035em;
   margin:12px 0 0; text-wrap:balance}
 .title.wipe{animation:wipe .62s var(--ease) both}
 @keyframes wipe{from{clip-path:inset(0 0 102% 0); transform:translateY(8px)} to{clip-path:inset(0 0 -12% 0); transform:none}}
@@ -132,7 +132,7 @@ kbd{font-family:"JBM",monospace; font-size:10px; color:var(--dim); border:1px so
   background:var(--wash); transition:color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease)}
 .row a:hover .mono{color:var(--ink); border-color:rgba(255,74,28,.45); background:rgba(255,74,28,.07)}
 .body{display:block; min-width:0}
-.nm{display:block; font-family:"Bricolage",system-ui,sans-serif; font-weight:500; font-size:1.03rem; letter-spacing:-.012em;
+.nm{display:block; font-family:"Bricolage",system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif; font-weight:500; font-size:1.03rem; letter-spacing:-.012em;
   line-height:1.2; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .ds{display:block; font-size:12px; line-height:1.35; color:var(--mute); margin-top:3px;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -202,7 +202,7 @@ mark{background:none; color:var(--acc); font-weight:600}
 .crow a:hover::before{transform:scaleY(1)}
 .crow-n{font-family:"JBM",monospace; font-size:10px; color:var(--dim); letter-spacing:.08em; transition:color .2s var(--ease)}
 .crow a:hover .crow-n{color:var(--acc)}
-.crow-t{font-family:"Bricolage",system-ui,sans-serif; font-weight:500; font-size:1.32rem; letter-spacing:-.018em;
+.crow-t{font-family:"Bricolage",system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif; font-weight:500; font-size:1.32rem; letter-spacing:-.018em;
   line-height:1.15; color:var(--ink)}
 .crow-c{font-family:"JBM",monospace; font-size:10.5px; color:var(--mute); text-align:end; font-variant-numeric:tabular-nums}
 .crow-s{font-size:11.5px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
@@ -878,3 +878,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media (max-width:400px){
   .mark .mark-a{font-size:13.5px}
 }
+
+/* descriptions in the data carry emoji (1x.com ends with a glowing star); naming
+   the emoji faces means the glyph comes from the platform's emoji font instead
+   of a box. Keep this last so it wins over the stacks above. */
+body, .nm, .ds, .crow-t, .crow-s, .title, .site-title, .site-desc, .rel-n, .rel-d,
+.saved-item .sv-n, .saved-item .sv-d, .nhead, .ncard{font-family:system-ui,-apple-system,"Segoe UI","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif}
+.nm, .crow-t, .title, .site-title{font-family:"Bricolage",system-ui,"Helvetica Neue","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif}

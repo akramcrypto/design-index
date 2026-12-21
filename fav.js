@@ -145,6 +145,41 @@
     onToggle: function (fn) { onToggle = fn; }
   };
 
+  /* pages that do not load app.js still carry the language switch: it flips the
+     direction and the four words of chrome around the data */
+  function wireLang() {
+    var btn = $('#lang');
+    if (!btn) return;
+    if (document.querySelector('script[src*="app.js"]') || window.NEWS) return;
+    var L = {
+      en: { home: 'Home', saved: 'Saved', news: 'News', search: 'Search every site', lang: 'Switch language' },
+      ar: { home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', saved: '\u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629',
+            news: '\u0627\u0644\u0623\u062e\u0628\u0627\u0631', search: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
+            lang: '\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629' }
+    };
+    function apply(lang) {
+      var d = document.documentElement, t = L[lang];
+      d.setAttribute('lang', lang);
+      d.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      btn.textContent = lang === 'ar' ? 'EN' : 'AR';
+      btn.setAttribute('aria-label', t.lang);
+      btn.setAttribute('title', t.lang);
+      var hb = $('.home-btn:not(.news-btn):not(.saved-btn) span'); if (hb) hb.textContent = t.home;
+      var sb = $('.saved-btn span:not(.saved-n)'); if (sb) sb.textContent = t.saved;
+      var nb = $('.news-btn span'); if (nb) nb.textContent = t.news;
+      var q = $('#q'); if (q) { q.placeholder = t.search; q.setAttribute('aria-label', t.search); }
+    }
+    var lang = 'en';
+    try { lang = localStorage.getItem('idx-lang') === 'ar' ? 'ar' : 'en'; } catch (e) {}
+    apply(lang);
+    btn.addEventListener('click', function () {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('idx-lang', lang); } catch (e) {}
+      apply(lang);
+    });
+  }
+
   sync();
+  wireLang();
   if (document.body && document.body.getAttribute('data-page') !== 'index') wireSearch();
 })();

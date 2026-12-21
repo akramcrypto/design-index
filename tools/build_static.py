@@ -164,7 +164,9 @@ def write_404(root_html):
     <a class="home-btn" href="./" aria-label="Home">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
     </a>
+    <a class="home-btn" href="./" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
     <a class="saved-btn" href="saved/" aria-label="Saved sites" title="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
     <a class="home-btn news-btn" href="news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
   </div>
 </header>
@@ -176,6 +178,7 @@ def write_404(root_html):
     <p style="margin-top:22px"><a class="home-btn" href="./" style="display:inline-flex;text-decoration:none">Back to the index</a></p>
   </div>
 </main>
+<script src="fav.js?v=__FAV__"></script>
 <script>
   var q = document.getElementById('q');
   q.addEventListener('keydown', function (e) {
@@ -187,7 +190,8 @@ def write_404(root_html):
 </body>
 </html>
 """
-    (ROOT / '404.html').write_text(head.replace('</head>', vcheck('')) + body, encoding='utf-8')
+    (ROOT / '404.html').write_text(head.replace('</head>', vcheck('')) + body.replace('__FAV__', fav_version()),
+                                    encoding='utf-8')
 
 
 
@@ -469,6 +473,7 @@ def build_news_page(tpl):
   </div>
   <div class="ctl">
     <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="saved-btn" href="../saved/" aria-label="Saved sites" title="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
     <a class="home-btn news-btn" href="../news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
     <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
   </div>
@@ -642,6 +647,7 @@ __BODY__
   });
 })();
 </script>
+<script src="../fav.js?v=__FAV__"></script>
 </body>
 </html>
 """
@@ -654,7 +660,8 @@ __BODY__
     page = (page.replace('__TOTAL__', str(total)).replace('__UPDATED__', esc(stamp))
                 .replace('__SOURCES__', esc(sources)).replace('__BODY__', '\n    '.join(body))
                 .replace('__FIRST__', str(NEWS_FIRST_PAGE))
-                .replace('__LOGOS__', json.dumps(logos, ensure_ascii=False)))
+                .replace('__LOGOS__', json.dumps(logos, ensure_ascii=False))
+                .replace('__FAV__', fav_version()))
     (ROOT / 'news').mkdir(exist_ok=True)
     (ROOT / 'news' / 'index.html').write_text(page, encoding='utf-8')
     print('wrote news/index.html with %d items' % len(items))
@@ -883,6 +890,8 @@ SITE_HEAD = """<!doctype html>
   <div class="ctl">
     <a class="home-btn" href="../../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
     <a class="saved-btn" href="../../saved/" aria-label="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+    <a class="home-btn news-btn" href="../../news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
   </div>
 </header>
 <main class="site-main">
@@ -1026,6 +1035,8 @@ SAVED_PAGE = """<!doctype html>
   <div class="ctl">
     <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
     <a class="saved-btn" href="../saved/" aria-label="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+    <a class="home-btn news-btn" href="../news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
   </div>
 </header>
 <main class="saved-main">
