@@ -751,8 +751,9 @@
   input.addEventListener('input', function () {
     clearTimeout(qTimer);
     var v = input.value;
-    qTimer = setTimeout(function () { onQuery(v); }, 70);
+    qTimer = setTimeout(function () { whenData(function () { onQuery(v); }); }, 70);
   });
+  input.addEventListener('focus', function () { ensureData(); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && state.cur > -1) {
       var it = list.querySelectorAll('.row')[state.cur];
@@ -798,6 +799,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('.seg-b') : null;
     if (!b) return;
+    if (!DATA) { var el2 = b; whenData(function () { el2.click(); }); return; }
     if (b.dataset.price) {
       if (b.dataset.price === state.price) return;
       state.price = b.dataset.price;
@@ -819,11 +821,14 @@
   });
 
   $('#shuffle').addEventListener('click', function () {
+    whenData(function () { openRandom(); });
+  });
+  function openRandom() {
     var pool = compute();
     if (!pool.length) return;
     var s = pool[Math.floor(Math.random() * pool.length)];
     window.open(s.u, '_blank', 'noopener');
-  });
+  }
 
   window.addEventListener('hashchange', function () {
     quiet = true;
@@ -855,7 +860,9 @@
     document.getElementById('lang').textContent = lang === 'ar' ? 'EN' : 'AR';
     applyLangChrome();
     $('#lang').addEventListener('click', function () {
-      setLang(state.lang === 'ar' ? 'en' : 'ar', true);
+      var next = state.lang === 'ar' ? 'en' : 'ar';
+      setLang(next, true);
+      whenData(function () { setLang(next, false); });
     });
   })();
 
@@ -934,7 +941,22 @@
     for (var i = 0; i < CATS.length; i++) { if (CATS[i] && CATS[i].id === m[1]) { location.replace('c/' + m[1] + '/'); return; } }
   })();
 
-  loadSites().then(function (d) {
+  var DATA_P = null;
+  function ensureData() {
+    if (DATA_P) return DATA_P;
+    DATA_P = loadSites().then(bootData).catch(function (err) {
+      titleEl.textContent = t('couldNotLoad');
+      throw err;
+    });
+    return DATA_P;
+  }
+  /* every interaction that needs the index waits for it, then runs */
+  function whenData(fn) {
+    if (DATA) { fn(); return; }
+    ensureData().then(fn).catch(function () {});
+  }
+
+  function bootData(d) {
     DATA = d; CATS = d.categories; SITES = d.sites;
     fetch(DATA_BASE + 'pricing.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (pr) {
       PRICING = pr; buildPriceBar();
@@ -998,9 +1020,18 @@
     if (!(list.getAttribute('data-static') === '1' && state.cat >= 0 && !state.q.trim())) { paint(); }
     relabelRail();
     hint.textContent = '/';
-  }).catch(function (err) {
-    titleEl.textContent = t('couldNotLoad');
-    kickerEl.textContent = t('loadFailed');
-    console.error(err);
-  });
+  }
+
+  /* A generated page already ships its rows and its rail: the index is only
+     needed for search, sorting and the price filter, so it must never sit in
+     front of the first paint. Warm it once the page is idle, and immediately on
+     the first interaction that needs it. */
+  (function scheduleData() {
+    var staticPage = list.getAttribute('data-static') === '1';
+    var warm = function () { ensureData(); };
+    if (!staticPage) { warm(); return; }
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 });
+    else setTimeout(warm, 1200);
+  })();
+
 })();
