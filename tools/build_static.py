@@ -141,14 +141,28 @@ def write_404(root_html):
 # One place to edit the feeds. Verified working: The Verge (Atom), TechCrunch,
 # Ars Technica, Hacker News, OpenAI, Hugging Face.
 FEEDS = [
-    ('The Verge', 'https://www.theverge.com/rss/index.xml'),
-    ('TechCrunch', 'https://techcrunch.com/feed/'),
+    # name, url, and a note on what it is. Verified to parse; a feed that fails is
+    # skipped for that run and never breaks the build.
+    ('The Verge', 'https://www.theverge.com/rss/index.xml'),          # Atom
+    ('TechCrunch', 'https://techcrunch.com/feed/'),                    # RSS, needs a browser UA
     ('Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index'),
     ('Hacker News', 'https://hnrss.org/frontpage'),
     ('OpenAI', 'https://openai.com/blog/rss.xml'),
     ('Hugging Face', 'https://huggingface.co/blog/feed.xml'),
+    ('MIT Technology Review', 'https://www.technologyreview.com/feed/'),
+    ('Wired', 'https://www.wired.com/feed/rss'),
+    ('Engadget', 'https://www.engadget.com/rss.xml'),
+    ('The Register', 'https://www.theregister.com/headlines.atom'),    # Atom
+    ('Google DeepMind', 'https://deepmind.google/blog/rss.xml'),
+    ('GitHub Blog', 'https://github.blog/feed/'),
+    ('Smashing Magazine', 'https://www.smashingmagazine.com/feed/'),   # design
+    ('CSS-Tricks', 'https://css-tricks.com/feed/'),                    # design
+    ('NN/g', 'https://www.nngroup.com/feed/rss/'),                     # UX research
+    ('web.dev', 'https://web.dev/feed.xml'),                           # design/front-end
+    ('A List Apart', 'https://alistapart.com/main/feed/'),             # design
 ]
-NEWS_CAP = 150
+NEWS_WINDOW_DAYS = 7   # rolling window: everything the feeds return inside it is kept
+NEWS_FIRST_PAGE = 30   # cards rendered into the HTML; the rest load on demand
 NEWS_UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
            '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36')
 
@@ -181,11 +195,32 @@ def _parse_feed(raw, source):
             le = e.find('a:link', ns)
             if le is not None:
                 link = le.get('href', '')
-        desc = _strip_html(t('description') or t('a:summary', ns) or t('a:content', ns))
+        rawdesc = t('description') or t('a:summary', ns) or t('a:content', ns)
+        desc = _strip_html(rawdesc)
+        img = ''
+        # the feed's own image, in the order feeds actually use
+        for tag, attr in (('enclosure', 'url'), ('{http://search.yahoo.com/mrss/}thumbnail', 'url'),
+                          ('{http://search.yahoo.com/mrss/}content', 'url')):
+            el = e.find(tag)
+            if el is not None and el.get(attr):
+                if tag != 'enclosure' or (el.get('type', '').startswith('image') or
+                                          re.search(r'\.(jpe?g|png|webp|gif|avif)$', el.get(attr, ''), re.I)):
+                    img = el.get(attr)
+                    break
+        if not img:
+            m = re.search(r'<img[^>]+src=[\'"]([^\'"]+)', rawdesc or '', re.I)
+            if m:
+                img = m.group(1)
+        if not img:
+            le = e.find('a:link', ns)
+            for lk in e.findall('a:link', ns):
+                if lk.get('rel') == 'enclosure' and lk.get('href'):
+                    img = lk.get('href')
+                    break
         date = t('pubDate') or t('a:updated', ns) or t('a:published', ns)
         if not title or not link:
             continue
-        out.append({'s': source, 't': title[:180], 'u': link, 'd': desc[:260], 'p': date})
+        out.append({'s': source, 't': title[:180], 'u': link, 'd': desc[:260], 'p': date, 'i': img})
     return out
 
 
@@ -224,13 +259,10 @@ def fetch_news():
             continue
         seen.add(key)
         uniq.append(it)
-    per, balanced = {}, []
-    for it in uniq:
-        per[it['s']] = per.get(it['s'], 0) + 1
-        if per[it['s']] <= 25:
-            balanced.append(it)
-    uniq = balanced[:NEWS_CAP]
-
+    # a rolling window, not a selection: everything published inside it is kept
+    import time as _time
+    cutoff = int(_time.time()) - NEWS_WINDOW_DAYS * 86400
+    uniq = [it for it in uniq if (it.get('ts') or 0) >= cutoff]
     path = ROOT / 'news.json'
     old = []
     if path.exists():
@@ -249,16 +281,28 @@ def fetch_news():
             continue
         keys.add(k)
         merged.append(it)
-    merged = merged[:NEWS_CAP]
+    merged = [it for it in merged if (it.get('ts') or 0) >= cutoff]
     path.write_text(json.dumps({'updated': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
                                 'items': merged}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print('wrote news.json with %d items' % len(merged))
     return merged, failed
 
 
-NEWS_ITEM = ('<li class="nitem"><a href="%s" target="_blank" rel="noopener noreferrer">'
-             '<span class="nsrc">%s</span><span class="ntime">%s</span>'
-             '<span class="nhead">%s</span><span class="nsum">%s</span></a></li>')
+NEWS_ITEM = ('<li class="ncard"><a class="ncard-a" href="%s" target="_blank" rel="noopener noreferrer">'
+             '%s'
+             '<span class="nbody">'
+             '<span class="nhead">%s</span>'
+             '<span class="nmeta"><span class="nsrc">%s</span><span class="ntime">%s</span></span>'
+             '<span class="nopen">Read on %s</span>'
+             '</span></a></li>')
+
+
+def _thumb(img, source):
+    if img:
+        return ('<span class="nthumb"><img src="%s" alt="" width="480" height="270" loading="lazy" '
+                'decoding="async" referrerpolicy="no-referrer" '
+                'onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>') % esc(img)
+    return '<span class="nthumb nthumb-ph" aria-hidden="true"><span>%s</span></span>' % esc(source[:2].upper())
 
 
 def build_news_page(tpl):
@@ -289,7 +333,9 @@ def build_news_page(tpl):
                         '<script type="application/ld+json">%s</script>\n</head>' % (BASE, ld), 1)
 
     days, order = {}, []
-    for it in items:
+    total = len(items)
+    first = items[:NEWS_FIRST_PAGE]
+    for it in first:
         try:
             day = datetime.datetime.utcfromtimestamp(it['ts']).strftime('%Y-%m-%d') if it.get('ts') else 'Undated'
         except Exception:
@@ -307,16 +353,18 @@ def build_news_page(tpl):
         except Exception:
             pass
         body.append('<h2 class="nday">%s</h2>' % esc(label))
-        body.append('<ul class="nlist">')
+        body.append('<ul class="ncards">')
         for it in days[day]:
             when = ''
             try:
                 when = datetime.datetime.utcfromtimestamp(it['ts']).strftime('%H:%M')
             except Exception:
                 pass
-            body.append(NEWS_ITEM % (esc(it['u']), esc(it['s']), when, esc(it['t']), esc(it['d'])))
+            body.append(NEWS_ITEM % (esc(it['u']), _thumb(it.get('i', ''), it['s']),
+                                     esc(it['t']), esc(it['s']), when, esc(it['s'])))
         body.append('</ul>')
 
+    sources = ', '.join(sorted({it['s'] for it in items}))
     page = head + """
 <body data-news="1">
 <header class="top">
@@ -325,20 +373,79 @@ def build_news_page(tpl):
   </a>
   <div class="ctl">
     <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
-    <a class="home-btn" href="../news/" aria-label="News"><span>News</span></a>
   </div>
 </header>
 <main class="wrap" style="display:block">
-  <div class="main" style="padding:40px 32px 64px">
+  <div class="main nmain" style="padding:40px 32px 64px">
     <p class="kicker"><b>NEWS</b> &middot; technology and AI</p>
     <h1 id="title" style="margin:10px 0 8px">Latest stories</h1>
-    <p class="nmeta">Updated %s &middot; The Verge, TechCrunch, Ars Technica, Hacker News, OpenAI, Hugging Face</p>
-    %s
+    <p class="nmeta">__TOTAL__ stories &middot; updated __UPDATED__</p>
+    <p class="nmeta">__SOURCES__</p>
+__BODY__
+    <p class="nmore-wrap"><button class="nmore" id="nmore" type="button">Load more stories</button></p>
   </div>
 </main>
+<script>
+(function () {
+  var PAGE = 30, shown = __FIRST__, items = null, btn = document.getElementById('nmore');
+  var host = document.querySelector('.nmain');
+  if (!btn) return;
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function dayLabel(ts) {
+    var d = new Date(ts * 1000);
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    return days[d.getUTCDay()] + ', ' + pad(d.getUTCDate()) + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+  function card(it) {
+    var img = it.i
+      ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>'
+      : '<span class="nthumb nthumb-ph" aria-hidden="true"><span>' + esc((it.s || '').slice(0, 2).toUpperCase()) + '</span></span>';
+    var when = it.ts ? new Date(it.ts * 1000).toISOString().slice(11, 16) : '';
+    return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
+      '<span class="nbody"><span class="nhead">' + esc(it.t) + '</span>' +
+      '<span class="nmeta"><span class="nsrc">' + esc(it.s) + '</span><span class="ntime">' + when + '</span></span>' +
+      '<span class="nopen">Read on ' + esc(it.s) + '</span></span></a></li>';
+  }
+  function render() {
+    var next = items.slice(shown, shown + PAGE);
+    var frag = document.createDocumentFragment();
+    var heads = document.querySelectorAll('.nday');
+    var currentDay = heads.length ? heads[heads.length - 1].textContent : null;
+    var ul = null;
+    next.forEach(function (it) {
+      var dl = dayLabel(it.ts);
+      if (dl !== currentDay) {
+        var h = document.createElement('h2'); h.className = 'nday'; h.textContent = dl;
+        frag.appendChild(h);
+        ul = document.createElement('ul'); ul.className = 'ncards'; frag.appendChild(ul);
+        currentDay = dl;
+      }
+      if (!ul) { ul = document.createElement('ul'); ul.className = 'ncards'; frag.appendChild(ul); }
+      ul.insertAdjacentHTML('beforeend', card(it));
+    });
+    host.appendChild(frag);
+    shown += next.length;
+    if (shown >= items.length && btn.parentNode) btn.parentNode.removeChild(btn);
+  }
+  btn.addEventListener('click', function () {
+    btn.disabled = true; btn.textContent = 'Loading...';
+    if (items) { btn.disabled = false; btn.textContent = 'Load more stories'; render(); return; }
+    fetch('../news.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      items = d.items || [];
+      btn.disabled = false; btn.textContent = 'Load more stories';
+      render();
+    }).catch(function () { btn.disabled = false; btn.textContent = 'Could not load more'; });
+  });
+})();
+</script>
 </body>
 </html>
-""" % (esc(data.get('updated', '')), '\n    '.join(body))
+"""
+    page = (page.replace('__TOTAL__', str(total)).replace('__UPDATED__', esc(data.get('updated', '')))
+                .replace('__SOURCES__', esc(sources)).replace('__BODY__', '\n    '.join(body))
+                .replace('__FIRST__', str(NEWS_FIRST_PAGE)))
     (ROOT / 'news').mkdir(exist_ok=True)
     (ROOT / 'news' / 'index.html').write_text(page, encoding='utf-8')
     print('wrote news/index.html with %d items' % len(items))
