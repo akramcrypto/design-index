@@ -228,19 +228,26 @@ def fetch_news():
     import urllib.request, email.utils, datetime
     items, failed = [], []
     for name, url in FEEDS:
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': NEWS_UA,
-                                                       'Accept': 'application/rss+xml,application/xml,text/xml,*/*'})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                raw = r.read()
-            got = _parse_feed(raw, name)
-            if not got:
-                failed.append(name)
+        got, last = [], ''
+        # two attempts: a single timeout or 503 is not a dead feed
+        for attempt in (1, 2):
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': NEWS_UA,
+                                                           'Accept': 'application/rss+xml,application/xml,text/xml,*/*'})
+                with urllib.request.urlopen(req, timeout=25) as r:
+                    raw = r.read()
+                got = _parse_feed(raw, name)
+                last = 'empty feed' if not got else ''
+                if got:
+                    break
+            except Exception as exc:
+                last = str(exc)
+        if got:
             items.extend(got)
             print('%-14s %d items' % (name, len(got)))
-        except Exception as exc:
+        else:
             failed.append(name)
-            print('%-14s FAILED %s' % (name, exc))
+            print('%-14s FAILED %s' % (name, last))
 
     def stamp(it):
         try:
@@ -329,6 +336,13 @@ def build_news_page(tpl):
     head = re.sub(r'<link rel="canonical"[^>]*>', '', head)
     head = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + app_version(), head)
     head = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + css_version(), head)
+    # the page is served from /news/, so every asset it points at lives one level up
+    for asset in ['style.css', 'app.js', 'theme.js', 'favicon.svg', 'og.png',
+                  'bricolage-latin.woff2', 'bricolage-latin-ext.woff2',
+                  'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
+                  'plex-arabic-400.woff2', 'plex-arabic-600.woff2']:
+        head = head.replace('href="%s' % asset, 'href="../%s' % asset)
+        head = head.replace('src="%s' % asset, 'src="../%s' % asset)
     ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
                      "name": "News · technology and AI", "numberOfItems": len(items),
                      "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": it['t'],
