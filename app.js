@@ -365,7 +365,7 @@
     input.setAttribute('aria-label', t('searchAria'));
 
     $('#lang').setAttribute('aria-label', t('langLabel'));
-    var hb = document.querySelector('.home-btn');
+    var hb = document.querySelector('.ctl .home-btn:not(.news-btn):not(.saved-btn)');
     if (hb) { var hl = t('home'); hb.setAttribute('aria-label', hl); hb.querySelector('span').textContent = hl; }
     $('#lang').setAttribute('title', t('langLabel'));
     var seg = document.querySelector('.seg'); if (seg) seg.setAttribute('aria-label', t('sortAria'));
@@ -958,9 +958,12 @@
      file stays served until the switch lands, so a deploy can never 404 the data. */
 
   /* header home button: lands on the site root, never on a hash route */
+  var HOME_SEL = '.ctl .home-btn:not(.news-btn):not(.saved-btn)';
   (function homeButton(){
     var ctl = document.querySelector('.ctl');
-    if (!ctl || document.querySelector('.home-btn')) return;
+    if (!ctl || document.querySelector(HOME_SEL)) return;
+    /* the index is home: only a category page needs a way back to it */
+    if (document.body.getAttribute('data-cat') === null) return;
     var a = document.createElement('a');
     a.className = 'home-btn';
     a.href = DATA_BASE || './';

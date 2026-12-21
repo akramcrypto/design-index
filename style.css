@@ -794,3 +794,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .ctl .saved-n[hidden]{display:none}
 .ctl .saved-btn.has-saved{border-color:rgba(255,74,28,.4)}
 .chip.chip-p{color:var(--mute)}
+
+/* the saved button keeps its own class: the home button is a different link */
+.ctl .saved-btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);
+  color:var(--ink);font:inherit;font-size:13px;font-weight:600;letter-spacing:.01em;
+  text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.ctl .saved-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round}
+.ctl .saved-btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}
+.ctl .saved-btn.has-saved{border-color:rgba(255,74,28,.45)}
+.ctl .saved-btn.has-saved svg{fill:rgba(255,74,28,.85);stroke:var(--acc)}
+@media (max-width:760px){
+  .ctl .saved-btn{height:32px;padding:0 10px;gap:6px;font-size:12.5px}
+  .ctl .saved-btn svg{width:14px;height:14px}
+}
+@media (max-width:400px){
+  .ctl .saved-btn{padding:0;width:32px;justify-content:center}
+  .ctl .saved-btn span:not(.saved-n){display:none}
+}
