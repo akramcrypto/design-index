@@ -304,10 +304,15 @@ body::before{
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
   transform:translateZ(0);
   background-color:#050508;
-  background-image:url("bg-1600.jpg");
-  background-image:-webkit-image-set(url("bg-1600.webp") type("image/webp"), url("bg-1600.jpg") type("image/jpeg"));
-  background-image:image-set(url("bg-1600.webp") type("image/webp"), url("bg-1600.jpg") type("image/jpeg"));
-  background-size:cover; background-position:center top; background-repeat:no-repeat;
+  /* the scrim rides on the image itself, so nothing else has to change to make
+     the text hold up over the bright sky */
+  background-image:linear-gradient(180deg, rgba(5,5,8,.16) 0%, rgba(5,5,8,.40) 58%, rgba(5,5,8,.66) 100%),
+                   url("bg-wide-1600.jpg");
+  background-image:linear-gradient(180deg, rgba(5,5,8,.16) 0%, rgba(5,5,8,.40) 58%, rgba(5,5,8,.66) 100%),
+                   -webkit-image-set(url("bg-wide-1600.webp") type("image/webp"), url("bg-wide-1600.jpg") type("image/jpeg"));
+  background-image:linear-gradient(180deg, rgba(5,5,8,.16) 0%, rgba(5,5,8,.40) 58%, rgba(5,5,8,.66) 100%),
+                   image-set(url("bg-wide-1600.webp") type("image/webp"), url("bg-wide-1600.jpg") type("image/jpeg"));
+  background-size:cover, cover; background-position:center top, center top; background-repeat:no-repeat, no-repeat;
 }
 .spot{display:none}
 .grain{display:none}
@@ -335,10 +340,14 @@ body::before{
   .top,
   .wrap{width:calc(100% - 20px)}
   body::before{
-    background-image:url("bg-900.jpg");
-    background-image:-webkit-image-set(url("bg-900.webp") type("image/webp"), url("bg-900.jpg") type("image/jpeg"));
-    background-image:image-set(url("bg-900.webp") type("image/webp"), url("bg-900.jpg") type("image/jpeg"));
-    background-position:center center;
+    /* the phone gets the picture as he sent it, full height */
+    background-image:linear-gradient(180deg, rgba(5,5,8,.10) 0%, rgba(5,5,8,.34) 55%, rgba(5,5,8,.62) 100%),
+                     url("bg-tall-736.jpg");
+    background-image:linear-gradient(180deg, rgba(5,5,8,.10) 0%, rgba(5,5,8,.34) 55%, rgba(5,5,8,.62) 100%),
+                     -webkit-image-set(url("bg-tall-736.webp") type("image/webp"), url("bg-tall-736.jpg") type("image/jpeg"));
+    background-image:linear-gradient(180deg, rgba(5,5,8,.10) 0%, rgba(5,5,8,.34) 55%, rgba(5,5,8,.62) 100%),
+                     image-set(url("bg-tall-736.webp") type("image/webp"), url("bg-tall-736.jpg") type("image/jpeg"));
+    background-size:cover, cover; background-position:center top, center top;
   }
 }
 
