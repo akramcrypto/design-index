@@ -299,7 +299,7 @@ NEWS_ITEM = ('<li class="ncard"><a class="ncard-a" href="%s" target="_blank" rel
              '%s'
              '<span class="nbody">'
              '<span class="nhead">%s</span>'
-             '<span class="nmeta"><span class="nsrc">%s</span><span class="ntime">%s</span></span>'
+             '<span class="nmeta"><span class="nsrc">%s</span><span class="ntime" data-ts="__TS__">%s</span></span>'
              '<span class="nopen">Read on %s</span>'
              '</span></a></li>')
 
@@ -381,8 +381,9 @@ def build_news_page(tpl):
                 when = datetime.datetime.utcfromtimestamp(it['ts']).strftime('%H:%M')
             except Exception:
                 pass
-            body.append(NEWS_ITEM % (esc(it['u']), _thumb(it.get('i', ''), it['s']),
-                                     esc(it['t']), esc(it['s']), when, esc(it['s'])))
+            body.append(NEWS_ITEM.replace('__TS__', str(int(it.get('ts') or 0))) % (
+                esc(it['u']), _thumb(it.get('i', ''), it['s']),
+                esc(it['t']), esc(it['s']), when, esc(it['s'])))
         body.append('</ul>')
 
     sources = ', '.join(sorted({it['s'] for it in items}))
@@ -412,6 +413,12 @@ __BODY__
   var host = document.querySelector('.nmain');
   if (!btn) return;
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function localHM(ts) { var d = new Date(ts * 1000); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  // the markup ships UTC; a reader should see their own clock
+  Array.prototype.forEach.call(document.querySelectorAll('.ntime[data-ts]'), function (el) {
+    var ts = parseInt(el.getAttribute('data-ts'), 10);
+    if (ts) el.textContent = localHM(ts);
+  });
   function dayLabel(ts) {
     var d = new Date(ts * 1000);
     var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -423,7 +430,7 @@ __BODY__
     var img = it.i
       ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>'
       : '<span class="nthumb nthumb-ph" aria-hidden="true"><span>' + esc((it.s || '').slice(0, 2).toUpperCase()) + '</span></span>';
-    var when = it.ts ? new Date(it.ts * 1000).toISOString().slice(11, 16) : '';
+    var when = it.ts ? localHM(it.ts) : '';
     return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
       '<span class="nbody"><span class="nhead">' + esc(it.t) + '</span>' +
       '<span class="nmeta"><span class="nsrc">' + esc(it.s) + '</span><span class="ntime">' + when + '</span></span>' +
@@ -464,7 +471,13 @@ __BODY__
 </body>
 </html>
 """
-    page = (page.replace('__TOTAL__', str(total)).replace('__UPDATED__', esc(data.get('updated', '')))
+    stamp = data.get('updated', '')
+    try:
+        d = datetime.datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%SZ')
+        stamp = d.strftime('%d %B %Y, %H:%M') + ' UTC'
+    except Exception:
+        pass
+    page = (page.replace('__TOTAL__', str(total)).replace('__UPDATED__', esc(stamp))
                 .replace('__SOURCES__', esc(sources)).replace('__BODY__', '\n    '.join(body))
                 .replace('__FIRST__', str(NEWS_FIRST_PAGE)))
     (ROOT / 'news').mkdir(exist_ok=True)
