@@ -367,7 +367,7 @@ def build_news_page(tpl):
     head = head.replace('</head>', '<link rel="canonical" href="%snews/">\n'
                         '<script type="application/ld+json">%s</script>\n%s</head>' % (BASE, ld, nmore), 1)
 
-    logos = logo_manifest()
+    logos = logos_norm()
     days, order = {}, []
     total = len(items)
     first = items[:NEWS_FIRST_PAGE]
@@ -643,6 +643,17 @@ LOGO_CANDIDATES = [
       'https://alistapart.com/apple-touch-icon.png']),  # the laurel is their mark; the
                                                          # apple-touch-icon is a blank plate
 ]
+
+
+def logos_norm():
+    """{source: {'f': file, 'px': size}} whichever manifest shape is on disk."""
+    out = {}
+    for name, val in logo_manifest().items():
+        if isinstance(val, dict) and val.get('f'):
+            out[name] = {'f': val['f'], 'px': int(val.get('px') or 64)}
+        elif isinstance(val, str) and val:
+            out[name] = {'f': val, 'px': 64}
+    return out
 
 
 def logo_manifest():
