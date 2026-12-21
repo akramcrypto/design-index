@@ -153,8 +153,8 @@ def write_404(root_html):
     head = re.sub(r'<link rel="canonical"[^>]*>', '', head)
     body = """<body>
 <header class="top">
-  <a class="mark" href="./" aria-label="AKRAM / INDEX, home">
-    <span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span>
+  <a class="mark" href="./" aria-label="AKRAM / INDEX, home" dir="ltr">
+    <span class="mark-a" aria-hidden="true">αƙɾαɱ ʅɱ</span>
   </a>
   <div class="find">
     <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
@@ -459,8 +459,8 @@ def build_news_page(tpl):
     page = head + """
 <body data-news="1">
 <header class="top">
-  <a class="mark" href="../" aria-label="AKRAM / INDEX, home">
-    <span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span>
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home" dir="ltr">
+    <span class="mark-a" aria-hidden="true">αƙɾαɱ ʅɱ</span>
   </a>
   <div class="find">
     <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
@@ -875,7 +875,7 @@ SITE_HEAD = """<!doctype html>
 </head>
 <body data-page="site" data-base="../../">
 <header class="top">
-  <a class="mark" href="../../" aria-label="AKRAM / INDEX, home"><span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span></a>
+  <a class="mark" href="../../" aria-label="AKRAM / INDEX, home" dir="ltr"><span class="mark-a" aria-hidden="true">αƙɾαɱ ʅɱ</span></a>
   <div class="find">
     <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
@@ -1018,7 +1018,7 @@ SAVED_PAGE = """<!doctype html>
 </head>
 <body data-page="saved" data-base="../">
 <header class="top">
-  <a class="mark" href="../" aria-label="AKRAM / INDEX, home"><span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span></a>
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home" dir="ltr"><span class="mark-a" aria-hidden="true">αƙɾαɱ ʅɱ</span></a>
   <div class="find">
     <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">

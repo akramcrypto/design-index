@@ -855,3 +855,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   .top .find{order:3;flex:1 1 100%;min-width:0;height:34px}
   .top .find #q{min-width:0}
 }
+
+/* ---------- the wordmark ----------
+   The header brand is drawn, not read: those glyphs are a picture of his name.
+   The link, the title, the JSON-LD and the share tags all still say
+   "AKRAM / INDEX", and the drawn span is hidden from assistive tech.
+   None of the site's other faces carry U+0199, U+0271, U+027E, U+0285 or U+03B1,
+   so without this subset the word would break into two or three faces. */
+@font-face{
+  font-family:"BrandMark";
+  src:url("brand-mark.woff") format("woff");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+.mark .mark-a{
+  font-family:"BrandMark","Bricolage",system-ui,sans-serif;
+  font-weight:400; font-size:15px; line-height:1; letter-spacing:.035em;
+  color:var(--ink); white-space:nowrap;
+}
+@media (max-width:760px){
+  .mark .mark-a{font-size:14.5px; letter-spacing:.02em}
+}
+@media (max-width:400px){
+  .mark .mark-a{font-size:13.5px}
+}
