@@ -1,19 +1,70 @@
 {
-  "A List Apart": "a-list-apart.png",
-  "Ars Technica": "ars-technica.png",
-  "CSS-Tricks": "css-tricks.png",
-  "Engadget": "engadget.png",
-  "GitHub Blog": "github-blog.png",
-  "Google DeepMind": "google-deepmind.png",
-  "Hacker News": "hacker-news.png",
-  "Hugging Face": "hugging-face.png",
-  "MIT Technology Review": "mit-technology-review.png",
-  "NN/g": "nngroup.png",
-  "OpenAI": "openai.png",
-  "Smashing Magazine": "smashing-magazine.png",
-  "TechCrunch": "techcrunch.png",
-  "The Register": "the-register.png",
-  "The Verge": "the-verge.png",
-  "Wired": "wired.png",
-  "web.dev": "web-dev.png"
+  "A List Apart": {
+    "f": "a-list-apart.png",
+    "px": 96
+  },
+  "Ars Technica": {
+    "f": "ars-technica.png",
+    "px": 96
+  },
+  "CSS-Tricks": {
+    "f": "css-tricks.png",
+    "px": 96
+  },
+  "Engadget": {
+    "f": "engadget.png",
+    "px": 96
+  },
+  "GitHub Blog": {
+    "f": "github-blog.png",
+    "px": 96
+  },
+  "Google DeepMind": {
+    "f": "google-deepmind.png",
+    "px": 32
+  },
+  "Hacker News": {
+    "f": "hacker-news.png",
+    "px": 96
+  },
+  "Hugging Face": {
+    "f": "hugging-face.png",
+    "px": 96
+  },
+  "MIT Technology Review": {
+    "f": "mit-technology-review.png",
+    "px": 96
+  },
+  "NN/g": {
+    "f": "nngroup.png",
+    "px": 96
+  },
+  "OpenAI": {
+    "f": "openai.png",
+    "px": 96
+  },
+  "Smashing Magazine": {
+    "f": "smashing-magazine.png",
+    "px": 96
+  },
+  "TechCrunch": {
+    "f": "techcrunch.png",
+    "px": 96
+  },
+  "The Register": {
+    "f": "the-register.png",
+    "px": 96
+  },
+  "The Verge": {
+    "f": "the-verge.png",
+    "px": 96
+  },
+  "Wired": {
+    "f": "wired.png",
+    "px": 96
+  },
+  "web.dev": {
+    "f": "web-dev.png",
+    "px": 96
+  }
 }
