@@ -1102,7 +1102,16 @@
     $('#foot-n').textContent = fmt(SITES.length);
     $('#foot-c').textContent = CATS.length;
 
+    /* The index warms on idle, so a fast typist can be mid-query when it
+       arrives. readHash() would then wipe the field and leave results under an
+       empty box, so put back whatever was typed. */
+    var typed = input.value;
     readHash();
+    if (typed.trim() && !input.value.trim()) {
+      state.q = typed;
+      input.value = typed;
+      writeHash();
+    }
     /* A statically generated page names its category on <body>; the hash route
        wins when present, so this only fills in when there is no hash. */
     var _staticCat = document.body.getAttribute('data-cat');

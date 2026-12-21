@@ -167,6 +167,33 @@ def main():
     finally:
         proc.terminate()
 
+    # the search field has to survive the index boot: typing before the data is
+    # ready used to be wiped by the routing pass that runs when it lands
+    tab = None
+    proc = subprocess.Popen(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu',
+                             '--remote-debugging-port=%d' % PORT,
+                             '--user-data-dir=/tmp/cdp-layout-%d' % PORT, 'about:blank'],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        tab = Tab(PORT)
+        tab.cmd('Page.enable')
+        tab.cmd('Emulation.setDeviceMetricsOverride', width=1440, height=900, deviceScaleFactor=1, mobile=False)
+        tab.cmd('Page.navigate', url=base + '?cb=%d' % time.time())
+        time.sleep(0.3)
+        tab.evaluate("document.getElementById('q').focus(); 1")
+        tab.cmd('Input.insertText', text='gradient')
+        time.sleep(3.4)
+        typed = tab.evaluate("document.getElementById('q').value")
+        found = tab.evaluate("document.querySelectorAll('#list .row').length")
+        rows += 1
+        if typed != 'gradient' or not found:
+            fails += 1
+            print('FAIL typed search after the index boot  field %r, %s rows' % (typed, found))
+        else:
+            print('ok   typed search after the index boot  field %r, %d rows' % (typed, found))
+    finally:
+        proc.terminate()
+
     print('\n%d page-width combinations checked, %d failed' % (rows, fails))
     return 1 if fails else 0
 
