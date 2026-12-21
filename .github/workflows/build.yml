@@ -7,6 +7,9 @@ on:
       - 'c/**'
       - 'sitemap.xml'
   workflow_dispatch:
+  schedule:
+    # hourly refresh of the news page; the feeds are pulled by tools/build_static.py --news
+    - cron: '17 * * * *'
 
 permissions:
   contents: write
@@ -48,11 +51,15 @@ jobs:
           python3 -c "import json,subprocess,sys;name=(open('data-current.txt').read().strip() or 'sites.json');d=json.load(open(name));subprocess.run([sys.executable,'tools/make_card.py',format(len(d['sites']),','),str(len(d['categories'])),'og.png'],check=True)"
       - name: Generate category pages and sitemap
         run: python3 tools/build_static.py
+      - name: Refresh the news page
+        # hourly on the schedule, on demand, and once when there is no news.json yet
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || hashFiles('news.json') == ''
+        run: python3 tools/build_static.py --news
       - name: Commit the regenerated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A c sitemap.xml index.html og.png 404.html
+          git add -A c sitemap.xml index.html og.png
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0
