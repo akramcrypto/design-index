@@ -11,6 +11,43 @@ import json, os, re, html, hashlib, datetime, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://akramcrypto.github.io/design-index/'
 
+# One stamp per build. Every page bakes it into its head and the build writes
+# version.json with it: a page served from the browser cache can then notice it is
+# older than what is deployed and reload itself once.
+BUILD = datetime.datetime.utcnow().strftime('%Y%m%d%H%M%S')
+
+VCHECK_JS = (
+    "(function(){var m=document.querySelector('meta[name=\"build\"]');if(!m)return;"
+    "var me=m.getAttribute('content');"
+    "function go(){try{"
+    "fetch('%sversion.json?t='+Date.now(),{cache:'no-store'}).then(function(r){"
+    "return r.ok?r.json():null;}).then(function(d){"
+    "if(!d||!d.build||d.build===me)return;"
+    "var n=0;try{n=parseInt(sessionStorage.getItem('vb-n')||'0',10);"
+    "if(n>=2)return;"
+    "if(sessionStorage.getItem('vb-b')===d.build)return;"
+    "sessionStorage.setItem('vb-n',String(n+1));"
+    "sessionStorage.setItem('vb-b',d.build);}catch(e){}"
+    "var s=location.search,q=s?(s+'&'):'?';"
+    "location.replace(location.pathname+q+'vb='+encodeURIComponent(d.build)+(location.hash||''));"
+    "}).catch(function(){});}catch(e){}}"
+    "if(document.readyState==='complete'){setTimeout(go,800);}"
+    "else{window.addEventListener('load',function(){setTimeout(go,800);});}})();")
+
+
+def strip_vcheck(html):
+    """Remove a previous build's stamp and check, so a rebuild never stacks them."""
+    html = re.sub(r'<meta name="build" content="[^"]*">\n?', '', html)
+    html = re.sub(r'<script>\(function\(\)\{var m=document\.querySelector.*?</script>\n?',
+                  '', html, flags=re.S)
+    return html
+
+
+def vcheck(prefix):
+    """The build stamp and the one-shot freshness check, for one page depth."""
+    return ('<meta name="build" content="%s">\n<script>%s</script>\n</head>'
+            % (BUILD, VCHECK_JS % prefix))
+
 def read_data_name():
     p = ROOT / 'data-current.txt'
     if p.exists():
@@ -134,7 +171,7 @@ def write_404(root_html):
 </body>
 </html>
 """
-    (ROOT / '404.html').write_text(head + body, encoding='utf-8')
+    (ROOT / '404.html').write_text(head.replace('</head>', vcheck('')) + body, encoding='utf-8')
 
 
 
@@ -365,7 +402,8 @@ def build_news_page(tpl):
     # the load-more control lives in the generated page, so it ships with it
     nmore = ('<style>%s</style>\n' % NMORE_CSS)
     head = head.replace('</head>', '<link rel="canonical" href="%snews/">\n'
-                        '<script type="application/ld+json">%s</script>\n%s</head>' % (BASE, ld, nmore), 1)
+                        '<script type="application/ld+json">%s</script>\n%s%s</head>'
+                        % (BASE, ld, nmore, vcheck('../')), 1)
 
     logos = logos_norm()
     days, order = {}, []
@@ -746,7 +784,7 @@ def main():
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
     cats, sites = data['categories'], data['sites']
-    tpl = (ROOT / 'index.html').read_text(encoding='utf-8')
+    tpl = strip_vcheck((ROOT / 'index.html').read_text(encoding='utf-8'))
     ver = app_version()
     cssver = css_version()
 
@@ -834,7 +872,7 @@ def main():
         page = re.sub(r'(<span id="foot-c">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(cats):,}" + m.group(2), page, count=1)
         d = ROOT / 'c' / c['id']
         d.mkdir(parents=True, exist_ok=True)
-        (d / 'index.html').write_text(page, encoding='utf-8')
+        (d / 'index.html').write_text(page.replace('</head>', vcheck('../../')), encoding='utf-8')
         written += 1
 
     # the root landing page doubles as the template: keep its served numbers honest too
@@ -856,8 +894,8 @@ def main():
     root = re.sub(r'(<p class="kicker" id="kicker">).*?(</p>)',
                   lambda m: m.group(1) + '<b>INDEX</b> &middot; %d categories' % len(cats) + m.group(2),
                   root, count=1, flags=re.S)
-    if root != tpl:
-        (ROOT / 'index.html').write_text(root, encoding='utf-8')
+    # written every build: the stamp has to move with the deploy
+    (ROOT / 'index.html').write_text(root.replace('</head>', vcheck('')), encoding='utf-8')
     write_404(root)
 
     if (ROOT / 'news.json').exists():
@@ -870,6 +908,7 @@ def main():
         sm.append('  <url><loc>%sc/%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % (BASE, c['id'], today))
     sm.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
+    (ROOT / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
     print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(cats) + 1, data_name, ver))
 
 if __name__ == '__main__':
