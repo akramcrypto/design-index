@@ -5,7 +5,7 @@ Run it after a deploy:  python3 tools/test_site.py
 Every check below is an assertion about what a visitor actually receives.
 A fix that matters gets a check here so it cannot come back.
 """
-import argparse, json, random, re, sys, time, urllib.request, urllib.error
+import argparse, html, json, random, re, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 BASE = 'https://akramcrypto.github.io/design-index/'
@@ -166,7 +166,7 @@ def main():
             cat_problems.append('%s: json-ld does not parse' % c['id'])
         if 'class="row-fav"' not in page or 'class="row-more"' not in page:
             cat_problems.append('%s: a row is missing its save or details control' % c['id'])
-        if ('data-c="%s"' % c['name'].replace('"', '&quot;')) not in page:
+        if ('data-c="%s"' % html.escape(c['name'], quote=True)) not in page:
             cat_problems.append('%s: saved rows do not carry their category' % c['id'])
         if '<a class="row-main" href=' not in page:
             cat_problems.append('%s: rows lost their direct link' % c['id'])
