@@ -309,10 +309,15 @@ def _thumb(img, source):
         return ('<span class="nthumb"><img src="%s" alt="" width="480" height="270" loading="lazy" '
                 'decoding="async" referrerpolicy="no-referrer" '
                 'onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>') % esc(img)
-    return '<span class="nthumb nthumb-ph" aria-hidden="true"><span>%s</span></span>' % esc(source[:2].upper())
+    return '<span class="nthumb nthumb-ph" aria-hidden="true">' + NLOGO + '</span>'
+
+
+NLOGO = '<svg class="nlogo" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="8" height="36" rx="4" fill="#FF4A1C"/><rect x="27" y="14" width="8" height="36" rx="4" fill="#EDEAE3"/><rect x="40" y="14" width="8" height="24" rx="4" fill="#EDEAE3"/></svg>'
 
 
 NMORE_CSS = (
+    '.nthumb-ph .nlogo{width:72px;height:72px;display:block;opacity:.94}'
+    '@media (max-width:640px){.nthumb-ph .nlogo{width:58px;height:58px}}'
     '.nmore-wrap{margin:28px 0 0;text-align:center}.nmore{font:inherit;font-size:.9rem;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--hair);border-radius:999px;padding:11px 22px;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease)}.nmore:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}.nmore[disabled]{opacity:.6;cursor:default}'
 )
 
@@ -517,6 +522,7 @@ __BODY__
 </script>
 <script>
 (function () {
+  var NLOGO_JS = '<svg class="nlogo" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="8" height="36" rx="4" fill="#FF4A1C"/><rect x="27" y="14" width="8" height="36" rx="4" fill="#EDEAE3"/><rect x="40" y="14" width="8" height="24" rx="4" fill="#EDEAE3"/></svg>';
   var PAGE = 30, shown = __FIRST__, items = null, btn = document.getElementById('nmore');
   var host = document.querySelector('.nmain');
   if (!btn) return;
@@ -537,7 +543,7 @@ __BODY__
   function card(it) {
     var img = it.i
       ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'
-      : '<span class="nthumb nthumb-ph" aria-hidden="true"><span>' + esc((it.s || '').slice(0, 2).toUpperCase()) + '</span></span>';
+      : '<span class="nthumb nthumb-ph" aria-hidden="true">' + NLOGO_JS + '</span>';
     var when = it.ts ? localHM(it.ts) : '';
     return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
       '<span class="nbody"><span class="nhead">' + esc(it.t) + '</span>' +
