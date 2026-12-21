@@ -5,6 +5,12 @@
   var $ = function (s) { return document.querySelector(s); };
   var el = function (t, c) { var n = document.createElement(t); if (c) n.className = c; return n; };
 
+  /* Base URL for data files and generated pages: the directory app.js was served
+     from, so the same code works at /, at /c/<slug>/ and on a site page. */
+  var _scriptEl = document.querySelector('script[src*="app.js"]');
+  var DATA_BASE = _scriptEl ? _scriptEl.getAttribute('src').replace(/app\.js(\?.*)?$/, '') : '';
+  var _srcMeta = document.querySelector('meta[name="sites-src"]');
+
   var rail = $('#rail'), list = $('#list'), empty = $('#empty'), sentinel = $('#sentinel');
   var titleEl = $('#title'), kickerEl = $('#kicker'), numEl = $('#num'), numLbl = $('#num-l');
   var input = $('#q'), hint = $('#hint');
@@ -24,6 +30,18 @@
   function domain(u) {
     try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; }
   }
+  /* The slug the build gives a site page: the host, then a stable 32-bit hash of
+     the exact URL. The generator and this file must agree, or a row links nowhere. */
+  function h32(str) {
+    var bytes = new TextEncoder().encode(str), h = 2166136261;
+    for (var i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+  function slugOf(u) {
+    var base = domain(u).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'site';
+    return base + '-' + h32(u);
+  }
+  function siteHref(u) { return DATA_BASE + 's/' + slugOf(u) + '/'; }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function fmt(n) { return n.toLocaleString('en-US'); }
 
@@ -179,9 +197,12 @@
       sortRows(out);
     } else {
       for (i = 0; i < SITES.length; i++) if (SITES[i].c.indexOf(state.cat) > -1) out.push(SITES[i]);
-      if (state.price !== 'all' && isPriceCat(state.cat) && PRICING && PRICING.sites) {
+      if (state.price !== 'all' && PRICING) {
         var keep = [];
-        for (i = 0; i < out.length; i++) if (PRICING.sites[out[i].u] === state.price) keep.push(out[i]);
+        for (i = 0; i < out.length; i++) {
+          var pv = priceOf(out[i]);
+          if (state.price === 'unknown' ? !pv : pv === state.price) keep.push(out[i]);
+        }
         out = keep;
       }
       sortRows(out);
@@ -240,11 +261,13 @@
       searchPlaceholder: 'Search every site', searchPlaceholderShort: 'Search', popularNear: 'Popular',
       sortAz: 'A\u2013Z', sortNew: 'Newest', sortRank: 'Popular', shuffle: 'Shuffle', home: 'Home',
       priceAll: 'All', priceFree: 'Free', pricePaid: 'Paid',
-      priceNote: 'Pricing checked on {n} of these sites. {u} are unconfirmed.',
+      priceTier: 'Free tier', priceUnknown: 'Not confirmed',
+      priceFilterAria: 'Filter by pricing',
+      priceNote: 'Pricing is recorded for {n} of {m} sites here. {u} not confirmed.',
       skip: 'Skip to results',
       titleIndex: 'Index \u00b7 design resources', titleSearch: 'Search \u00b7 Index',
       couldNotLoad: 'Could not load', loadFailed: 'data/sites.json failed to load',
-      metaDesc: 'A working index of 8,949 design resources across 39 categories: stock photos, icons, type, code, AI tools and more.',
+      metaDesc: 'A working index of {n} design resources across {c} categories: stock photos, icons, type, code, AI tools and more.',
       themeLabel: 'Switch theme', langLabel: 'Switch language',
       searchAria: 'Search every site', sortAria: 'Sort', navAria: 'Categories'
     },
@@ -262,13 +285,16 @@
       sortAz: '\u0623\u2013\u064a', sortNew: '\u0627\u0644\u0623\u062d\u062f\u062b', sortRank: '\u0627\u0644\u0623\u0643\u062b\u0631 \u0634\u0639\u0628\u064a\u0629',
       shuffle: '\u0639\u0634\u0648\u0627\u0626\u064a', home: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
       priceAll: '\u0627\u0644\u0643\u0644', priceFree: '\u0645\u062c\u0627\u0646\u064a', pricePaid: '\u0645\u062f\u0641\u0648\u0639',
-      priceNote: '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u062a\u062d\u0642\u0642\u0629 \u0645\u0646 {n} \u0645\u0648\u0642\u0639. {u} \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629.',
+      priceTier: '\u0628\u0627\u0642\u0629 \u0645\u062c\u0627\u0646\u064a\u0629',
+      priceUnknown: '\u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629',
+      priceFilterAria: '\u062a\u0635\u0641\u064a\u0629 \u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0631',
+      priceNote: '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0633\u062c\u0651\u0644\u0629 \u0644\u0640 {n} \u0645\u0646 {m} \u0645\u0648\u0642\u0639\u064b\u0627 \u0647\u0646\u0627. {u} \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629.',
       skip: '\u062a\u062e\u0637\u0651 \u0625\u0644\u0649 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
       titleIndex: '\u0641\u0647\u0631\u0633 \u00b7 \u0645\u0648\u0627\u0631\u062f \u0627\u0644\u062a\u0635\u0645\u064a\u0645',
       titleSearch: '\u0628\u062d\u062b \u00b7 \u0627\u0644\u0641\u0647\u0631\u0633',
       couldNotLoad: '\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
       loadFailed: '\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0641\u0647\u0631\u0633',
-      metaDesc: '\u0641\u0647\u0631\u0633 \u0639\u0645\u0644\u064a \u064a\u0636\u0645 8,949 \u0645\u0648\u0631\u062f \u062a\u0635\u0645\u064a\u0645 \u0641\u064a 39 \u062a\u0635\u0646\u064a\u0641\u064b\u0627: \u0635\u0648\u0631\u060c \u0623\u064a\u0642\u0648\u0646\u0627\u062a\u060c \u062e\u0637\u0648\u0637\u060c \u0623\u062f\u0648\u0627\u062a \u0628\u0631\u0645\u062c\u064a\u0629\u060c \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u063a\u064a\u0631\u0647\u0627.',
+      metaDesc: '\u0641\u0647\u0631\u0633 \u0639\u0645\u0644\u064a \u064a\u0636\u0645 {n} \u0645\u0648\u0631\u062f \u062a\u0635\u0645\u064a\u0645 \u0641\u064a {c} \u062a\u0635\u0646\u064a\u0641\u064b\u0627: \u0635\u0648\u0631\u060c \u0623\u064a\u0642\u0648\u0646\u0627\u062a\u060c \u062e\u0637\u0648\u0637\u060c \u0623\u062f\u0648\u0627\u062a \u0628\u0631\u0645\u062c\u064a\u0629\u060c \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0648\u063a\u064a\u0631\u0647\u0627.',
       themeLabel: '\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0645\u0638\u0647\u0631',
       langLabel: '\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u0644\u063a\u0629',
       searchAria: '\u0627\u0628\u062d\u062b \u0641\u064a \u0643\u0644 \u0627\u0644\u0645\u0648\u0627\u0642\u0639',
@@ -342,7 +368,10 @@
     $('#lang').setAttribute('title', t('langLabel'));
     var seg = document.querySelector('.seg'); if (seg) seg.setAttribute('aria-label', t('sortAria'));
     var nav = document.querySelector('.rail'); if (nav) nav.setAttribute('aria-label', t('navAria'));
-    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', t('metaDesc'));
+    var md = document.querySelector('meta[name="description"]');
+    if (md && SITES.length) {
+      md.setAttribute('content', t('metaDesc').replace('{n}', fmt(SITES.length)).replace('{c}', fmt(CATS.length)));
+    }
   }
   function setLang(lang, persist) {
     state.lang = lang;
@@ -381,10 +410,38 @@
     }
   }
 
+  var SVG_STAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg>';
+  var SVG_INFO = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><path d="M8 7.3v3.6M8 5.1v.1"/></svg>';
+
+  /* the row keeps one job: the site itself opens on the main click. These two
+     controls are the only extra targets: save it, or open its page in the index. */
+  function rowControls(s, catLabel) {
+    var wrap = el('span', 'row-x');
+    var b = el('button', 'row-fav');
+    b.type = 'button';
+    b.innerHTML = SVG_STAR;
+    b.setAttribute('data-fav', s.u);
+    b.setAttribute('data-n', s.n || '');
+    b.setAttribute('data-d', s.d || '');
+    b.setAttribute('data-c', catLabel || '');
+    b.setAttribute('data-s', slugOf(s.u));
+    b.setAttribute('data-label', s.n || 'site');
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('title', 'Save ' + (s.n || 'site'));
+    b.setAttribute('aria-label', 'Save ' + (s.n || 'site'));
+    var m = el('a', 'row-more');
+    m.href = siteHref(s.u);
+    m.innerHTML = SVG_INFO;
+    m.setAttribute('title', 'Details \u00b7 ' + (s.n || ''));
+    m.setAttribute('aria-label', 'Details for ' + (s.n || 'site'));
+    wrap.appendChild(b); wrap.appendChild(m);
+    return wrap;
+  }
+
   function makeRow(s, i, q, global) {
     var li = el('li', 'row');
     li.style.setProperty('--d', Math.min(i, 16) * 11 + 'ms');
-    var a = el('a');
+    var a = el('a', 'row-main');
     a.href = s.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.title = s.n + ' · ' + domain(s.u);
 
@@ -396,7 +453,9 @@
     if (s.d) { var ds = el('span', 'ds'); highlight(ds, s.d, q); body.appendChild(ds); }
 
     var chip = el('span', 'chip');
+    var pv = priceOf(s);
     if (global && s.c.length) { chip.textContent = CATS[s.c[0]].name; }
+    else if (pv) { chip.textContent = priceLabel(pv); chip.className = 'chip chip-p'; }
     else { chip.hidden = true; chip.setAttribute('aria-hidden', 'true'); }
 
     var dm = el('span', 'dom'); dm.textContent = domain(s.u);
@@ -409,33 +468,62 @@
 
     a.appendChild(mg); a.appendChild(body); a.appendChild(chip); a.appendChild(dm); a.appendChild(svg);
     li.appendChild(a);
+    li.appendChild(rowControls(s, global && s.c.length ? CATS[s.c[0]].name : ''));
     return li;
   }
 
-  function isPriceCat(idx) {
-    return idx > -1 && CATS[idx] && CATS[idx].id === 'most-searched';
+  /* pricing.json is keyed by the site's own URL; compare on a normalised form so
+     a trailing slash or a tracking query does not lose a record */
+  function normUrl(u) {
+    return String(u || '').trim().toLowerCase()
+      .replace(/^[a-z]+:\/\//, '').split('#')[0].split('?')[0]
+      .replace(/\/+$/, '').replace(/^www\./, '');
+  }
+  var PRICE = {};
+  function priceOf(s) {
+    var v = PRICE[normUrl(s.u)];
+    return (v === 'free' || v === 'paid' || v === 'freemium') ? v : '';
+  }
+  function priceLabel(v) {
+    return v === 'free' ? t('priceFree') : v === 'paid' ? t('pricePaid')
+      : v === 'freemium' ? t('priceTier') : '';
+  }
+  function priceCounts(cat) {
+    var c = { all: 0, free: 0, paid: 0, freemium: 0, unknown: 0 };
+    for (var i = 0; i < SITES.length; i++) {
+      var s = SITES[i];
+      if (cat > -1 && s.c.indexOf(cat) < 0) continue;
+      c.all++;
+      var p = priceOf(s);
+      if (p) c[p]++; else c.unknown++;
+    }
+    return c;
   }
 
-  /* ---------- pricing chips (Most Searched only) ---------- */
+  /* ---------- the pricing filter, on every category page ---------- */
   function buildPriceBar() {
     var bar = document.getElementById('pricebar');
     if (!bar) {
       bar = el('div', 'pbar');
       bar.id = 'pricebar';
-      var head = document.querySelector('.head');
-      head.parentNode.insertBefore(bar, head.nextSibling);
+      var anchor = document.querySelector('.tools') || document.querySelector('.head');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
     }
-    var show = isPriceCat(state.cat) && !state.q.trim();
+    var show = state.cat >= 0 && !state.q.trim() && !!PRICING;
     bar.hidden = !show;
     if (!show) return;
-    var c = (PRICING && PRICING.counts) || { free: 0, paid: 0, unconfirmed: 0 };
+    var c = priceCounts(state.cat);
+    var opts = [['all', t('priceAll'), c.all], ['free', t('priceFree'), c.free],
+                ['paid', t('pricePaid'), c.paid]];
+    if (c.freemium) opts.push(['freemium', t('priceTier'), c.freemium]);
+    opts.push(['unknown', t('priceUnknown'), c.unknown]);
+    var known = {};
+    for (var oi = 0; oi < opts.length; oi++) known[opts[oi][0]] = 1;
+    if (!known[state.price]) state.price = 'all';
     bar.textContent = '';
     var group = el('div', 'seg pseg');
     group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', t('priceAll'));
-    var opts = [['all', t('priceAll'), c.free + c.paid + c.unconfirmed],
-                ['free', t('priceFree'), c.free],
-                ['paid', t('pricePaid'), c.paid]];
+    group.setAttribute('aria-label', t('priceFilterAria'));
     opts.forEach(function (o) {
       var b = el('button', 'seg-b');
       b.type = 'button';
@@ -443,19 +531,14 @@
       b.setAttribute('aria-pressed', state.price === o[0] ? 'true' : 'false');
       if (state.price === o[0]) b.classList.add('is-on');
       var lab = el('span', 'pb-l'); lab.textContent = o[1];
-      var num = el('span', 'pb-n'); num.setAttribute('dir', 'ltr'); num.textContent = fmt(o[2]);
-      b.appendChild(lab); b.appendChild(num);
+      var nn = el('span', 'pb-n'); nn.setAttribute('dir', 'ltr'); nn.textContent = fmt(o[2]);
+      b.appendChild(lab); b.appendChild(nn);
       group.appendChild(b);
     });
     bar.appendChild(group);
     var note = el('p', 'pnote');
-    var checked = 0;
-    if (PRICING && PRICING.sites) {
-      for (var pi = 0; pi < SITES.length; pi++) {
-        if (SITES[pi].c.indexOf(state.cat) > -1 && PRICING.sites[SITES[pi].u]) checked++;
-      }
-    }
-    note.textContent = t('priceNote').replace('{n}', fmt(checked)).replace('{u}', fmt(c.unconfirmed));
+    note.textContent = t('priceNote').replace('{n}', fmt(c.free + c.paid + c.freemium))
+      .replace('{m}', fmt(c.all)).replace('{u}', fmt(c.unknown));
     bar.appendChild(note);
   }
 
@@ -541,6 +624,7 @@
     requestAnimationFrame(function () {
       for (var j = 0; j < added.length; j++) added[j].classList.add('in');
     });
+    if (window.FAV) FAV.sync();
     if (io) io.disconnect();
     if (shown < rows.length) {
       io = new IntersectionObserver(function (ents) {
@@ -558,22 +642,27 @@
     if (!list || list.getAttribute('data-static') !== '1') return;
     var lis = list.querySelectorAll('li.row');
     for (var i = 0; i < lis.length; i++) {
-      var li = lis[i], a = li.querySelector('a');
+      var li = lis[i], a = li.querySelector('.row-main') || li.querySelector('a');
       if (!a) continue;
       var nm = a.querySelector('.row-n'), ds = a.querySelector('.row-d'), dm = a.querySelector('.row-u');
       if (!nm || !dm) continue;
       var name = nm.textContent, desc = ds ? ds.textContent : '', dom = dm.textContent;
+      var chipEl = a.querySelector('.chip');
+      var chipText = chipEl && !chipEl.hidden ? chipEl.textContent : '';
       var href = a.getAttribute('href');
       li.className = 'row';
       li.style.setProperty('--d', Math.min(i, 16) * 11 + 'ms');
+      a.className = 'row-main';
       a.textContent = '';
       a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.title = name + ' · ' + dom;
+      a.title = name + ' \u00b7 ' + dom;
       var mg = el('span', 'mono'); mg.textContent = monogram(name); mg.setAttribute('aria-hidden', 'true');
       var body = el('span', 'body');
       var n2 = el('span', 'nm'); n2.textContent = name; body.appendChild(n2);
       if (desc) { var d2 = el('span', 'ds'); d2.textContent = desc; body.appendChild(d2); }
-      var chip = el('span', 'chip'); chip.hidden = true; chip.setAttribute('aria-hidden', 'true');
+      var chip = el('span', 'chip');
+      if (chipText) { chip.textContent = chipText; }
+      else { chip.hidden = true; chip.setAttribute('aria-hidden', 'true'); }
       var dm2 = el('span', 'dom'); dm2.textContent = dom;
       var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'arw'); svg.setAttribute('viewBox', '0 0 12 12');
@@ -581,8 +670,12 @@
       pth.setAttribute('d', 'M2.5 9.5L9.5 2.5M4 2.5h5.5V8');
       svg.appendChild(pth);
       a.appendChild(mg); a.appendChild(body); a.appendChild(chip); a.appendChild(dm2); a.appendChild(svg);
+      /* the served markup already carries the save and details controls; only a
+         page built before they existed needs them added here */
+      if (!li.querySelector('.row-x')) li.appendChild(rowControls({ u: href, n: name, d: desc }, ''));
       li.classList.add('in');
     }
+    if (window.FAV) FAV.sync();
   }
   normalizeStatic();
 
@@ -861,11 +954,6 @@
   /* Data file name comes from <meta name="sites-src"> so a new data file can be
      published under a new name and switched by editing index.html alone. The old
      file stays served until the switch lands, so a deploy can never 404 the data. */
-  var _srcMeta = document.querySelector('meta[name="sites-src"]');
-  /* Base URL for data files: the directory app.js itself was served from, so the
-     same code works at / and at /c/<slug>/ without hardcoding a prefix. */
-  var _scriptEl = document.querySelector('script[src*="app.js"]');
-  var DATA_BASE = _scriptEl ? _scriptEl.getAttribute('src').replace(/app\.js(\?.*)?$/, '') : '';
 
   /* header home button: lands on the site root, never on a hash route */
   (function homeButton(){
@@ -950,7 +1038,16 @@
   function bootData(d) {
     DATA = d; CATS = d.categories; SITES = d.sites;
     fetch(DATA_BASE + 'pricing.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (pr) {
-      PRICING = pr; buildPriceBar();
+      PRICING = pr || null;
+      PRICE = {};
+      if (PRICING && PRICING.sites) {
+        for (var k in PRICING.sites) {
+          if (!Object.prototype.hasOwnProperty.call(PRICING.sites, k)) continue;
+          PRICE[normUrl(k)] = PRICING.sites[k];
+        }
+      }
+      buildPriceBar();
+      if (state.cat >= 0 && !state.q.trim()) paint();
     }).catch(function () { PRICING = null; });
     // Most Searched sits first in the category list. CATS itself must stay in its
     // data order: every site stores its categories as indices into CATS, so moving

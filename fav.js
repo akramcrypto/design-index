@@ -1,0 +1,150 @@
+/* Favourites: a personal list that lives only in this browser.
+   Shared by the index, the category pages, the site pages and /saved/.
+   No account, no request, nothing leaves the device. */
+(function () {
+  'use strict';
+
+  var KEY = 'idx-saved';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function read() {
+    try {
+      var a = JSON.parse(localStorage.getItem(KEY) || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (x) { return x && typeof x.u === 'string' && x.u; });
+    } catch (e) { return []; }
+  }
+  function write(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+    sync();
+    if (typeof onChange === 'function') onChange(list);
+  }
+  function key(u) { return String(u || '').trim().toLowerCase().replace(/\/+$/, ''); }
+  function has(u) {
+    var k = key(u), list = read();
+    for (var i = 0; i < list.length; i++) if (key(list[i].u) === k) return true;
+    return false;
+  }
+  function find(u) {
+    var k = key(u), list = read();
+    for (var i = 0; i < list.length; i++) if (key(list[i].u) === k) return list[i];
+    return null;
+  }
+  function add(item) {
+    if (!item || !item.u || has(item.u)) return false;
+    var list = read();
+    list.unshift({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '' });
+    write(list);
+    return true;
+  }
+  function remove(u) {
+    var k = key(u), list = read().filter(function (x) { return key(x.u) !== k; });
+    write(list);
+  }
+  function toggle(item) {
+    if (!item || !item.u) return false;
+    if (has(item.u)) { remove(item.u); return false; }
+    return add(item);
+  }
+
+  /* every save button on the page follows the same list */
+  function sync() {
+    var list = read(), n = list.length, i;
+    var keys = {};
+    for (i = 0; i < list.length; i++) keys[key(list[i].u)] = 1;
+    var btns = $$('[data-fav]');
+    for (i = 0; i < btns.length; i++) {
+      var on = !!keys[key(btns[i].getAttribute('data-fav'))];
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].classList.toggle('is-on', on);
+      var lab = btns[i].getAttribute('data-label') || 'site';
+      btns[i].setAttribute('title', (on ? 'Remove ' : 'Save ') + lab);
+      btns[i].setAttribute('aria-label', (on ? 'Remove ' : 'Save ') + lab);
+      var lbl = btns[i].querySelector('.lbl');
+      if (lbl) lbl.textContent = on ? (btns[i].getAttribute('data-on') || 'Saved')
+                                    : (btns[i].getAttribute('data-off') || 'Save');
+    }
+    var counts = $$('.saved-n');
+    for (i = 0; i < counts.length; i++) {
+      counts[i].textContent = n ? String(n) : '';
+      counts[i].hidden = !n;
+    }
+    var link = $('.saved-btn');
+    if (link) {
+      link.setAttribute('aria-label', n ? 'Saved sites: ' + n : 'Saved sites');
+      link.classList.toggle('has-saved', n > 0);
+    }
+  }
+
+  function itemFrom(btn) {
+    return {
+      u: btn.getAttribute('data-fav'),
+      n: btn.getAttribute('data-n') || '',
+      d: btn.getAttribute('data-d') || '',
+      c: btn.getAttribute('data-c') || '',
+      s: btn.getAttribute('data-s') || ''
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-fav]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = toggle(itemFrom(b));
+    b.classList.add('pop');
+    setTimeout(function () { b.classList.remove('pop'); }, 320);
+    if (typeof onToggle === 'function') onToggle(on, b);
+  }, true);
+
+  /* share tokens: the list travels in the URL fragment, never to a server */
+  function b64encode(str) {
+    return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64decode(str) {
+    var s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+  function shareToken(list) {
+    var urls = (list || read()).map(function (x) { return x.u; });
+    return b64encode(JSON.stringify(urls));
+  }
+  function readToken(tok) {
+    try {
+      var urls = JSON.parse(b64decode(tok));
+      if (!Array.isArray(urls)) return [];
+      return urls.filter(function (u) { return typeof u === 'string' && /^https?:\/\//i.test(u); });
+    } catch (e) { return []; }
+  }
+
+  var onChange = null, onToggle = null;
+
+  /* pages without app.js (site pages, /saved/) still get a working search box */
+  function wireSearch() {
+    var q = $('#q');
+    if (!q) return;
+    var base = document.body.getAttribute('data-base') || '';
+    q.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var v = q.value.trim();
+      if (!v) return;
+      e.preventDefault();
+      location.href = base + '#/search/' + encodeURIComponent(v);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+  }
+
+  window.FAV = {
+    list: read, has: has, find: find, add: add, remove: remove, toggle: toggle,
+    sync: sync, shareToken: shareToken, readToken: readToken, key: key,
+    onChange: function (fn) { onChange = fn; },
+    onToggle: function (fn) { onToggle = fn; }
+  };
+
+  sync();
+  if (document.body && document.body.getAttribute('data-page') !== 'index') wireSearch();
+})();

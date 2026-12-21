@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths-ignore:
       - 'c/**'
+      - 's/**'
+      - 'saved/**'
       - 'sitemap.xml'
   workflow_dispatch:
   schedule:
@@ -63,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A c sitemap.xml index.html og.png news news.json 404.html assets/logos version.json
+          git add -A
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0

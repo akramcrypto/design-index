@@ -6,7 +6,8 @@ It reads the data file named in data-current.txt (falling back to sites.json),
 uses the root index.html as the page template, and writes c/<slug>/index.html for
 every category plus sitemap.xml. Nothing else is touched.
 """
-import json, os, re, html, hashlib, datetime, pathlib
+import json, os, re, html, hashlib, datetime, pathlib, shutil, time
+from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://akramcrypto.github.io/design-index/'
@@ -65,6 +66,20 @@ def css_version():
 
 def app_version():
     p = ROOT / 'app.js'
+    if not p.exists():
+        return ''
+    return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
+
+
+def fav_version():
+    p = ROOT / 'fav.js'
+    if not p.exists():
+        return ''
+    return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
+
+
+def saved_version():
+    p = ROOT / 'saved.js'
     if not p.exists():
         return ''
     return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
@@ -780,6 +795,305 @@ def fetch_logos():
                                                (': ' + ', '.join(missed)) if missed else ''))
 
 
+
+# ------------------------------------------------------------ site pages ----
+# One page per entry. The build writes every one of them from the same data the
+# index reads, so the numbers on a page can never drift from the index.
+PRICE_WORD = {'free': 'Free', 'paid': 'Paid', 'freemium': 'Has a free tier'}
+
+
+def h32(text):
+    """FNV-1a, 32 bit. app.js computes the same hash, so a row's link and the
+    page the build writes always point at each other."""
+    h = 2166136261
+    for b in text.encode('utf-8'):
+        h ^= b
+        h = (h * 16777619) & 0xFFFFFFFF
+    return '%08x' % h
+
+
+def domain_of(u):
+    try:
+        host = urlsplit(u).hostname or ''
+    except ValueError:
+        host = ''
+    return host[4:] if host.startswith('www.') else host
+
+
+def site_slug(u):
+    base = re.sub(r'[^a-z0-9]+', '-', domain_of(u).lower()).strip('-') or 'site'
+    return base + '-' + h32(u)
+
+
+def norm_url(u):
+    u = (u or '').strip().lower()
+    u = re.sub(r'^[a-z]+://', '', u)
+    u = u.split('#')[0].split('?')[0].rstrip('/')
+    if u.startswith('www.'):
+        u = u[4:]
+    return u
+
+
+def load_pricing():
+    """{normalised url: free|paid|freemium}. Anything else stays unrecorded."""
+    p = ROOT / 'pricing.json'
+    if not p.exists():
+        return {}
+    try:
+        d = json.loads(p.read_text(encoding='utf-8'))
+    except Exception:
+        return {}
+    out = {}
+    for k, v in (d.get('sites') or {}).items():
+        if v in PRICE_WORD:
+            out[norm_url(k)] = v
+    return out
+
+
+SITE_HEAD = """<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__OG__">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script src="../../theme.js"></script>
+<link rel="stylesheet" href="../../style.css?v=__CSS__">
+<script type="application/ld+json">__LD__</script>
+</head>
+<body data-page="site" data-base="../../">
+<header class="top">
+  <a class="mark" href="../../" aria-label="AKRAM / INDEX, home"><span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span></a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="../../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="home-btn saved-btn" href="../../saved/" aria-label="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+  </div>
+</header>
+<main class="site-main">
+  <p class="site-crumb"><a href="../../">Index</a> <span aria-hidden="true">/</span> <a href="../../c/__CATID__/">__CATNAME__</a> <span aria-hidden="true">/</span> <span>__NAME__</span></p>
+  <h1 class="site-title">__NAME__</h1>
+  <p class="site-desc">__TEXT__</p>
+  <div class="site-acts">
+    <a class="btn-visit" href="__LINK__" target="_blank" rel="noopener noreferrer">Visit __DOMAIN__ <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8"/></svg></a>
+    <button class="btn-save" type="button" data-fav="__LINK__" data-n="__NAME__" data-d="__TEXT__" data-c="__CATNAME__" data-s="__SLUG__" data-on="Saved" data-off="Save" data-label="__NAME__" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span class="lbl">Save</span></button>
+  </div>
+  <dl class="site-meta">
+    <div><dt>Category</dt><dd><a href="../../c/__CATID__/">__CATNAME__</a></dd></div>
+    <div><dt>Domain</dt><dd dir="ltr">__DOMAIN__</dd></div>
+    <div><dt>Pricing</dt><dd>__PRICING__</dd></div>
+__META__
+  </dl>
+  <h2 class="rel-h">More in __CATNAME__</h2>
+  <ul class="rel">
+__RELATED__
+  </ul>
+  <footer class="foot">
+    <p class="foot-a">By akram</p>
+    <p class="foot-m">__POS__ of __TOTAL__ in __CATNAME__</p>
+  </footer>
+</main>
+<script src="../../fav.js?v=__FAV__"></script>
+</body>
+</html>
+"""
+
+REL_ITEM = ('<li><a href="../../s/%s/"><span><span class="rel-n">%s</span>'
+            '<span class="rel-d">%s</span></span><span class="rel-u" dir="ltr">%s</span></a></li>')
+
+
+def site_page(site, cat, catid, pos, total, related, price, cssver, favver):
+    name = site['n']
+    text = (site.get('d') or '').strip() or ('A resource listed under %s in the AKRAM / INDEX.' % cat)
+    dom = domain_of(site['u'])
+    url = BASE + 's/%s/' % site_slug(site['u'])
+    title = '%s - %s | AKRAM / INDEX' % (name, cat)
+    desc = text if len(text) <= 110 else text[:107].rstrip() + '...'
+    desc = '%s | %s resource in AKRAM / INDEX.' % (desc, cat)
+    ld = json.dumps({
+        '@context': 'https://schema.org', '@type': 'WebPage', 'name': name,
+        'description': desc, 'url': url,
+        'isPartOf': {'@type': 'WebSite', 'name': 'AKRAM / INDEX', 'url': BASE},
+        'about': {'@type': 'WebSite', 'name': name, 'url': site['u']},
+        'breadcrumb': {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Index', 'item': BASE},
+            {'@type': 'ListItem', 'position': 2, 'name': cat, 'item': BASE + 'c/%s/' % catid},
+            {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
+    }, ensure_ascii=False, separators=(',', ':'))
+    meta = []
+    if site.get('a'):
+        meta.append('    <div><dt>Added</dt><dd dir="ltr">%s</dd></div>' % esc(site['a']))
+    if site.get('r'):
+        meta.append('    <div><dt>Traffic rank</dt><dd dir="ltr">%s</dd></div>' % f"{site['r']:,}")
+    meta.append('    <div><dt>In this category</dt><dd dir="ltr">%s of %s</dd></div>' % (f"{pos:,}", f"{total:,}"))
+    rel = '\n'.join(REL_ITEM % (site_slug(o['u']), esc(o['n']),
+                                esc((o.get('d') or '')[:88]), esc(domain_of(o['u'])))
+                    for o in related)
+    page = SITE_HEAD
+    for k, v in (('__TITLE__', esc(title)), ('__DESC__', esc(desc)), ('__URL__', url),
+                 ('__OG__', BASE + 'og.png'), ('__CSS__', cssver), ('__LD__', ld),
+                 ('__CATID__', catid), ('__CATNAME__', esc(cat)), ('__NAME__', esc(name)),
+                 ('__TEXT__', esc(text)), ('__LINK__', esc(site['u'])), ('__DOMAIN__', esc(dom)),
+                 ('__SLUG__', site_slug(site['u'])), ('__PRICING__', esc(price)),
+                 ('__META__', '\n'.join(meta)), ('__RELATED__', rel),
+                 ('__POS__', f"{pos:,}"), ('__TOTAL__', f"{total:,}"), ('__FAV__', favver)):
+        page = page.replace(k, v)
+    return page
+
+
+def build_site_pages(cats, sites, members, price, cssver, favver):
+    """Every entry gets its own page. Deterministic: no build stamp, no date, so a
+    rebuild that changes nothing changes no file."""
+    out_root = ROOT / 's'
+    shutil.rmtree(out_root, ignore_errors=True)
+    catname = {i: c['name'] for i, c in enumerate(cats)}
+    catid = {i: c['id'] for i, c in enumerate(cats)}
+    count = 0
+    total_bytes = 0
+    for i, site in enumerate(sites):
+        ci = site['c'][0] if site.get('c') else None
+        if ci is None or ci not in catname:
+            ci = None
+        name = site['n']
+        if ci is None:
+            pool, cat, cid = [], 'Other', 'other'
+        else:
+            pool = sorted(members.get(ci, []), key=lambda j: (sites[j]['n'].lower(), sites[j]['n']))
+            cat, cid = catname[ci], catid[ci]
+        pos = pool.index(i) + 1 if i in pool else 0
+        total = len(pool) if pool else 0
+        related = []
+        if pool:
+            at = pool.index(i)
+            window = pool[max(0, at - 5):at] + pool[at + 1:at + 6]
+            related = [sites[j] for j in window[:8]]
+        pv = price.get(norm_url(site['u']))
+        html_text = site_page(site, cat, cid, pos, total, related,
+                              PRICE_WORD.get(pv, 'Not confirmed'), cssver, favver)
+        d = out_root / site_slug(site['u'])
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(html_text, encoding='utf-8')
+        count += 1
+        total_bytes += len(html_text.encode('utf-8'))
+    print('wrote %d site pages, %.1f MB total, %.0f bytes each on average'
+          % (count, total_bytes / 1048576.0, total_bytes / max(1, count)))
+    return count, total_bytes
+
+
+SAVED_PAGE = """<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved sites | AKRAM / INDEX</title>
+<meta name="description" content="The sites you saved from the AKRAM / INDEX, kept in this browser, and a link you can share.">
+<link rel="canonical" href="__BASE__saved/">
+<meta property="og:title" content="Saved sites | AKRAM / INDEX">
+<meta property="og:description" content="A personal list of design resources, saved in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__BASE__saved/">
+<meta property="og:image" content="__BASE__og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css?v=__CSS__">
+</head>
+<body data-page="saved" data-base="../">
+<header class="top">
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home"><span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span></a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="home-btn saved-btn" href="../saved/" aria-label="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+  </div>
+</header>
+<main class="saved-main">
+  <p class="site-crumb"><a href="../">Index</a> <span aria-hidden="true">/</span> <span>Saved</span></p>
+  <h1 class="site-title">Saved sites</h1>
+  <p class="saved-note" id="saved-note">__COUNT_LINE__</p>
+  <div class="saved-bar">
+    <button class="btn-visit" id="share" type="button">Share this list</button>
+    <button class="btn-save" id="clear" type="button" hidden>Clear the list</button>
+  </div>
+  <div class="saved-share" id="sharebox" hidden>
+    <input id="shareurl" readonly value="" aria-label="Share link">
+    <button class="btn-save" id="copy" type="button">Copy link</button>
+  </div>
+  <p class="saved-note" id="share-note" hidden>A link carries the list itself: whoever opens it sees these sites and can add them to their own list. Nothing is sent anywhere.</p>
+  <div id="import" hidden>
+    <p class="saved-note" id="import-note"></p>
+    <ul class="saved-list" id="import-list"></ul>
+    <p class="saved-bar"><button class="btn-visit" id="import-add" type="button">Add these to my list</button></p>
+  </div>
+  <ul class="saved-list" id="saved-list"></ul>
+  <p class="saved-empty" id="saved-empty" hidden>Nothing saved yet. <a href="../">Browse the index</a> and tap the star on any site.</p>
+  <footer class="foot"><p class="foot-a">By akram</p></footer>
+</main>
+<script src="../fav.js?v=__FAV__"></script>
+<script src="../saved.js?v=__SAVED__"></script>
+</body>
+</html>
+"""
+
+
+def build_saved_page(cssver, favver, savedver, total_sites):
+    page = (SAVED_PAGE.replace('__BASE__', BASE).replace('__CSS__', cssver)
+            .replace('__FAV__', favver).replace('__SAVED__', savedver)
+            .replace('__COUNT_LINE__', 'Kept in this browser only. The index holds %s sites to save from.' % f"{total_sites:,}"))
+    d = ROOT / 'saved'
+    d.mkdir(exist_ok=True)
+    (d / 'index.html').write_text(page, encoding='utf-8')
+    print('wrote saved/index.html')
+
+
+PRICE_BAR = ('<div class="pbar" id="pricebar">\n'
+             '  <div class="seg pseg" role="group" aria-label="Filter by pricing">\n'
+             '%s\n  </div>\n'
+             '  <p class="pnote">%s</p>\n'
+             '</div>')
+
+
+def price_bar(cat_idx, members, sites, price):
+    """The served filter bar: real counts from the pricing records, and a line
+    that says plainly how much of the category is actually recorded."""
+    counts = {'all': 0, 'free': 0, 'paid': 0, 'freemium': 0, 'unknown': 0}
+    for i in members.get(cat_idx, []):
+        counts['all'] += 1
+        pv = price.get(norm_url(sites[i]['u']))
+        counts[pv if pv in PRICE_WORD else 'unknown'] += 1
+    opts = [('all', 'All', counts['all']), ('free', 'Free', counts['free']),
+            ('paid', 'Paid', counts['paid'])]
+    if counts['freemium']:
+        opts.append(('freemium', 'Free tier', counts['freemium']))
+    opts.append(('unknown', 'Not confirmed', counts['unknown']))
+    buttons = []
+    for key, label, n in opts:
+        buttons.append('    <button class="seg-b%s" type="button" data-price="%s" aria-pressed="%s">'
+                       '<span class="pb-l">%s</span><span class="pb-n" dir="ltr">%s</span></button>'
+                       % (' is-on' if key == 'all' else '', key,
+                          'true' if key == 'all' else 'false', label, f"{n:,}"))
+    recorded = counts['free'] + counts['paid'] + counts['freemium']
+    note = ('Pricing is recorded for %s of %s sites here. %s not confirmed.'
+            % (f"{recorded:,}", f"{counts['all']:,}", f"{counts['unknown']:,}"))
+    return PRICE_BAR % ('\n'.join(buttons), note)
+
+
 def main():
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
@@ -787,6 +1101,10 @@ def main():
     tpl = strip_vcheck((ROOT / 'index.html').read_text(encoding='utf-8'))
     ver = app_version()
     cssver = css_version()
+    favver = fav_version()
+    savedver = saved_version()
+    price = load_pricing()
+    started = time.time()
 
     members = {}
     for i, s in enumerate(sites):
@@ -795,12 +1113,28 @@ def main():
 
     def row(i):
         s = sites[i]
-        dom = (s['u'].split('//')[-1]).split('/')[0]
-        if dom.startswith('www.'):
-            dom = dom[4:]
-        return ('<li class="row in"><a href="%s" rel="noopener" target="_blank">'
-                '<span class="row-n">%s</span><span class="row-d">%s</span>'
-                '<span class="row-u">%s</span></a></li>') % (esc(s['u']), esc(s['n']), esc(s['d']), esc(dom))
+        dom = domain_of(s['u'])
+        pv = price.get(norm_url(s['u']))
+        if pv in PRICE_WORD:
+            chip = '<span class="chip chip-p">%s</span>' % PRICE_WORD[pv]
+        else:
+            chip = '<span class="chip" hidden aria-hidden="true"></span>'
+        slug = site_slug(s['u'])
+        # the site itself is still the whole click target; the two controls after
+        # it are the only extra stops: save it, or open its page in the index
+        return ('<li class="row in">'
+                '<a class="row-main" href="%s" rel="noopener" target="_blank">'
+                '<span class="row-n">%s</span><span class="row-d">%s</span>%s'
+                '<span class="row-u">%s</span></a>'
+                '<span class="row-x">'
+                '<button class="row-fav" type="button" data-fav="%s" data-n="%s" data-d="%s" '
+                'data-s="%s" data-label="%s" aria-pressed="false" aria-label="Save %s" title="Save %s">'
+                '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg></button>'
+                '<a class="row-more" href="../../s/%s/" aria-label="Details for %s" title="Details for %s">'
+                '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><path d="M8 7.3v3.6M8 5.1v.1"/></svg></a>'
+                '</span></li>') % (esc(s['u']), esc(s['n']), esc(s['d']), chip, esc(dom),
+                                   esc(s['u']), esc(s['n']), esc(s['d']), slug, esc(s['n']),
+                                   esc(s['n']), esc(s['n']), slug, esc(s['n']), esc(s['n']))
 
     def sidebar(active_id, up):
         out = ['<a class="cat%s" href="%s"><span class="cat-t">All resources</span>'
@@ -852,8 +1186,9 @@ def main():
                             '<script type="application/ld+json">%s</script>\n</head>' % (url, ld), 1)
         # relative assets, versioned from their own bytes so a deploy lands everywhere at once
         page = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, page)
+        page = re.sub(r'fav\.js(\?v=[0-9a-z]+)?', 'fav.js?v=' + favver, page)
         page = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, page)
-        for a in ['news/', 'style.css', 'app.js', 'theme.js', 'favicon.svg', 'bricolage-latin.woff2',
+        for a in ['news/', 'saved/', 'style.css', 'app.js', 'fav.js', 'theme.js', 'favicon.svg', 'bricolage-latin.woff2',
                   'bricolage-latin-ext.woff2', 'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
                   'plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'og.png']:
             page = page.replace('href="%s' % a, 'href="../../%s' % a).replace('src="%s' % a, 'src="../../%s' % a)
@@ -861,7 +1196,8 @@ def main():
                       '<nav class="rail" id="rail" aria-label="Categories">\n' + sidebar(c['id'], '../../') + '\n</nav>',
                       page, flags=re.S)
         page = re.sub(r'<ol class="list" id="list"[^>]*>.*?</ol>',
-                      '<ol class="list" id="list" data-static="1">\n' + '\n'.join(row(i) for i in idn) + '\n</ol>',
+                      price_bar(idx, members, sites, price) + '\n<ol class="list" id="list" data-static="1">\n'
+                      + '\n'.join(row(i) for i in idn) + '\n</ol>',
                       page, flags=re.S)
         page = re.sub(r'<h1([^>]*)id="title"[^>]*>.*?</h1>',
                       lambda m: '<h1%sid="title">%s</h1>' % (m.group(1), esc(c['name'])), page, flags=re.S)
@@ -881,6 +1217,7 @@ def main():
     root = re.sub(r'(<span id="foot-n">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(sites):,}" + m.group(2), root, count=1)
     root = re.sub(r'(<span id="foot-c">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(cats):,}" + m.group(2), root, count=1)
     root = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, root)
+    root = re.sub(r'fav\.js(\?v=[0-9a-z]+)?', 'fav.js?v=' + favver, root)
     root = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, root)
     root = share_tags(root)
     # the served markup carries the same rows, rail and counts as the category pages
@@ -906,10 +1243,17 @@ def main():
         sm.append('  <url><loc>%snews/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>' % (BASE, today))
     for c in cats:
         sm.append('  <url><loc>%sc/%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % (BASE, c['id'], today))
+    sm.append('  <url><loc>%ssaved/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>' % (BASE, today))
+    for site in sites:
+        sm.append('  <url><loc>%ss/%s/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>'
+                  % (BASE, site_slug(site['u']), today))
     sm.append('</urlset>')
     (ROOT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
     (ROOT / 'version.json').write_text(json.dumps({'build': BUILD}) + '\n', encoding='utf-8')
-    print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(cats) + 1, data_name, ver))
+    page_count, page_bytes = build_site_pages(cats, sites, members, price, cssver, favver)
+    build_saved_page(cssver, favver, savedver, len(sites))
+    print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(sm) - 2, data_name, ver))
+    print('built in %.1fs; site pages %.1f MB of the repo' % (time.time() - started, page_bytes / 1048576.0))
 
 if __name__ == '__main__':
     import sys

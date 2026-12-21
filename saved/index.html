@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved sites | AKRAM / INDEX</title>
+<meta name="description" content="The sites you saved from the AKRAM / INDEX, kept in this browser, and a link you can share.">
+<link rel="canonical" href="https://akramcrypto.github.io/design-index/saved/">
+<meta property="og:title" content="Saved sites | AKRAM / INDEX">
+<meta property="og:description" content="A personal list of design resources, saved in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akramcrypto.github.io/design-index/saved/">
+<meta property="og:image" content="https://akramcrypto.github.io/design-index/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css?v=6fd2673b">
+</head>
+<body data-page="saved" data-base="../">
+<header class="top">
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home"><span class="mark-a">AKRAM</span><span class="mark-s">/</span><span class="mark-b">INDEX</span></a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="home-btn saved-btn" href="../saved/" aria-label="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+  </div>
+</header>
+<main class="saved-main">
+  <p class="site-crumb"><a href="../">Index</a> <span aria-hidden="true">/</span> <span>Saved</span></p>
+  <h1 class="site-title">Saved sites</h1>
+  <p class="saved-note" id="saved-note">Kept in this browser only. The index holds 8,670 sites to save from.</p>
+  <div class="saved-bar">
+    <button class="btn-visit" id="share" type="button">Share this list</button>
+    <button class="btn-save" id="clear" type="button" hidden>Clear the list</button>
+  </div>
+  <div class="saved-share" id="sharebox" hidden>
+    <input id="shareurl" readonly value="" aria-label="Share link">
+    <button class="btn-save" id="copy" type="button">Copy link</button>
+  </div>
+  <p class="saved-note" id="share-note" hidden>A link carries the list itself: whoever opens it sees these sites and can add them to their own list. Nothing is sent anywhere.</p>
+  <div id="import" hidden>
+    <p class="saved-note" id="import-note"></p>
+    <ul class="saved-list" id="import-list"></ul>
+    <p class="saved-bar"><button class="btn-visit" id="import-add" type="button">Add these to my list</button></p>
+  </div>
+  <ul class="saved-list" id="saved-list"></ul>
+  <p class="saved-empty" id="saved-empty" hidden>Nothing saved yet. <a href="../">Browse the index</a> and tap the star on any site.</p>
+  <footer class="foot"><p class="foot-a">By akram</p></footer>
+</main>
+<script src="../fav.js?v=00c8c09d"></script>
+<script src="../saved.js?v=b6db6af0"></script>
+</body>
+</html>
