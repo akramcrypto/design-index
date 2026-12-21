@@ -738,7 +738,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .pnote{margin:0;font-family:"JBM",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 
 /* ---------- a site page ---------- */
-.site-main{max-width:760px;margin:0 auto;padding:42px 26px 96px}
+.site-main{max-width:760px;margin:24px auto 56px;padding:42px 26px 96px}
 .site-crumb{font-family:"JBM",monospace;font-size:10px;letter-spacing:.17em;text-transform:uppercase;
   color:var(--dim);margin:0 0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .site-crumb a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
@@ -778,7 +778,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .rel a:hover .rel-u{color:var(--acc)}
 
 /* ---------- the saved list ---------- */
-.saved-main{max-width:820px;margin:0 auto;padding:42px 26px 96px}
+.saved-main{max-width:820px;margin:24px auto 56px;padding:42px 26px 96px}
 .saved-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 24px}
 .saved-share{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
 .saved-share input{flex:1 1 280px;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);
@@ -894,3 +894,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 body, .nm, .ds, .crow-t, .crow-s, .title, .site-title, .site-desc, .rel-n, .rel-d,
 .saved-item .sv-n, .saved-item .sv-d, .nhead, .ncard{font-family:system-ui,-apple-system,"Segoe UI","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif}
 .nm, .crow-t, .title, .site-title{font-family:"Bricolage",system-ui,"Helvetica Neue","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Android Emoji","EmojiOne Color","Twemoji Mozilla",sans-serif}
+
+/* the site and saved pages are content pages like any other: they sit on the
+   same dark glass, so their text holds up over the sky behind it */
+.site-main, .saved-main{
+  background:rgba(12,13,18,.78);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:18px;
+  box-shadow:0 34px 74px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.4),
+             inset 0 1px 0 rgba(255,255,255,.15);
+}
