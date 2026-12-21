@@ -41,6 +41,9 @@ Every page is generated: `python3 tools/build_static.py` writes `s/`, `c/`, `sav
 Numbers on the pages are counted from the data at build time. None of them are typed in by hand.
 
 All fonts are self-hosted: Bricolage, JetBrains Mono and IBM Plex Sans Arabic.
+The header wordmark is drawn with `brand-mark.woff`, a 1.5 KB subset of Noto Sans
+(SIL Open Font License) carrying only the glyphs in it, because none of the other
+faces has them.
 
 ## Privacy
 
