@@ -431,7 +431,7 @@ __BODY__
   function esc(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
   function card(it) {
     var img = it.i
-      ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'nthumb-ph\');this.remove()"></span>'
+      ? '<span class="nthumb"><img src="' + esc(it.i) + '" alt="" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>'
       : '<span class="nthumb nthumb-ph" aria-hidden="true"><span>' + esc((it.s || '').slice(0, 2).toUpperCase()) + '</span></span>';
     var when = it.ts ? localHM(it.ts) : '';
     return '<li class="ncard"><a class="ncard-a" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + img +
@@ -457,6 +457,14 @@ __BODY__
       ul.insertAdjacentHTML('beforeend', card(it));
     });
     host.appendChild(frag);
+    // a broken image falls back to the palette tile
+    Array.prototype.forEach.call(host.querySelectorAll('.nthumb img:not([data-err])'), function (im) {
+      im.setAttribute('data-err', '1');
+      im.addEventListener('error', function () {
+        im.parentNode.classList.add('nthumb-ph');
+        im.remove();
+      });
+    });
     shown += next.length;
     if (shown >= items.length && btn.parentNode) btn.parentNode.removeChild(btn);
   }
