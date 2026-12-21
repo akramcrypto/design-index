@@ -305,6 +305,11 @@ def _thumb(img, source):
     return '<span class="nthumb nthumb-ph" aria-hidden="true"><span>%s</span></span>' % esc(source[:2].upper())
 
 
+NMORE_CSS = (
+    '.nmore-wrap{margin:28px 0 0;text-align:center}.nmore{font:inherit;font-size:.9rem;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--hair);border-radius:999px;padding:11px 22px;cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease)}.nmore:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28)}.nmore[disabled]{opacity:.6;cursor:default}'
+)
+
+
 def build_news_page(tpl):
     import datetime
     path = ROOT / 'news.json'
@@ -329,8 +334,10 @@ def build_news_page(tpl):
                      "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": it['t'],
                                           "url": it['u']} for k, it in enumerate(items[:50])]},
                     ensure_ascii=False)
+    # the load-more control lives in the generated page, so it ships with it
+    nmore = ('<style>%s</style>\n' % NMORE_CSS)
     head = head.replace('</head>', '<link rel="canonical" href="%snews/">\n'
-                        '<script type="application/ld+json">%s</script>\n</head>' % (BASE, ld), 1)
+                        '<script type="application/ld+json">%s</script>\n%s</head>' % (BASE, ld, nmore), 1)
 
     days, order = {}, []
     total = len(items)
