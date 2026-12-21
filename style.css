@@ -820,8 +820,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 [hidden]{display:none !important}
 
 /* the filter bar scrolls sideways instead of wrapping on a phone */
-.pbar .pseg{max-width:100%;overflow-x:auto;scrollbar-width:none}
-.pbar .pseg::-webkit-scrollbar{display:none}
+.pbar .pseg{max-width:100%;flex-wrap:wrap;overflow:visible;row-gap:6px}
 .pseg .seg-b{white-space:nowrap}
 
 @media (max-width:640px){
@@ -829,4 +828,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
      save and details controls need the room more */
   .row .row-main .arw{display:none}
   .row .row-main{grid-template-columns:32px minmax(0,1fr)}
+}
+
+/* ---------- header on narrow screens ----------
+   One behaviour, every page type: below 760px the header buttons are icons, so
+   the search field keeps its width; below 480px the search takes a row of its
+   own instead of being squeezed by the buttons. */
+@media (max-width:940px){
+  .ctl .home-btn,
+  .ctl .saved-btn,
+  .ctl .news-btn{width:32px;min-width:32px;height:32px;padding:0;gap:0;justify-content:center}
+  .ctl .home-btn span,
+  .ctl .news-btn span,
+  .ctl .saved-btn span:not(.saved-n){display:none}
+  .ctl .saved-n{position:absolute;top:-4px;inset-inline-end:-3px;font-size:8.5px;padding:0 4px;
+    background:var(--acc);color:#fff;border-radius:999px}
+  .ctl .saved-btn{position:relative}
+}
+@media (min-width:481px) and (max-width:940px){
+  .find{min-width:150px}
+}
+@media (max-width:480px){
+  .top{flex-wrap:wrap;height:auto;padding:8px 10px;gap:8px;margin-top:0}
+  .top .mark{order:1}
+  .top .ctl{order:2;margin-inline-start:auto}
+  .top .find{order:3;flex:1 1 100%;min-width:0;height:34px}
+  .top .find #q{min-width:0}
 }
