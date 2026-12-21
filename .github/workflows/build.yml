@@ -52,8 +52,8 @@ jobs:
       - name: Generate category pages and sitemap
         run: python3 tools/build_static.py
       - name: Refresh the news page
-        # hourly on the schedule, on demand, and once when there is no news.json yet
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || hashFiles('news.json') == ''
+        # hourly on the schedule, on demand, and on every push: the page is regenerated
+        # from the same code that builds it, and a feed that fails is skipped, not fatal
         run: python3 tools/build_static.py --news
       - name: Commit the regenerated files
         run: |
