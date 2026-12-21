@@ -1030,8 +1030,10 @@
     var staticPage = list.getAttribute('data-static') === '1';
     var warm = function () { ensureData(); };
     if (!staticPage) { warm(); return; }
-    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 });
-    else setTimeout(warm, 1200);
+    /* a generated page needs nothing from the index to show its rows: the fetch
+       starts on the first interaction that actually uses it (search, sort, price,
+       shuffle, language), so the first paint never waits on 1.2 MB */
+
   })();
 
 })();
