@@ -164,6 +164,7 @@ def write_404(root_html):
     <a class="home-btn" href="./" aria-label="Home">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
     </a>
+    <a class="saved-btn" href="saved/" aria-label="Saved sites" title="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
     <a class="home-btn news-btn" href="news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
   </div>
 </header>
@@ -977,10 +978,12 @@ def build_site_pages(cats, sites, members, price, cssver, favver):
         pos = pool.index(i) + 1 if i in pool else 0
         total = len(pool) if pool else 0
         related = []
-        if pool:
+        if pool and i in pool:
             at = pool.index(i)
-            window = pool[max(0, at - 5):at] + pool[at + 1:at + 6]
-            related = [sites[j] for j in window[:8]]
+            # the eight that follow it in the category, wrapping round: a full row
+            # even for the entry that sorts first
+            after = pool[at + 1:] + pool[:at]
+            related = [sites[j] for j in after[:8]]
         pv = price.get(norm_url(site['u']))
         html_text = site_page(site, cat, cid, pos, total, related,
                               PRICE_WORD.get(pv, 'Not confirmed'), cssver, favver)
@@ -1113,7 +1116,7 @@ def main():
         for c in s['c']:
             members.setdefault(c, []).append(i)
 
-    def row(i):
+    def row(i, cat_name=''):
         s = sites[i]
         dom = domain_of(s['u'])
         pv = price.get(norm_url(s['u']))
@@ -1130,13 +1133,13 @@ def main():
                 '<span class="row-u">%s</span></a>'
                 '<span class="row-x">'
                 '<button class="row-fav" type="button" data-fav="%s" data-n="%s" data-d="%s" '
-                'data-s="%s" data-label="%s" aria-pressed="false" aria-label="Save %s" title="Save %s">'
+                'data-s="%s" data-c="%s" data-label="%s" aria-pressed="false" aria-label="Save %s" title="Save %s">'
                 '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg></button>'
                 '<a class="row-more" href="../../s/%s/" aria-label="Details for %s" title="Details for %s">'
                 '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><path d="M8 7.3v3.6M8 5.1v.1"/></svg></a>'
                 '</span></li>') % (esc(s['u']), esc(s['n']), esc(s['d']), chip, esc(dom),
-                                   esc(s['u']), esc(s['n']), esc(s['d']), slug, esc(s['n']),
-                                   esc(s['n']), esc(s['n']), slug, esc(s['n']), esc(s['n']))
+                                   esc(s['u']), esc(s['n']), esc(s['d']), slug, esc(cat_name),
+                                   esc(s['n']), esc(s['n']), esc(s['n']), slug, esc(s['n']), esc(s['n']))
 
     def sidebar(active_id, up):
         out = ['<a class="cat%s" href="%s"><span class="cat-t">All resources</span>'
@@ -1199,7 +1202,7 @@ def main():
                       page, flags=re.S)
         page = re.sub(r'<ol class="list" id="list"[^>]*>.*?</ol>',
                       price_bar(idx, members, sites, price) + '\n<ol class="list" id="list" data-static="1">\n'
-                      + '\n'.join(row(i) for i in idn) + '\n</ol>',
+                      + '\n'.join(row(i, c['name']) for i in idn) + '\n</ol>',
                       page, flags=re.S)
         page = re.sub(r'<h1([^>]*)id="title"[^>]*>.*?</h1>',
                       lambda m: '<h1%sid="title">%s</h1>' % (m.group(1), esc(c['name'])), page, flags=re.S)

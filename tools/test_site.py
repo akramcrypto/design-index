@@ -166,6 +166,8 @@ def main():
             cat_problems.append('%s: json-ld does not parse' % c['id'])
         if 'class="row-fav"' not in page or 'class="row-more"' not in page:
             cat_problems.append('%s: a row is missing its save or details control' % c['id'])
+        if ('data-c="%s"' % c['name'].replace('"', '&quot;')) not in page:
+            cat_problems.append('%s: saved rows do not carry their category' % c['id'])
         if '<a class="row-main" href=' not in page:
             cat_problems.append('%s: rows lost their direct link' % c['id'])
         if 'data-price="all"' in page:
@@ -229,6 +231,13 @@ def main():
           '%d titles, %d unique' % (len(titles), len(set(titles))))
     check('a site page stays lean', worst[0] < 12000, 'largest sampled %d bytes (%s)' % worst)
 
+    # the first entry in a category used to show only five neighbours
+    first = re.search(r'href="\.\./\.\./(s/[a-z0-9-]+/)"', text('c/stock-photos/')[1])
+    if first:
+        code, page = text(first.group(1))
+        related = page.count('<li><a href="../../s/')
+        check('a site page lists eight neighbours', related == 8, '%d related links' % related)
+
     # a row's details link has to land on the page the build wrote
     row = re.search(r'<a class="row-more" href="\.\./\.\./(s/[a-z0-9-]+/)"', text('c/stock-photos/')[1])
     if row:
@@ -253,6 +262,8 @@ def main():
     check('news page still has cards', 'class="ncard"' in news)
     code, body404 = fetch(BASE + 'nope-404-check/')
     check('a missing page answers 404', code == 404, 'status %s' % code)
+    code, own404 = text('404.html')
+    check('the 404 page carries the same header', 'class="saved-btn"' in own404)
 
     print('\n%d checks passed, %d failed' % (PASSES, len(FAILS)))
     if FAILS:
