@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Click-through audit of the deployed site: every control, not just rendered.
+
+    python3 tools/audit_controls.py [--base URL] [--shots DIR]
+
+Runs headless Chrome against the live site and presses things: search, the price
+filter on a category page, the sort buttons, the saved star and the saved page's
+share/copy/clear, the language switch, the news page's load-more, the 404 page.
+It compares the numbers the page prints against what the page actually lists, and
+it measures tap targets and focus rings at 360px.
+
+Needs Chrome and websocket-client (build machine only, not the page).
+"""
+import argparse, base64, json, os, re, subprocess, sys, time, urllib.request
+
+try:
+    import websocket
+except ImportError:
+    print('websocket-client is required')
+    sys.exit(2)
+
+PORT = 9339
+fails = []
+rows = 0
+
+
+def check(name, ok, detail=''):
+    global rows
+    rows += 1
+    if not ok:
+        fails.append('%s: %s' % (name, detail))
+    print('%-4s %-52s %s' % ('ok' if ok else 'FAIL', name, detail if not ok else ''))
+
+
+class Tab:
+    def __init__(self, port):
+        for _ in range(80):
+            try:
+                data = json.load(urllib.request.urlopen('http://127.0.0.1:%d/json/list' % port))
+                pages = [t for t in data if t.get('type') == 'page']
+                if pages:
+                    self.ws = websocket.create_connection(pages[0]['webSocketDebuggerUrl'], timeout=40)
+                    self.id = 0
+                    return
+            except Exception:
+                pass
+            time.sleep(0.2)
+        raise RuntimeError('chrome did not open a tab')
+
+    def cmd(self, method, **params):
+        self.id += 1
+        self.ws.send(json.dumps({'id': self.id, 'method': method, 'params': params}))
+        while True:
+            msg = json.loads(self.ws.recv())
+            if msg.get('id') == self.id:
+                return msg
+
+    def js(self, expr):
+        r = self.cmd('Runtime.evaluate', expression=expr, returnByValue=True, awaitPromise=True)
+        return r.get('result', {}).get('result', {}).get('value')
+
+    def go(self, url, wait=1.6):
+        self.cmd('Page.navigate', url=url)
+        time.sleep(wait)
+
+    def click(self, sel, wait=0.7):
+        self.js("(function(){var e=document.querySelector(%s);if(e){e.click();return 1}return 0})()"
+                % json.dumps(sel))
+        time.sleep(wait)
+
+
+def shot(tab, path):
+    png = tab.cmd('Page.captureScreenshot', format='png').get('result', {}).get('data')
+    if png:
+        open(path, 'wb').write(base64.b64decode(png))
+
+
+VIS = r"""(function(){
+  var out=[];
+  document.querySelectorAll('#list .row, #list .crow').forEach(function(r){
+    var b=r.getBoundingClientRect();
+    if(b.height>0 && getComputedStyle(r).display!=='none') out.push(r);
+  });
+  return out.length;
+})()"""
+
+TAP = r"""(function(){
+  var bad=[];
+  document.querySelectorAll('.top a, .top button, .top input, .pbar .seg-b, .row-fav, .row-more, .cat, .ncard-a, .btn-visit, .btn-save, #nmore, #lang').forEach(function(e){
+    var b=e.getBoundingClientRect();
+    if(b.width===0&&b.height===0) return;
+    if(b.height<28||b.width<28){
+      bad.push((e.className||e.tagName)+' '+Math.round(b.width)+'x'+Math.round(b.height)+' "'+(e.textContent||'').trim().slice(0,14)+'"');
+    }
+  });
+  return JSON.stringify(bad.slice(0,8));
+})()"""
+
+FOCUS = r"""(function(){
+  var e=document.querySelector('#q'); if(!e) return 'no search field';
+  e.focus();
+  var s=getComputedStyle(e);
+  return JSON.stringify({outline:s.outlineStyle+' '+s.outlineWidth, shadow:s.boxShadow.slice(0,40), border:s.borderColor});
+})()"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--base', default='https://akramcrypto.github.io/design-index/')
+    ap.add_argument('--shots', default='/downloads/audit')
+    a = ap.parse_args()
+    base = a.base if a.base.endswith('/') else a.base + '/'
+    if a.shots:
+        os.makedirs(a.shots, exist_ok=True)
+    cb = '?cb=%d' % int(time.time())
+
+    proc = subprocess.Popen(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu',
+                             '--remote-debugging-port=%d' % PORT,
+                             '--user-data-dir=/tmp/cdp-audit-%d' % PORT, 'about:blank'],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        tab = Tab(PORT)
+        tab.cmd('Page.enable')
+        tab.cmd('Emulation.setDeviceMetricsOverride', width=390, height=844, deviceScaleFactor=2, mobile=True)
+
+        # --- home: the list arrives from the data, the count agrees with it ---
+        tab.go(base + cb, 2.4)
+        n_home = tab.js(VIS)
+        printed = tab.js("document.getElementById('num').textContent")
+        cats_listed = tab.js("document.querySelectorAll('#list .crow').length")
+        cats_nav = tab.js("document.querySelectorAll('.rail a.cat').length")
+        check('home lists the category directory', cats_listed > 0, '%s rows' % cats_listed)
+        check('the directory and the rail agree on the category count', cats_listed == cats_nav,
+              '%s listed, %s in the rail' % (cats_listed, cats_nav))
+        check('home count is a real number', bool(re.match(r'^[\d,]+$', printed or '')), repr(printed))
+        shot(tab, os.path.join(a.shots, 'ctrl-01-home-390.png'))
+
+        # --- search ---
+        tab.js("document.getElementById('q').focus();1")
+        tab.cmd('Input.insertText', text='figma')
+        time.sleep(1.4)
+        n_search = tab.js(VIS)
+        c_search = tab.js("document.getElementById('num').textContent")
+        check('search replaces the directory with results', 0 < n_search, '%s rows' % n_search)
+        check('search lists one page of what it counts',
+              n_search == min(80, int(str(c_search).replace(',', ''))),
+              'prints %s, lists %s' % (c_search, n_search))
+        shot(tab, os.path.join(a.shots, 'ctrl-02-search-390.png'))
+
+        tab.js("var q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));1")
+        time.sleep(0.4)
+        tab.js("document.getElementById('q').focus();1")
+        tab.cmd('Input.insertText', text='zzzqqxv')
+        time.sleep(1.4)
+        empty_vis = tab.js("(function(){var e=document.getElementById('empty');return e&&!e.hidden&&e.getBoundingClientRect().height>0})()")
+        n_none = tab.js(VIS)
+        check('a search with no hits shows the empty state', bool(empty_vis) and n_none == 0,
+              'empty shown=%s, rows=%s' % (empty_vis, n_none))
+        shot(tab, os.path.join(a.shots, 'ctrl-03-empty-390.png'))
+        tab.js("var q=document.getElementById('q');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));1")
+        time.sleep(0.8)
+
+        # --- language switch, both ways, and RTL at 360 ---
+        before = tab.js("document.documentElement.lang+'/'+document.documentElement.dir")
+        tab.click('#lang', 1.2)
+        after = tab.js("document.documentElement.lang+'/'+document.documentElement.dir")
+        ar_rows = tab.js(VIS)
+        scrollw = tab.js("document.documentElement.scrollWidth")
+        vw = tab.js('window.innerWidth')
+        check('language switch flips lang and dir', before != after and '/rtl' in after, '%s -> %s' % (before, after))
+        check('arabic page still lists rows', ar_rows > 0, '%s rows' % ar_rows)
+        check('arabic page does not scroll sideways', scrollw <= vw + 1, 'scrollW %s vs %s' % (scrollw, vw))
+        tab.cmd('Emulation.setDeviceMetricsOverride', width=360, height=800, deviceScaleFactor=2, mobile=True)
+        time.sleep(0.5)
+        check('arabic page fits 360', tab.js("document.documentElement.scrollWidth") <= 361,
+              'scrollW %s' % tab.js("document.documentElement.scrollWidth"))
+        shot(tab, os.path.join(a.shots, 'ctrl-04-ar-360.png'))
+        tab.click('#lang', 1.2)
+        back = tab.js("document.documentElement.lang+'/'+document.documentElement.dir")
+        check('language switch returns to english', '/ltr' in back, back)
+        tab.cmd('Emulation.setDeviceMetricsOverride', width=390, height=844, deviceScaleFactor=2, mobile=True)
+        time.sleep(0.4)
+
+        # --- tap targets and focus ---
+        bad = json.loads(tab.js(TAP) or '[]')
+        check('every control is at least 28px', not bad, '; '.join(bad))
+        f = json.loads(tab.js(FOCUS) or '{}')
+        check('search field shows a focus ring', f.get('outline', '').find('none') != 0 or f.get('shadow') not in ('', 'none'),
+              json.dumps(f))
+
+        # --- a category page: the price filter's own numbers ---
+        tab.go(base + 'c/most-searched/' + cb, 2.0)
+        total = tab.js("document.getElementById('num').textContent")
+        segs = json.loads(tab.js("""JSON.stringify(Array.from(document.querySelectorAll('.seg-b[data-price]')).map(function(b){
+            return {p:b.getAttribute('data-price'), n:b.querySelector('.pb-n').textContent.trim(), t:b.textContent.trim()}}))"""))
+        check('category prints a price breakdown', len(segs) == 4, '%d buttons' % len(segs))
+        allseg = [s for s in segs if s['p'] == 'all']
+        rest = [s for s in segs if s['p'] != 'all']
+        check('the price buckets add up to the category count',
+              allseg and int(allseg[0]['n'].replace(',', '')) == sum(int(x['n'].replace(',', '')) for x in rest),
+              'buckets %s vs %s' % ([s['n'] for s in segs], total))
+        for s in segs:
+            tab.click('.seg-b[data-price="%s"]' % s['p'], 0.8)
+            vis = tab.js(VIS)
+            on = tab.js("document.querySelectorAll('.seg-b.is-on[data-price]').length")
+            want = int(s['n'].replace(',', ''))
+            check('price filter "%s" lists what it promises' % s['p'], vis == want and on == 1,
+                  'lists %s, says %s, %s active' % (vis, want, on))
+        tab.click('.seg-b[data-price="all"]', 0.6)
+
+        # --- sort ---
+        orders = {}
+        for b in json.loads(tab.js("JSON.stringify(Array.from(document.querySelectorAll('.seg-b[data-sort]')).map(function(x){return x.getAttribute('data-sort')}))")):
+            tab.click('.seg-b[data-sort="%s"]' % b, 2.4)
+            first = tab.js("(document.querySelector('#list .row .row-n')||{}).textContent")
+            listed = tab.js(VIS)
+            check('sort "%s" still lists rows' % b, listed > 0, '%s rows' % listed)
+            on = tab.js("document.querySelectorAll('.seg-b.is-on[data-sort]').length")
+            orders[b] = (first or '').strip()
+            check('sort "%s" is the only active one' % b, on == 1, '%s active' % on)
+        check('sorting changes the order', len(set(orders.values())) > 1, json.dumps(orders))
+
+        # --- saved: star a row, then the saved page ---
+        tab.go(base + cb, 2.2)
+        tab.js("localStorage.removeItem('idx-saved');1")
+        tab.go(base + cb, 2.2)
+        starred = tab.js("(document.querySelector('#list .row .row-n')||{}).textContent")
+        tab.click('#list .row .row-fav', 0.8)
+        saved = tab.js("localStorage.getItem('idx-saved')")
+        badge = tab.js("(function(){var e=document.querySelector('.saved-n');return e?(e.hidden?'hidden ':'')+e.textContent.trim():'none'})()")
+        check('starring a row saves it', bool(saved) and saved not in ('[]', 'null'), str(saved)[:80])
+        check('header shows the saved count', badge.strip().endswith('1'), badge)
+        shot(tab, os.path.join(a.shots, 'ctrl-05-saved-star-390.png'))
+
+        tab.go(base + 'saved/' + cb, 1.8)
+        sv_text = tab.js("document.body.innerText")
+        sv_rows = tab.js("document.querySelectorAll('[class^=sv-]').length")
+        check('saved page lists the saved site', (starred or '').strip() in (sv_text or ''), 'looked for %r' % starred)
+        tab.click('#share', 0.8)
+        shareurl = tab.js("document.getElementById('shareurl').value")
+        check('share builds a link', bool(shareurl) and '#' in shareurl and len(shareurl) > 40, (shareurl or '')[:70])
+        tab.click('#copy', 0.6)
+        note = tab.js("(function(){var b=document.getElementById('copy');return b.textContent.trim()})()")
+        check('copy reports back to the user', bool(note), repr(note))
+        shot(tab, os.path.join(a.shots, 'ctrl-06-saved-share-390.png'))
+        tab.click('#clear', 0.8)
+        cleared = tab.js("(function(){var t=document.body.innerText;return t.indexOf('Nothing saved yet')>-1})()")
+        check('clearing the list shows the empty state', bool(cleared))
+
+        # --- news ---
+        tab.go(base + 'news/' + cb, 2.0)
+        cards = tab.js("document.querySelectorAll('.ncard-a').length")
+        more = tab.js("!!document.getElementById('nmore')")
+        bad_links = json.loads(tab.js("""JSON.stringify(Array.from(document.querySelectorAll('.ncard-a')).map(function(a){return a.href})
+            .filter(function(h){return !/^https?:\\/\\//.test(h) || h.indexOf('akramcrypto.github.io')>-1}))"""))
+        check('news lists stories', cards > 0, '%s cards' % cards)
+        check('every news card is an external http(s) link', not bad_links, '; '.join(bad_links[:3]))
+        if more:
+            tab.click('#nmore', 1.4)
+            cards2 = tab.js("document.querySelectorAll('.ncard-a').length")
+            check('load more adds stories', cards2 > cards, '%s -> %s' % (cards, cards2))
+        shot(tab, os.path.join(a.shots, 'ctrl-07-news-390.png'))
+
+        # --- 404 ---
+        tab.go(base + '404.html' + cb, 1.4)
+        t404 = tab.js("document.body.innerText")
+        home_link = tab.js("document.querySelectorAll('a[href$=\"./\"], a[href$=\"/design-index/\"], .home-btn').length")
+        check('404 page says something and offers the way home', bool(t404 and len(t404) > 40) and home_link > 0,
+              'text %s, home links %s' % (len(t404 or ''), home_link))
+        shot(tab, os.path.join(a.shots, 'ctrl-08-404-390.png'))
+
+        # --- a site page ---
+        tab.go(base + cb, 2.2)
+        href = tab.js("(document.querySelector('#list .row .row-main')||{}).href")
+        if href:
+            tab.go(href, 1.6)
+            visit = tab.js("(function(){var a=document.querySelector('.btn-visit');return a?a.href:''})()")
+            title = tab.js('document.title')
+            check('site page opens and offers the real visit link',
+                  bool(visit) and visit.startswith('http') and 'akramcrypto.github.io' not in visit,
+                  'visit=%s title=%s' % (visit, title))
+            shot(tab, os.path.join(a.shots, 'ctrl-09-site-390.png'))
+
+        # --- desktop ---
+        tab.cmd('Emulation.setDeviceMetricsOverride', width=1440, height=900, deviceScaleFactor=1, mobile=False)
+        tab.go(base + cb, 2.2)
+        check('desktop home fits', tab.js("document.documentElement.scrollWidth") <= 1441,
+              'scrollW %s' % tab.js("document.documentElement.scrollWidth"))
+        check('desktop home lists rows', tab.js(VIS) > 0)
+        shot(tab, os.path.join(a.shots, 'ctrl-10-home-1440.png'))
+    finally:
+        proc.terminate()
+
+    print('\n%d checks, %d failed' % (rows, len(fails)))
+    for f in fails:
+        print('  ' + f)
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

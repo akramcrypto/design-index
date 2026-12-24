@@ -37,7 +37,7 @@ a{color:inherit}
   -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%);
   border-bottom:1px solid var(--line);
 }
-.mark{display:flex; align-items:center; justify-self:start; gap:0; text-decoration:none;
+.mark{display:flex; align-items:center; justify-self:start; gap:0; text-decoration:none; padding:7px 2px; margin:-7px -2px;
   font-family:"JBM",ui-monospace,monospace; font-size:12.5px; letter-spacing:.18em; font-weight:600;
   line-height:1; white-space:nowrap}
 .mark-a{color:var(--ink)}
@@ -48,10 +48,10 @@ a{color:inherit}
 .find{display:flex; align-items:center; gap:9px; height:34px; padding:0 10px 0 11px;
   border:1px solid var(--line); border-radius:999px; background:var(--wash);
   transition:border-color .25s var(--ease), background .25s var(--ease)}
-.find:focus-within{border-color:rgba(255,74,28,.55); background:rgba(255,74,28,.045)}
+.find:focus-within{border-color:rgba(255,74,28,.55); background:rgba(255,74,28,.045); box-shadow:0 0 0 2px rgba(255,74,28,.22)}
 .find-i{width:13px; height:13px; flex:none; fill:none; stroke:var(--mute); stroke-width:1.4; stroke-linecap:round}
 .find:focus-within .find-i{stroke:var(--acc)}
-#q{flex:1; min-width:0; border:0; background:none; color:var(--ink); font:inherit; font-size:13px; outline:none; padding:0}
+#q{flex:1; min-width:0; align-self:stretch; border:0; background:none; color:var(--ink); font:inherit; font-size:13px; outline:none; padding:0}
 #q::placeholder{color:var(--dim)}
 #q::-webkit-search-cancel-button{-webkit-appearance:none}
 kbd{font-family:"JBM",monospace; font-size:10px; color:var(--dim); border:1px solid var(--line);
