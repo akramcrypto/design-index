@@ -4,4 +4,3 @@ node_modules/
 firestore-debug.log
 ui-debug.log
 .firebase/
-tools/firebase_config.json
