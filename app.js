@@ -352,7 +352,8 @@
     'other': '\u0623\u062e\u0631\u0649', 'accessibility': '\u0627\u0644\u0648\u0635\u0648\u0644\u064a\u0629',
     'uikits': '\u0648\u0627\u062c\u0647\u0627\u062a \u0648\u0623\u0637\u0631 CSS',
     'ai': '\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
-    'most-searched': '\u0627\u0644\u0623\u0643\u062b\u0631 \u0628\u062d\u062b\u064b\u0627'
+    'most-searched': '\u0627\u0644\u0623\u0643\u062b\u0631 \u0628\u062d\u062b\u064b\u0627',
+    'browser-games': '\u0623\u0644\u0639\u0627\u0628 \u0641\u0627\u0644\u0628\u0631\u0627\u0648\u0632\u0631'
   };
   function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k; }
   function catName(c) { return state.lang === 'ar' ? (CATS_AR[c.id] || c.name) : c.name; }

@@ -148,7 +148,7 @@
 {
 "id": "generators",
 "name": "Generators",
-"n": 303
+"n": 304
 },
 {
 "id": "collaboration-tools",
@@ -284,6 +284,11 @@
 "name": "AI Code",
 "n": 25,
 "parent": 37
+},
+{
+"id": "browser-games",
+"name": "Browser Games",
+"n": 33
 }
 ],
 "sites": [
@@ -82703,6 +82708,304 @@
 "d": "Placeholder text pulled from Futurama, Star Wars and Doctor Who.",
 "c": [
 23
+],
+"a": "2026-12-24"
+},
+{
+"n": "CrazyGames",
+"u": "https://crazygames.com",
+"d": "The biggest browser game portal, thousands of titles playable with no install.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Poki",
+"u": "https://poki.com",
+"d": "Free browser games built for instant play on phone and desktop.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "itch.io",
+"u": "https://itch.io",
+"d": "Indie game marketplace where most web builds are playable in the page.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Newgrounds",
+"u": "https://newgrounds.com",
+"d": "The original flash game and animation community, still running web games.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Armor Games",
+"u": "https://armorgames.com",
+"d": "Long-running portal with curated strategy, defence and puzzle games.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kongregate",
+"u": "https://kongregate.com",
+"d": "Portal with achievements and chat around thousands of browser games.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Miniclip",
+"u": "https://miniclip.com",
+"d": "Browser games since the flash era, still one of the largest portals.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Coolmath Games",
+"u": "https://coolmathgames.com",
+"d": "Puzzle and logic games that schools have not managed to block.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Silvergames",
+"u": "https://silvergames.com",
+"d": "Large free portal covering racing, shooting and idle games.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Y8",
+"u": "https://y8.com",
+"d": "One of the oldest game portals, with a huge library and categories.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Friv",
+"u": "https://friv.com",
+"d": "Minimal portal of quick arcade games, the classic classroom default.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "GameSnacks",
+"u": "https://gamesnacks.com",
+"d": "Lightweight instant games built to load fast on slow phones.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Lagged",
+"u": "https://lagged.com",
+"d": "Portal of instantly playable games, heavy on .io and multiplayer.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kizi",
+"u": "https://kizi.com",
+"d": "Casual browser games aimed at quick sessions.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Addicting Games",
+"u": "https://addictinggames.com",
+"d": "Classic portal of short, odd, replayable browser games.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "GamePix",
+"u": "https://gamepix.com",
+"d": "Portal and distribution network for HTML5 games.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Krunker",
+"u": "https://krunker.io",
+"d": "Fast browser FPS that runs on a phone, one of the .io shooters that stuck.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Slither.io",
+"u": "https://slither.io",
+"d": "The snake game that made .io multiplayer mainstream in a browser tab.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Agar.io",
+"u": "https://agar.io",
+"d": "The original cell-eating .io game, still running in the browser.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Diep.io",
+"u": "https://diep.io",
+"d": "Tank shooter with upgrades, a .io classic still playable in a tab.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Skribbl.io",
+"u": "https://skribbl.io",
+"d": "Draw and guess with friends in a private browser room.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Shell Shockers",
+"u": "https://shellshock.io",
+"d": "Multiplayer egg shooter that runs entirely in the browser.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Zombs Royale",
+"u": "https://zombsroyale.io",
+"d": "Top-down battle royale, no download, matches in minutes.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Territorial",
+"u": "https://territorial.io",
+"d": "Paint-the-map strategy with live multiplayer and huge boards.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Minecraft Classic",
+"u": "https://classic.minecraft.net",
+"d": "Mojang's own free browser build of the original Minecraft.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "GTA V in a browser",
+"u": "https://playgta5.pro",
+"d": "Unofficial GTA V port running in a browser on the game's own files.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "PlayClassic.games",
+"u": "https://playclassic.games",
+"d": "Old PC games playable in the browser through an emulator in the page.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "EmulatorJS",
+"u": "https://emulatorjs.org",
+"d": "Open-source emulator that runs console games in a browser tab.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "DOS Zone",
+"u": "https://dos.zone",
+"d": "Dozens of DOS games running in the browser, ready to play.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "RetroGames",
+"u": "https://retrogames.cc",
+"d": "Arcade, console and computer classics emulated in the browser.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "EmuOS",
+"u": "https://emupedia.net/emupedia.github.io",
+"d": "A desktop-like page that runs classic games and apps in the browser.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Phaser",
+"u": "https://phaser.io",
+"d": "The most used HTML5 game framework, with examples you can play in the page.",
+"c": [
+54,
+29
+],
+"a": "2026-12-24"
+},
+{
+"n": "Construct 3",
+"u": "https://construct.net",
+"d": "No-code game maker that exports straight to the web.",
+"c": [
+54
 ],
 "a": "2026-12-24"
 }
