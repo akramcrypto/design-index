@@ -8,12 +8,12 @@
 {
 "id": "stock-videos",
 "name": "Stock Videos",
-"n": 66
+"n": 67
 },
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 174
+"n": 175
 },
 {
 "id": "for-figma",
@@ -23,7 +23,7 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 632
+"n": 634
 },
 {
 "id": "icon-sets",
@@ -78,7 +78,7 @@
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 135
+"n": 137
 },
 {
 "id": "for-notion",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 486
+"n": 488
 },
 {
 "id": "instagram-tools",
@@ -158,7 +158,7 @@
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 47
+"n": 48
 },
 {
 "id": "handoff",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 656
+"n": 663
 },
 {
 "id": "other",
@@ -240,7 +240,7 @@
 {
 "id": "ai-3d",
 "name": "AI 3D",
-"n": 22,
+"n": 24,
 "parent": 37
 },
 {
@@ -288,7 +288,7 @@
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 69
+"n": 75
 }
 ],
 "sites": [
@@ -79582,6 +79582,182 @@
 "d": "Git hosting by Atlassian",
 "c": [
 53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Blender",
+"u": "https://blender.org",
+"d": "Free 3D creation suite",
+"c": [
+46,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "DaVinci Resolve",
+"u": "https://blackmagicdesign.com/products/davinciresolve",
+"d": "Video editing and colour grading",
+"c": [
+1
+],
+"a": "2026-12-24"
+},
+{
+"n": "TurboSquid",
+"u": "https://turbosquid.com",
+"d": "Licensed 3D models",
+"c": [
+46
+],
+"a": "2026-12-24"
+},
+{
+"n": "Muzli",
+"u": "https://muz.li",
+"d": "Design news in every new tab",
+"c": [
+4,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "BrandColors",
+"u": "https://brandcolors.net",
+"d": "Official brand colour codes",
+"c": [
+2
+],
+"a": "2026-12-24"
+},
+{
+"n": "The Dots",
+"u": "https://the-dots.com",
+"d": "Professional network for creative people",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Skillshare",
+"u": "https://skillshare.com",
+"d": "Creative classes by practitioners",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Wordle",
+"u": "https://nytimes.com/games/wordle",
+"d": "Daily five-letter word puzzle",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Monkeytype",
+"u": "https://monkeytype.com",
+"d": "Typing test with a clean interface",
+"c": [
+54,
+20
+],
+"a": "2026-12-24"
+},
+{
+"n": "Tetr.io",
+"u": "https://tetr.io",
+"d": "Competitive online Tetris",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Sudoku.com",
+"u": "https://sudoku.com",
+"d": "Sudoku puzzles at every difficulty",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "ZType",
+"u": "https://zty.pe",
+"d": "Type to shoot falling words",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "CSS Weekly",
+"u": "https://css-weekly.com",
+"d": "Weekly CSS articles and tools",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "60fps",
+"u": "https://60fps.design",
+"d": "Mobile design patterns in motion",
+"c": [
+4,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "Curated Supply",
+"u": "https://curated.supply",
+"d": "Design resources and tools list",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Prototypr",
+"u": "https://prototypr.io",
+"d": "Design articles and tools",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "CSS Grid Garden",
+"u": "https://cssgridgarden.com",
+"d": "Game for learning CSS grid",
+"c": [
+54,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Substack",
+"u": "https://substack.com",
+"d": "Newsletter publishing",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Make",
+"u": "https://make.com",
+"d": "Visual automation between apps",
+"c": [
+20
 ],
 "a": "2026-12-24"
 }
