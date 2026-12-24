@@ -3,12 +3,12 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 132
+"n": 135
 },
 {
 "id": "stock-videos",
 "name": "Stock Videos",
-"n": 63
+"n": 66
 },
 {
 "id": "color-tools",
@@ -23,7 +23,7 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 631
+"n": 632
 },
 {
 "id": "icon-sets",
@@ -93,7 +93,7 @@
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 119
+"n": 120
 },
 {
 "id": "designer-podcasts",
@@ -133,12 +133,12 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 107
+"n": 108
 },
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 123
+"n": 126
 },
 {
 "id": "user-flow",
@@ -148,12 +148,12 @@
 {
 "id": "generators",
 "name": "Generators",
-"n": 317
+"n": 318
 },
 {
 "id": "collaboration-tools",
 "name": "Collaboration Tools",
-"n": 106
+"n": 107
 },
 {
 "id": "job-boards",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 655
+"n": 656
 },
 {
 "id": "other",
@@ -282,7 +282,7 @@
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 30,
+"n": 31,
 "parent": 37
 },
 {
@@ -79321,6 +79321,126 @@
 "c": [
 6,
 51
+],
+"a": "2026-12-24"
+},
+{
+"n": "Dreamstime",
+"u": "https://dreamstime.com",
+"d": "Stock photography marketplace",
+"c": [
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "500px",
+"u": "https://500px.com",
+"d": "Photography community and licensing",
+"c": [
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kaboompics",
+"u": "https://kaboompics.com",
+"d": "Free photos with colour palettes",
+"c": [
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "Artgrid",
+"u": "https://artgrid.io",
+"d": "Cinematic stock footage by subscription",
+"c": [
+1
+],
+"a": "2026-12-24"
+},
+{
+"n": "Storyblocks",
+"u": "https://storyblocks.com",
+"d": "Unlimited stock video and audio",
+"c": [
+1,
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Dovetail",
+"u": "https://dovetail.com",
+"d": "Analyse and tag research notes",
+"c": [
+18
+],
+"a": "2026-12-24"
+},
+{
+"n": "Scrimba",
+"u": "https://scrimba.com",
+"d": "Interactive coding screencasts",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Artlist",
+"u": "https://artlist.io",
+"d": "Music and SFX licensing",
+"c": [
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Musicbed",
+"u": "https://musicbed.com",
+"d": "Licensed music for film",
+"c": [
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kapwing",
+"u": "https://kapwing.com",
+"d": "Online video editor for social",
+"c": [
+26,
+1
+],
+"a": "2026-12-24"
+},
+{
+"n": "Gather",
+"u": "https://gather.town",
+"d": "Video chat in a walkable 2D world",
+"c": [
+30
+],
+"a": "2026-12-24"
+},
+{
+"n": "Omatsuri",
+"u": "https://omatsuri.app",
+"d": "Open source browser tools for front-end work",
+"c": [
+29
+],
+"a": "2026-12-24"
+},
+{
+"n": "CodePen",
+"u": "https://codepen.io",
+"d": "Front-end playground and community",
+"c": [
+53,
+4
 ],
 "a": "2026-12-24"
 }
