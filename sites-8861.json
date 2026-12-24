@@ -288,7 +288,7 @@
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 37
+"n": 61
 }
 ],
 "sites": [
@@ -83960,6 +83960,222 @@
 "d": "Free browser tilemap editor that exports straight to Unity and Godot.",
 "c": [
 33
+],
+"a": "2026-12-24"
+},
+{
+"n": "GeoGuessr",
+"u": "https://geoguessr.com",
+"d": "Drops you somewhere on Street View and you work out where in the world you are.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "2048",
+"u": "https://play2048.co",
+"d": "The sliding tile puzzle that ate a year of everyone's time, still the original build.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Little Alchemy 2",
+"u": "https://littlealchemy2.com",
+"d": "Combine elements to discover new ones, a browser puzzle with hundreds of outcomes.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Line Rider",
+"u": "https://linerider.com",
+"d": "Draw a track and watch a sledder survive it, running in the browser.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Haxball",
+"u": "https://haxball.com",
+"d": "Top-down football in the browser, the LAN-party game that never needed an install.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Gartic.io",
+"u": "https://gartic.io",
+"d": "Draw and guess against strangers in short browser rounds.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Gartic Phone",
+"u": "https://garticphone.com",
+"d": "Telephone game with drawing, played in a browser room with friends.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Blooket",
+"u": "https://blooket.com",
+"d": "Quiz games teachers run in class, played in the browser by the whole room.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kahoot!",
+"u": "https://kahoot.com",
+"d": "Live quiz games on a shared screen, the classroom standard.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Quizizz",
+"u": "https://quizizz.com",
+"d": "Self-paced quiz games with a browser lobby, widely used in schools.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Nitro Type",
+"u": "https://nitrotype.com",
+"d": "Typing races against other players, with a car for every word per minute.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Hooda Math",
+"u": "https://hoodamath.com",
+"d": "Math games and logic puzzles that run in the browser, aimed at schools.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "ClassicReload",
+"u": "https://classicreload.com",
+"d": "Dozens of DOS and arcade classics, emulated and playable in the page.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "My Abandonware",
+"u": "https://myabandonware.com",
+"d": "Archive of old PC games, many playable in the browser without installing.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "js-dos",
+"u": "https://js-dos.com",
+"d": "Runs DOS games in the browser, the engine behind most of these archives.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "PCjs",
+"u": "https://pcjs.org",
+"d": "Emulates early PCs and their software in the browser, faithful down to the beep.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "QuakeJS",
+"u": "https://quakejs.com",
+"d": "Quake III compiled to run in a browser tab, with bots and servers.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Vimm's Lair",
+"u": "https://vimm.net",
+"d": "Long-running console and computer game archive with an in-browser emulator.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Ev.io",
+"u": "https://ev.io",
+"d": "Browser FPS with grappling hooks, no download, ranked matches.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Venge.io",
+"u": "https://venge.io",
+"d": "Fast browser shooter with hero abilities, runs on modest hardware.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Deadshot.io",
+"u": "https://deadshot.io",
+"d": "Browser deathmatch shooter with a small map set and quick rounds.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Zombs.io",
+"u": "https://zombs.io",
+"d": "Base-building and waves in the browser, the tower defence sibling of Zombs Royale.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Surviv.io",
+"u": "https://surviv.io",
+"d": "Top-down battle royale that popularised the genre in a browser tab.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Slope",
+"u": "https://slopegame.io",
+"d": "The endless downhill runner that schools blocked and everyone kept playing.",
+"c": [
+54
 ],
 "a": "2026-12-24"
 }
