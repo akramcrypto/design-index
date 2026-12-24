@@ -967,9 +967,11 @@ html[lang="ar"] .alt-lead .ar,html[lang="ar"] .alt-best .ar{display:block}
 .pnl-t:active{transform:translateY(1px)}
 .pnl-t[aria-expanded="true"]{color:var(--ink); border-color:rgba(255,74,28,.5); background:rgba(255,74,28,.08)}
 
-.pnl-scrim{position:fixed; inset:0; z-index:67; background:rgba(6,6,8,.58);
-  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
-html.pnl-open,html.pnl-open body{overflow:hidden}
+.pnl-scrim{position:fixed; inset:0; z-index:67; background:rgba(6,6,8,.34)}
+@media (max-width:760px){
+  .pnl-scrim{background:rgba(6,6,8,.58); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+  html.pnl-open,html.pnl-open body{overflow:hidden}
+}
 
 .pnl{
   position:fixed; z-index:68; top:calc(var(--top) + 12px); inset-inline-start:14px; bottom:14px;
@@ -984,7 +986,7 @@ html.pnl-open,html.pnl-open body{overflow:hidden}
 .pnl[data-open="1"]{opacity:1; visibility:visible; transform:none; transition-delay:0s}
 .pnl[data-mode="rail"]{width:70px}
 
-.pnl-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 8px 4px 16px}
+.pnl-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 10px 4px 16px}
 .pnl-title{font-family:"JBM",monospace; font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim)}
 .pnl-rail-t{display:grid; place-items:center; width:26px; height:26px; padding:0; cursor:pointer;
   border:1px solid transparent; border-radius:8px; background:none; color:var(--dim);

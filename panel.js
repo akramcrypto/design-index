@@ -125,7 +125,7 @@ export function start() {
       panel.dataset.open = open ? '1' : '0';
       panel.setAttribute('aria-hidden', open ? 'false' : 'true');
     }
-    if (scrim) scrim.hidden = !open || !wide();
+    if (scrim) scrim.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.documentElement.classList.toggle('pnl-open', open && wide());
@@ -161,7 +161,7 @@ export function start() {
   });
 
   window.addEventListener('resize', () => {
-    if (scrim) scrim.hidden = !open || !wide();
+    if (scrim) scrim.hidden = !open;
     document.documentElement.classList.toggle('pnl-open', open && wide());
   });
 }
