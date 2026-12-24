@@ -38,15 +38,22 @@ def load():
 def probe(u, cache):
     if u in cache:
         return cache[u]
+    return _probe(u, cache)
+
+
+def _probe(u, cache, attempts=2):
     r = subprocess.run(['curl', '-sSL', '-o', '/dev/null', '--max-time', '10', '--compressed',
                         '-A', UA, '-w', '%{http_code} %{url_effective}', u], capture_output=True, text=True)
     code, _, final = (r.stdout or '').strip().partition(' ')
     res = {'ok': code.startswith('2'), 'code': code, 'final': final or u, 'how': 'http'}
-    # 000 is a connection/DNS failure: no point asking a browser.
-    if not res['ok'] and code not in ('200', '000'):
-        full = check(u)
-        res = {'ok': full['ok'], 'code': full.get('code'), 'final': full.get('final') or u,
-               'how': 'browser'}
+    # No browser pass here: on 8,600 URLs it is far too slow, and a site that
+    # answers 403/429 to a script is a live site refusing a script. Only a
+    # connection failure, a 404 or a 410 is treated as gone, and those get
+    # re-checked one at a time before anything is removed.
+    if not res['ok'] and code in ('403', '429', '401', '503', '999', '520', '521', '522', '523', '524'):
+        res['how'] = 'refused'
+    if res['code'] in DEAD_CODES and attempts > 1:
+        return _probe(u, cache, attempts - 1)
     with _LOCK:
         cache[u] = res
         json.dump(cache, open(CACHE, 'w'))
@@ -59,13 +66,25 @@ def main():
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--workers', type=int, default=20)
     ap.add_argument('--budget', type=float, default=0, help='stop probing after N seconds')
+    ap.add_argument('--recheck', action='store_true',
+                    help='re-probe every URL that failed, slowly, and only then believe it is dead')
     a = ap.parse_args()
 
     name = open(os.path.join(ROOT, 'data-current.txt')).read().strip()
     data = json.load(open(os.path.join(ROOT, name), encoding='utf-8'))
     sites = data['sites']
     cache = load()
-    todo = [s['u'] for s in sites if s['u'] not in cache]
+    if a.recheck:
+        # a burst of 000s at high concurrency is the container dropping sockets,
+        # not a dead site: ask again, one at a time, twice, before believing it
+        suspects = [s['u'] for s in sites if cache.get(s['u'], {}).get('code') in DEAD_CODES]
+        print('%d suspects to re-check slowly' % len(suspects))
+        a.workers = min(a.workers, 4)
+        for u in suspects:
+            cache.pop(u, None)
+        todo = suspects
+    else:
+        todo = [s['u'] for s in sites if s['u'] not in cache]
     if a.limit:
         todo = todo[:a.limit]
     print('%d entries, %d cached, %d to check now' % (len(sites), len(cache), len(todo)))

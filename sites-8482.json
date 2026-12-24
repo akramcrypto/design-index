@@ -3,17 +3,17 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 139
+"n": 137
 },
 {
 "id": "stock-videos",
 "name": "Stock Videos",
-"n": 64
+"n": 63
 },
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 178
+"n": 175
 },
 {
 "id": "for-figma",
@@ -23,17 +23,17 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 640
+"n": 637
 },
 {
 "id": "icon-sets",
 "name": "Icon Sets",
-"n": 249
+"n": 248
 },
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 176
+"n": 173
 },
 {
 "id": "typography",
@@ -43,7 +43,7 @@
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 265
+"n": 261
 },
 {
 "id": "icon-finders",
@@ -53,17 +53,17 @@
 {
 "id": "gradient-tools",
 "name": "Gradient Tools",
-"n": 44
+"n": 42
 },
 {
 "id": "mockup-tools",
 "name": "Mockup Tools",
-"n": 110
+"n": 108
 },
 {
 "id": "builders",
 "name": "Builders",
-"n": 175
+"n": 171
 },
 {
 "id": "font-tools",
@@ -73,37 +73,37 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 627
+"n": 623
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 137
+"n": 136
 },
 {
 "id": "for-notion",
 "name": "For Notion",
-"n": 78
+"n": 73
 },
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 316
+"n": 308
 },
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 134
+"n": 126
 },
 {
 "id": "designer-podcasts",
 "name": "Designer Podcasts",
-"n": 62
+"n": 60
 },
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 505
+"n": 497
 },
 {
 "id": "instagram-tools",
@@ -113,12 +113,12 @@
 {
 "id": "logo-tools",
 "name": "Logo Tools",
-"n": 66
+"n": 64
 },
 {
 "id": "placeholder-texts",
 "name": "Placeholder Texts",
-"n": 31
+"n": 30
 },
 {
 "id": "prototyping",
@@ -133,12 +133,12 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 116
+"n": 114
 },
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 125
+"n": 123
 },
 {
 "id": "user-flow",
@@ -148,7 +148,7 @@
 {
 "id": "generators",
 "name": "Generators",
-"n": 326
+"n": 320
 },
 {
 "id": "collaboration-tools",
@@ -158,22 +158,22 @@
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 49
+"n": 48
 },
 {
 "id": "handoff",
 "name": "Handoff",
-"n": 24
+"n": 23
 },
 {
 "id": "resources",
 "name": "Resources",
-"n": 678
+"n": 664
 },
 {
 "id": "other",
 "name": "Other",
-"n": 963
+"n": 938
 },
 {
 "id": "accessibility",
@@ -183,12 +183,12 @@
 {
 "id": "uikits",
 "name": "UI Kits & CSS",
-"n": 636
+"n": 632
 },
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 821
+"n": 808
 },
 {
 "id": "most-searched",
@@ -246,7 +246,7 @@
 {
 "id": "ai-avatars",
 "name": "AI Avatars",
-"n": 13,
+"n": 12,
 "parent": 37
 },
 {
@@ -288,7 +288,7 @@
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 62
+"n": 61
 }
 ],
 "sites": [
@@ -670,15 +670,6 @@
 "r": 390425
 },
 {
-"n": "10xlaunch",
-"u": "https://10xlaunch.ai/",
-"d": "Track & identify users from same website traffic",
-"c": [
-34
-],
-"a": "2024-09-01"
-},
-{
 "n": "123rf",
 "u": "https://www.123rf.com/",
 "d": "Search and download from millions of HD stock photos, royalty free images, cliparts, vectors and illustrations.",
@@ -1027,15 +1018,6 @@
 "a": "2023-03-20"
 },
 {
-"n": "404 Illustrations",
-"u": "https://error404.fun/",
-"d": "Royalty free illustrations for 404 pages.",
-"c": [
-6
-],
-"a": ""
-},
-{
 "n": "404tomb",
 "u": "https://404tomb.com/",
 "d": "Digital tombstones for dead startups",
@@ -1043,15 +1025,6 @@
 34
 ],
 "a": "2025-04-21"
-},
-{
-"n": "4in1crop",
-"u": "https://4in1crop.com/",
-"d": "Quickly crop a photo for multiple ratios on the same screen",
-"c": [
-17
-],
-"a": "2023-07-04"
 },
 {
 "n": "4K Animated Background Pack",
@@ -1694,15 +1667,6 @@
 ],
 "a": "",
 "r": 746
-},
-{
-"n": "Acalytica Social Proof",
-"u": "https://social-proof.acalytica.com/",
-"d": "Skyrocket conversions & increase growth",
-"c": [
-34
-],
-"a": "2022-11-07"
 },
 {
 "n": "Access Monitor",
@@ -2635,15 +2599,6 @@
 37
 ],
 "a": "2025-06-17"
-},
-{
-"n": "AGG Planner",
-"u": "https://planner.atahangokturk.com/",
-"d": "Google sheets personal daily planner",
-"c": [
-20
-],
-"a": "2022-11-10"
 },
 {
 "n": "Agile Accessibility Handbook",
@@ -4839,15 +4794,6 @@
 "a": ""
 },
 {
-"n": "Any Summary",
-"u": "https://www.anysummary.app/",
-"d": "Summarize any file with AI",
-"c": [
-20
-],
-"a": "2023-04-12"
-},
-{
 "n": "Anybox",
 "u": "https://anybox.app/",
 "d": "Manage bookmarks like a pro",
@@ -6179,15 +6125,6 @@
 37
 ],
 "a": "2024-01-03"
-},
-{
-"n": "Audio Writer: Speak Freely Write Clearly",
-"u": "https://audiowriter.app/",
-"d": "Transcribe it, refine it and structure it for you",
-"c": [
-27
-],
-"a": "2024-03-21"
 },
 {
 "n": "AudioCraft",
@@ -8667,15 +8604,6 @@
 "a": "2023-02-13"
 },
 {
-"n": "BoostMark.io",
-"u": "https://boostmark.io/",
-"d": "Personalized browser start page!",
-"c": [
-34
-],
-"a": "2023-07-23"
-},
-{
 "n": "Bootflat",
 "u": "https://bootflat.github.io/color-picker.html",
 "d": "Bootflat Flat UI color picker is a project digging the Flat Color Picker which gives you the perfect colors for flat designs.",
@@ -8925,16 +8853,6 @@
 33
 ],
 "a": "2022-11-20"
-},
-{
-"n": "Brand Colors",
-"u": "https://brandcolors.net/",
-"d": "The biggest collection of official brand color codes around.",
-"c": [
-2
-],
-"a": "",
-"r": 396379
 },
 {
 "n": "BRAND PALETTES",
@@ -10417,15 +10335,6 @@
 "a": "2023-12-03"
 },
 {
-"n": "Chai",
-"u": "https://chaibar.ai/",
-"d": "Supercharge your Mac with ChatGPT & DALLE",
-"c": [
-37
-],
-"a": "2023-03-29"
-},
-{
 "n": "Chakra Templates",
 "u": "https://chakra-templates.dev/",
 "d": "A growing collection of hand-crafted & responsive Chakra UI templates ready to drop into your React project.",
@@ -10637,15 +10546,6 @@
 ],
 "a": "2023-12-14",
 "r": 55645
-},
-{
-"n": "ChatGenie",
-"u": "https://chatgenie.xyz/",
-"d": "Talk to any character, dead or alive, real or made up",
-"c": [
-34
-],
-"a": "2023-01-31"
 },
 {
 "n": "ChatGPT",
@@ -10861,15 +10761,6 @@
 17
 ],
 "a": "2022-12-22"
-},
-{
-"n": "ChattyUI",
-"u": "https://chattyui.com/",
-"d": "Run open-source LLMs locally in the browser using WebGPU",
-"c": [
-34
-],
-"a": "2024-06-08"
 },
 {
 "n": "CheatSheet AI (Product Hunt)",
@@ -11453,15 +11344,6 @@
 "r": 160432
 },
 {
-"n": "CleanSlate",
-"u": "https://getcleanslate.app/",
-"d": "Screen Share With Confidence on your Mac",
-"c": [
-20
-],
-"a": "2024-08-10"
-},
-{
 "n": "Cleanup.pictures",
 "u": "https://cleanup.pictures",
 "d": "Remove objects from images free",
@@ -11924,15 +11806,6 @@
 "r": 37261
 },
 {
-"n": "Coco Material",
-"u": "https://cocomaterial.com/",
-"d": "Discover CocoMaterial, the Open Source hand-drawn illustration library with 1,358 images. Customize & download! Search. Person thinking illustration ...",
-"c": [
-6
-],
-"a": ""
-},
-{
 "n": "Cocoleco",
 "u": "https://cocoleco.com/",
 "d": "AI-powered Twitter assistant",
@@ -12352,15 +12225,6 @@
 "a": "2024-07-18"
 },
 {
-"n": "Collective Voice",
-"u": "https://www.collectivevoice.com/",
-"d": "We help creators make money with connections to marketers",
-"c": [
-34
-],
-"a": "2023-12-07"
-},
-{
 "n": "Collet",
 "u": "https://incollet.com/",
 "d": "A social platform for shaping & sharing your collections",
@@ -12683,25 +12547,6 @@
 10
 ],
 "a": ""
-},
-{
-"n": "Colorffy 2.0",
-"u": "https://colorffy.com/",
-"d": "Find or create harmonious color combinations",
-"c": [
-2
-],
-"a": "2021-10-09"
-},
-{
-"n": "Colorful Gradients",
-"u": "https://colorfulgradients.tumblr.com/",
-"d": "Gradients automatically created by a computer. 48 times daily.",
-"c": [
-10
-],
-"a": "",
-"r": 163
 },
 {
 "n": "ColorGradient",
@@ -13151,15 +12996,6 @@
 "a": ""
 },
 {
-"n": "Compressio",
-"u": "https://compressio.app/",
-"d": "Free, open source image compression API & webapp",
-"c": [
-17
-],
-"a": "2021-10-24"
-},
-{
 "n": "CompressJPEG",
 "u": "https://compressjpeg.com/",
 "d": "Compress JPEG images with size even greater than 5MB",
@@ -13311,15 +13147,6 @@
 16
 ],
 "a": "2023-02-07"
-},
-{
-"n": "Content Oyster",
-"u": "https://contentoyster.com/",
-"d": "Elevate your web or app experience with UX writing on demand",
-"c": [
-18
-],
-"a": "2023-12-10"
 },
 {
 "n": "Content Squeezy (Product Hunt)",
@@ -13483,15 +13310,6 @@
 ],
 "a": "2024-10-18",
 "r": 4319
-},
-{
-"n": "coob.app",
-"u": "https://coob.app/",
-"d": "Create & launch full-featured online courses inside Telegram",
-"c": [
-33
-],
-"a": "2025-06-20"
 },
 {
 "n": "cookie-session (GitHub repo)",
@@ -14187,15 +14005,6 @@
 "r": 1948
 },
 {
-"n": "Creative Portfolios",
-"u": "https://www.creative-portfolios.com/",
-"d": "A curation of the most creative portfolios made by designers & developers.",
-"c": [
-4
-],
-"a": "2022-03-25"
-},
-{
 "n": "Creative Tim",
 "u": "https://www.creative-tim.com/",
 "d": "All types of UI libraries and kits including JS frameworks like React",
@@ -14648,16 +14457,6 @@
 ],
 "a": "",
 "r": 127
-},
-{
-"n": "CSS Math Functions",
-"u": "https://stackdiary.com/css-math-functions/",
-"d": "Using CSS Math for responsive design.",
-"c": [
-36
-],
-"a": "",
-"r": 298721
 },
 {
 "n": "CSS Peeper",
@@ -15753,15 +15552,6 @@
 2
 ],
 "a": "2024-04-15"
-},
-{
-"n": "Debrief",
-"u": "https://debrief.tech/",
-"d": "Your private reflection space at work – right in Slack",
-"c": [
-34
-],
-"a": "2022-12-27"
 },
 {
 "n": "Debug screens",
@@ -16890,16 +16680,6 @@
 "a": "2024-09-21"
 },
 {
-"n": "devpenzil/devpenzil.dev (GitHub repo)",
-"u": "https://github.com/devpenzil/devpenzil.dev",
-"d": "NextJS, Tailwind, GraphCMS",
-"c": [
-4
-],
-"a": "",
-"r": 30
-},
-{
 "n": "DevSession",
 "u": "https://devsession.js.org/",
 "d": "Open a collaborative online IDE from a local directory.",
@@ -17312,15 +17092,6 @@
 "r": 474100
 },
 {
-"n": "Disposable",
-"u": "https://disposable.onboardbase.com/",
-"d": "A real-time, e2e encrypted ephemeral communication tool",
-"c": [
-34
-],
-"a": "2023-02-18"
-},
-{
 "n": "Distro",
 "u": "https://youdistro.com/",
 "d": "Publish daily, just by having a conversation",
@@ -17337,15 +17108,6 @@
 14
 ],
 "a": ""
-},
-{
-"n": "Divinate",
-"u": "https://www.divinate.co/",
-"d": "Uncover user research insights with AI, eliminate busywork",
-"c": [
-18
-],
-"a": "2024-02-07"
 },
 {
 "n": "DivMagic",
@@ -17614,15 +17376,6 @@
 15
 ],
 "a": ""
-},
-{
-"n": "DollarAI.Store: 350+ AI Tools for $1",
-"u": "https://dollarai.store/",
-"d": "Use the exact tool you need, exactly when you need it for $1",
-"c": [
-33
-],
-"a": "2024-08-28"
 },
 {
 "n": "DoLorean Ipsum",
@@ -18010,15 +17763,6 @@
 "a": "2024-11-20"
 },
 {
-"n": "Dreamsands",
-"u": "https://dreamsands.io/",
-"d": "Turn any image into deploy-ready code",
-"c": [
-12
-],
-"a": "2023-03-20"
-},
-{
 "n": "Dribbble",
 "u": "https://dribbble.com/",
 "d": "Dribbble is where designers gain inspiration, feedback, community.",
@@ -18105,15 +17849,6 @@
 20
 ],
 "a": "2025-04-25"
-},
-{
-"n": "Drunken UX",
-"u": "https://drunkenux.com/",
-"d": "An irreverent show where we drink and talk about building things on the internet.",
-"c": [
-19
-],
-"a": ""
 },
 {
 "n": "DryMerge",
@@ -18490,15 +18225,6 @@
 34
 ],
 "a": "2025-07-18"
-},
-{
-"n": "Easy User Test",
-"u": "https://easyusertest.com/en",
-"d": "Validate your text & design decisions with real users",
-"c": [
-18
-],
-"a": "2021-07-17"
 },
 {
 "n": "Easy-Peasy.AI",
@@ -20486,15 +20212,6 @@
 "r": 1
 },
 {
-"n": "Felvin",
-"u": "https://felvin.com/",
-"d": "Wix for generative AI applications",
-"c": [
-37
-],
-"a": "2022-12-11"
-},
-{
 "n": "Fenado AI",
 "u": "https://fenado.ai/",
 "d": "Builds apps & websites in minutes",
@@ -22059,15 +21776,6 @@
 "a": "2025-08-03"
 },
 {
-"n": "Focusmax.io",
-"u": "https://www.focusmax.io/",
-"d": "Supercharge your productivity",
-"c": [
-20
-],
-"a": "2024-07-24"
-},
-{
 "n": "focusOS",
 "u": "https://focusos.app/",
 "d": "Hide all distractions with one click",
@@ -23208,15 +22916,6 @@
 "r": 30
 },
 {
-"n": "Fred - The UXR shepherd",
-"u": "https://uxrshepherd.io/",
-"d": "Streamline user research",
-"c": [
-18
-],
-"a": "2024-08-13"
-},
-{
 "n": "Free A/B Test Calculator",
 "u": "https://tggl.io/tools/ab-testing-calculator",
 "d": "Optimize tests with visual & interactive insights",
@@ -23273,15 +22972,6 @@
 ],
 "a": "",
 "r": 127
-},
-{
-"n": "Free Bug Reporting Widget",
-"u": "https://www.bugpilot.io/free-widget",
-"d": "A simple way for your users to report bugs.",
-"c": [
-34
-],
-"a": "2023-11-07"
 },
 {
 "n": "Free Faces",
@@ -23454,15 +23144,6 @@
 ],
 "a": "2024-02-29",
 "r": 350039
-},
-{
-"n": "Free Status Page",
-"u": "https://www.bugpilot.io/free-status-page",
-"d": "Real-time status page for your app",
-"c": [
-34
-],
-"a": "2023-10-24"
 },
 {
 "n": "Free Stock Music",
@@ -24117,15 +23798,6 @@
 "r": 4319
 },
 {
-"n": "Gantung.co",
-"u": "https://www.gantung.co/",
-"d": "Customizable minimalist posters for your space",
-"c": [
-29
-],
-"a": "2023-07-28"
-},
-{
 "n": "Gapflow.io",
 "u": "https://www.gapflow.io/",
 "d": "Spam filter, autoreply & forwarding for Webflow native Forms",
@@ -24297,15 +23969,6 @@
 20
 ],
 "a": "2023-01-18"
-},
-{
-"n": "Generatebg",
-"u": "https://www.generatebg.com/",
-"d": "AI Background Generator",
-"c": [
-17
-],
-"a": "2024-02-17"
 },
 {
 "n": "Generatech AI",
@@ -24600,15 +24263,6 @@
 17
 ],
 "a": ""
-},
-{
-"n": "Giftit - Social Wishlists",
-"u": "https://www.giftit.social/",
-"d": "Gift without guessing",
-"c": [
-34
-],
-"a": "2023-12-12"
 },
 {
 "n": "Giftopedia",
@@ -25875,15 +25529,6 @@
 "a": ""
 },
 {
-"n": "Gradienty",
-"u": "https://gradienty.codes/",
-"d": "Tailwind gradient & box shadow generator",
-"c": [
-10
-],
-"a": "2023-07-30"
-},
-{
 "n": "Grafx2",
 "u": "https://gitlab.com/GrafX2/grafX2",
 "d": "a bitmap paint program inspired by the Amiga programs ​Deluxe Paint and Brilliance. Specialized in 256-color drawing. (https://github.com/LisaDziuba/Awesome-Design-Tools/blob/master/",
@@ -26526,16 +26171,6 @@
 },
 {
 "n": "Haikei",
-"u": "https://app.haikei.app/",
-"d": "Haikei is a web app to generate unique SVG shapes, backgrounds, and patterns – ready to use with your design tools and workflow. Start designing for free.",
-"c": [
-6
-],
-"a": "",
-"r": 602404
-},
-{
-"n": "Haikei",
 "u": "https://haikei.app",
 "d": "Generative SVG backgrounds, blobs, waves",
 "c": [
@@ -26543,15 +26178,6 @@
 ],
 "a": "",
 "r": 602404
-},
-{
-"n": "Haiku",
-"u": "https://usehaiku.com/",
-"d": "Turn Your Notion Pages Into a Stunning Blog.",
-"c": [
-16
-],
-"a": "2023-10-07"
 },
 {
 "n": "Haiku",
@@ -27053,15 +26679,6 @@
 "r": 177387
 },
 {
-"n": "Helix Free User Persona Generator",
-"u": "https://helix.app.fn7.io/admin/oa/UserPersonaModule",
-"d": "Know your ideal customer without doing 100 interviews.",
-"c": [
-29
-],
-"a": "2024-06-19"
-},
-{
 "n": "helmet",
 "u": "https://helmet.js.org",
 "d": "Help secure Express apps with various HTTP headers",
@@ -27080,15 +26697,6 @@
 ],
 "a": "2023-06-01",
 "r": 419312
-},
-{
-"n": "Helpedby AI",
-"u": "https://chat.helpedby.ai/",
-"d": "Revolutionize LLMs chat platform with pay-as-you-go pricing",
-"c": [
-37
-],
-"a": "2025-04-13"
 },
 {
 "n": "helpix AI",
@@ -27798,16 +27406,6 @@
 ],
 "a": "",
 "r": 5382
-},
-{
-"n": "HTMLrev",
-"u": "https://htmlrev.com/",
-"d": "50 free landing page HTML templates",
-"c": [
-33,
-34
-],
-"a": "2023-03-05"
 },
 {
 "n": "HTTP Status Codes",
@@ -29349,16 +28947,6 @@
 "r": 3142
 },
 {
-"n": "Imagen",
-"u": "https://www.zmo.ai/imagen/",
-"d": "Generate similar styled images, photos, and graphics with AI",
-"c": [
-17
-],
-"a": "2023-03-02",
-"r": 330296
-},
-{
 "n": "Imagen 4",
 "u": "https://deepmind.google/models/imagen/",
 "d": "Create richer, more nuanced images, faster than before",
@@ -29774,15 +29362,6 @@
 30
 ],
 "a": "2024-04-03"
-},
-{
-"n": "IndieHacks",
-"u": "https://indiehacks.link/",
-"d": "Discover Indie Version of Popular SaaS Products",
-"c": [
-33
-],
-"a": "2022-12-06"
 },
 {
 "n": "IndieLogs",
@@ -30804,15 +30383,6 @@
 ],
 "a": "",
 "r": 30
-},
-{
-"n": "Iterate.World",
-"u": "https://iterate.world/",
-"d": "Multiplayer AI image generator",
-"c": [
-17
-],
-"a": "2023-03-30"
 },
 {
 "n": "Iteration X",
@@ -31875,15 +31445,6 @@
 "a": "2023-05-28"
 },
 {
-"n": "Kaiboard",
-"u": "https://kaiboard.com/",
-"d": "Supercharge your clipboard with LLMs",
-"c": [
-20
-],
-"a": "2025-03-27"
-},
-{
 "n": "Kanba",
 "u": "https://www.kanba.co/",
 "d": "Open-source project management tool for modern teams",
@@ -31948,15 +31509,6 @@
 ],
 "a": "",
 "r": 928846
-},
-{
-"n": "Kapsule",
-"u": "https://www.kapsule.me/",
-"d": "Record and share video messages with anyone in the future",
-"c": [
-34
-],
-"a": "2022-11-23"
 },
 {
 "n": "Karl Groves",
@@ -33347,15 +32899,6 @@
 ],
 "a": "",
 "r": 30
-},
-{
-"n": "Leadsourcing",
-"u": "https://leadsourcing.co/",
-"d": "Turn anonymous visitors into qualified leads instantly.",
-"c": [
-34
-],
-"a": "2025-03-31"
 },
 {
 "n": "Leap Motion",
@@ -34773,15 +34316,6 @@
 "a": ""
 },
 {
-"n": "Logolivery Space",
-"u": "https://logolivery.com/",
-"d": "Taking care of the logo while you take care of the product",
-"c": [
-22
-],
-"a": "2022-11-08"
-},
-{
 "n": "LogoMoose",
 "u": "https://www.logomoose.com/",
 "d": "is a logo inspiration and design community showcasing logos submitted by professional logo designers.",
@@ -35489,16 +35023,6 @@
 "a": ""
 },
 {
-"n": "Macro PDF",
-"u": "https://pdf.macro.com/",
-"d": "Understand complex papers instantly",
-"c": [
-20
-],
-"a": "2025-03-06",
-"r": 261942
-},
-{
 "n": "macshot",
 "u": "https://macshot.io",
 "d": "Screenshot and annotation tool with screen recording, scrolling capture, and OCR.",
@@ -35805,15 +35329,6 @@
 14
 ],
 "a": "2022-10-21"
-},
-{
-"n": "MagiMaker",
-"u": "https://magimaker.com/",
-"d": "Harness Magic Design with Ease",
-"c": [
-14
-],
-"a": "2023-10-01"
 },
 {
 "n": "Magnus UI",
@@ -36210,15 +35725,6 @@
 ],
 "a": "",
 "r": 30
-},
-{
-"n": "MarbleFlows",
-"u": "https://app.marbleflows.com/product-hunt",
-"d": "AI-generated forms to convert more leads and onboard users",
-"c": [
-37
-],
-"a": "2022-12-23"
 },
 {
 "n": "marcos-moura97.github.io",
@@ -36886,15 +36392,6 @@
 ],
 "a": "2024-10-25",
 "r": 252487
-},
-{
-"n": "Meet AI for Slack",
-"u": "https://meetforslack.com/",
-"d": "Quick-start Google Meet without leaving Slack, powered by AI",
-"c": [
-37
-],
-"a": "2023-07-11"
 },
 {
 "n": "Meet the all-new GitBook",
@@ -38080,15 +37577,6 @@
 "a": "2023-03-08"
 },
 {
-"n": "Mirrorful Themes",
-"u": "https://app.mirrorful.com/themes",
-"d": "Create, iterate and export your own custom themes",
-"c": [
-14
-],
-"a": "2023-05-23"
-},
-{
 "n": "Mishka",
 "u": "https://t.me/MishkaAI_bot",
 "d": "Telegram AI chatbot with internet access and more.",
@@ -38986,15 +38474,6 @@
 "r": 143238
 },
 {
-"n": "MoreDraw",
-"u": "https://moredraw.com/",
-"d": "Infinite canvas, AI integration, everything connected",
-"c": [
-14
-],
-"a": "2025-01-20"
-},
-{
 "n": "Morfosis App (Product Hunt)",
 "u": "https://www.producthunt.com/posts/morfosis-app",
 "d": "Animated book summary videos for visual learners",
@@ -39223,15 +38702,6 @@
 "r": 30
 },
 {
-"n": "Moveast",
-"u": "https://moveast.me/",
-"d": "This is a journey of a Portuguese guy moving that decided that every photo should be used for free. Help yourselves and use them wherever you want (CC0)",
-"c": [
-0
-],
-"a": ""
-},
-{
 "n": "Mozilla Protocol",
 "u": "https://protocol.mozilla.org/",
 "d": "Protocol is a design system for Mozilla and Firefox websites",
@@ -39240,16 +38710,6 @@
 ],
 "a": "",
 "r": 96
-},
-{
-"n": "Mr Mockup",
-"u": "https://mrmockup.com/freebies",
-"d": "We build unique and professional mockups.",
-"c": [
-11
-],
-"a": "2022-03-14",
-"r": 388819
 },
 {
 "n": "Mr. Free Tools",
@@ -39684,16 +39144,6 @@
 ],
 "a": "",
 "r": 556
-},
-{
-"n": "Nanito - Minimalist Launcher (Android app)",
-"u": "https://play.google.com/store/apps/details?id=com.menito.minimallauncher",
-"d": "Minimal Android launcher that helps you reduce screen time",
-"c": [
-20
-],
-"a": "2024-05-05",
-"r": 1
 },
 {
 "n": "nannou",
@@ -40689,15 +40139,6 @@
 "r": 106949
 },
 {
-"n": "Nomad Life Explore Plan for DigitalNomad",
-"u": "https://www.nomadlyf.com/",
-"d": "Make digital nomadism easier",
-"c": [
-34
-],
-"a": "2023-03-03"
-},
-{
 "n": "Nomad Sculpt",
 "u": "https://nomadsculpt.com/",
 "d": "A sculpting and painting mobile application",
@@ -41180,15 +40621,6 @@
 "a": "2023-10-09"
 },
 {
-"n": "NotionCircles",
-"u": "https://notioncircles.com/",
-"d": "Best Notion template marketplace",
-"c": [
-16
-],
-"a": "2024-03-25"
-},
-{
 "n": "NotionFlashcard",
 "u": "https://www.notionflashcard.com/",
 "d": "Notion notes to flashcards & games for smarter studying",
@@ -41205,15 +40637,6 @@
 16
 ],
 "a": "2022-01-30"
-},
-{
-"n": "Notionsmith",
-"u": "https://notionsmith.ai/",
-"d": "Generate UX personas for your product in 20 seconds",
-"c": [
-29
-],
-"a": "2023-06-16"
 },
 {
 "n": "Noto Fonts (GitHub repo)",
@@ -42023,15 +41446,6 @@
 "r": 132535
 },
 {
-"n": "Onboarding Roast",
-"u": "https://onboardingroast.com/",
-"d": "Get roasted to turn leads into customers",
-"c": [
-34
-],
-"a": "2023-03-26"
-},
-{
 "n": "Once UI 2.2",
 "u": "https://once-ui.com/",
 "d": "The way to design brilliance",
@@ -42835,15 +42249,6 @@
 "a": "2023-08-01"
 },
 {
-"n": "Ordinary People Prompts",
-"u": "https://www.ordinarypeopleprompts.com/",
-"d": "Never be at a loss for words in front of ChatGPT again",
-"c": [
-37
-],
-"a": "2023-01-16"
-},
-{
 "n": "Organiser",
 "u": "https://organiserapp.com/",
 "d": "The smartest photo management app on the Mac",
@@ -42937,15 +42342,6 @@
 ],
 "a": "",
 "r": 6661
-},
-{
-"n": "Otto",
-"u": "https://www.landing.ottowrites.co/",
-"d": "Zero typing, hero storytelling",
-"c": [
-34
-],
-"a": "2024-05-11"
 },
 {
 "n": "Ouch!",
@@ -44192,15 +43588,6 @@
 "a": ""
 },
 {
-"n": "Performance90",
-"u": "https://www.performance90.com/",
-"d": "Google PageSpeed monitoring without registration",
-"c": [
-34
-],
-"a": "2023-02-15"
-},
-{
 "n": "Perigon",
 "u": "https://perigon.io/",
 "d": "AI-powered insights, instantly.",
@@ -44326,15 +43713,6 @@
 34
 ],
 "a": "2025-05-11"
-},
-{
-"n": "PH Deck",
-"u": "https://www.phdeck.com/",
-"d": "Explore Daily Product Launches using AI and YC Wisdom",
-"c": [
-33
-],
-"a": "2024-01-06"
 },
 {
 "n": "PH Hunters",
@@ -44927,15 +44305,6 @@
 ],
 "a": "2025-02-11",
 "r": 27211
-},
-{
-"n": "pikr",
-"u": "https://www.pikr.io/",
-"d": "Receive your summarized Newsletters directly in Notion",
-"c": [
-16
-],
-"a": "2025-03-01"
 },
 {
 "n": "Pikwizard",
@@ -46259,15 +45628,6 @@
 "a": "2023-06-29"
 },
 {
-"n": "Portals by Ply",
-"u": "https://ply.io/customer-features",
-"d": "Forms powered by AI and your data",
-"c": [
-37
-],
-"a": "2024-12-24"
-},
-{
 "n": "portfoio.zxh.me",
 "u": "https://portfolio.zxh.me/",
 "d": "GitHub",
@@ -46449,16 +45809,6 @@
 "a": "2024-04-04"
 },
 {
-"n": "Potion 2.0",
-"u": "https://potion.so/",
-"d": "Create custom Notion websites in minutes",
-"c": [
-12,
-16
-],
-"a": "2022-11-16"
-},
-{
 "n": "PoweredbyAI",
 "u": "https://poweredbyai.app/",
 "d": "The newest and most powerful AI tools & prompts",
@@ -46477,15 +45827,6 @@
 ],
 "a": "",
 "r": 30
-},
-{
-"n": "PowerNote",
-"u": "https://powernote.app/",
-"d": "Stop forgetting about your life, start making daily note",
-"c": [
-20
-],
-"a": "2024-04-08"
 },
 {
 "n": "PowerPost",
@@ -47059,15 +46400,6 @@
 20
 ],
 "a": "2024-09-03"
-},
-{
-"n": "Productive Compass",
-"u": "https://www.logisparks.com/productive-compass",
-"d": "The game-changing second brain & productivity Notion system",
-"c": [
-16
-],
-"a": "2023-09-11"
 },
 {
 "n": "Productivity Ebook for Busy People",
@@ -47668,16 +47000,6 @@
 ],
 "a": "2021-11-16",
 "r": 301589
-},
-{
-"n": "Pulse FlightRecorder",
-"u": "https://flightrecorder.pulselabs.ai/",
-"d": "User-driven session replay for product and UX feedback",
-"c": [
-18
-],
-"a": "2023-10-04",
-"r": 877895
 },
 {
 "n": "Pulsetic Status Pages",
@@ -48395,15 +47717,6 @@
 14
 ],
 "a": ""
-},
-{
-"n": "RateMyJD by Dover",
-"u": "https://ratemyjd.com/",
-"d": "Improve your job description with AI powered tips",
-"c": [
-37
-],
-"a": "2024-05-14"
 },
 {
 "n": "Raumrot",
@@ -49133,15 +48446,6 @@
 "a": ""
 },
 {
-"n": "Readsss",
-"u": "https://readsss.com/",
-"d": "Listen to your X feed like an audio newsletter",
-"c": [
-33
-],
-"a": "2024-07-10"
-},
-{
 "n": "ReadThis2Me",
 "u": "https://www.readthis2me.com/",
 "d": "Listen to twitter threads",
@@ -49522,15 +48826,6 @@
 "a": "2022-10-10"
 },
 {
-"n": "REELGEN",
-"u": "https://www.reelgen.io/",
-"d": "Effortless content creation for everyone",
-"c": [
-34
-],
-"a": "2024-07-01"
-},
-{
 "n": "Refactoring UI",
 "u": "https://www.refactoringui.com",
 "d": "Practical visual design tips for non-designers",
@@ -49568,15 +48863,6 @@
 17
 ],
 "a": ""
-},
-{
-"n": "ReferLink",
-"u": "https://referlink.xyz/home",
-"d": "Calendly for job referrals.",
-"c": [
-34
-],
-"a": "2023-11-20"
 },
 {
 "n": "refern",
@@ -50381,24 +49667,6 @@
 "a": "2025-05-25"
 },
 {
-"n": "RevMyWork.com",
-"u": "https://www.revmywork.com/",
-"d": "Get your work reviewed by experts. Review works get paid.",
-"c": [
-34
-],
-"a": "2023-08-28"
-},
-{
-"n": "Revv Invest",
-"u": "https://revvinvest.com/",
-"d": "A magical way to invest in AI, space & other frontier stocks",
-"c": [
-37
-],
-"a": "2024-12-20"
-},
-{
 "n": "Revyme",
 "u": "https://www.revyme.com/",
 "d": "Build stunning animated websites with stock animated pages",
@@ -50662,15 +49930,6 @@
 "r": 991305
 },
 {
-"n": "Roadloom",
-"u": "https://www.roadloom.com/",
-"d": "Customer feedback led product roadmap software",
-"c": [
-18
-],
-"a": "2025-02-01"
-},
-{
 "n": "Roadmap for UX/UI Product Designers",
 "u": "https://product-design-roadmap.com/",
 "d": "Interactive map with a collection of valuable resources",
@@ -50688,15 +49947,6 @@
 ],
 "a": "",
 "r": 47909
-},
-{
-"n": "Roast Me",
-"u": "https://roastme.prosepilot.com/",
-"d": "Upload your selfie and get roasted by AI in real-time!",
-"c": [
-37
-],
-"a": "2023-10-05"
 },
 {
 "n": "Roast My Design",
@@ -51245,15 +50495,6 @@
 33
 ],
 "a": "2023-05-13"
-},
-{
-"n": "SaaS GPTers",
-"u": "https://saasgpters.com/",
-"d": "500+ GPT-4 & ChatGPT resources to help you level up",
-"c": [
-33
-],
-"a": "2023-03-26"
 },
 {
 "n": "SaaS Interface",
@@ -51937,15 +51178,6 @@
 "r": 1
 },
 {
-"n": "Screen SLAYER",
-"u": "https://screenslayer.online/",
-"d": "Screenshot app that will take your images to the next level",
-"c": [
-17
-],
-"a": "2023-05-14"
-},
-{
 "n": "Screen Studio",
 "u": "https://www.screen.studio/",
 "d": "Beautiful screen recordings in minutes",
@@ -52124,15 +51356,6 @@
 17
 ],
 "a": ""
-},
-{
-"n": "ScreenSnapAI",
-"u": "https://screensnap.ai/",
-"d": "The AI powered screenshot manager for Mac",
-"c": [
-17
-],
-"a": "2024-04-10"
 },
 {
 "n": "ScreenSpace",
@@ -52714,15 +51937,6 @@
 "d": "",
 "c": [
 35
-],
-"a": ""
-},
-{
-"n": "Sesov",
-"u": "https://sesov.com/",
-"d": "Anonymous design feedback. Get a free evaluation of your work.",
-"c": [
-4
 ],
 "a": ""
 },
@@ -54594,15 +53808,6 @@
 "r": 436416
 },
 {
-"n": "Slate",
-"u": "https://www.slatehire.com/talent",
-"d": "Modern talent profiles for professional artists",
-"c": [
-34
-],
-"a": "2023-09-12"
-},
-{
 "n": "Slate Free Icons",
 "u": "https://eliteseo6.gumroad.com/l/ibgler",
 "d": "Free 10-icon SVG sample pack, no attribution required, personal & commercial use",
@@ -54991,15 +54196,6 @@
 ],
 "a": "",
 "r": 127
-},
-{
-"n": "SnapshotAI",
-"u": "https://snapshotai.com/",
-"d": "Turn any subject into AI artworks within an hour",
-"c": [
-17
-],
-"a": "2022-12-02"
 },
 {
 "n": "Snapzy",
@@ -55762,15 +54958,6 @@
 20
 ],
 "a": "2025-07-05"
-},
-{
-"n": "SpicyHR",
-"u": "https://spicy.hr/",
-"d": "A lightweight hiring platform for busy startups",
-"c": [
-31
-],
-"a": "2023-02-10"
 },
 {
 "n": "Spiderpig86/Cirrus",
@@ -56866,15 +56053,6 @@
 ],
 "a": "2023-12-12",
 "r": 9
-},
-{
-"n": "Streak Hunter",
-"u": "https://www.streakhunter.com/",
-"d": "Never miss a day on product hunt",
-"c": [
-34
-],
-"a": "2025-03-10"
 },
 {
 "n": "Stream Deck Button Designer",
@@ -58037,15 +57215,6 @@
 "r": 50586
 },
 {
-"n": "SVG Shapes",
-"u": "https://www.svgshapes.in/",
-"d": "Generate beautiful SVG shapes with gradient magic",
-"c": [
-33
-],
-"a": "2023-03-29"
-},
-{
 "n": "SVG sine waves",
 "u": "https://www.sinwaver.com/",
 "d": "Export perfect sine waves as SVG for your front-end projects",
@@ -58276,15 +57445,6 @@
 37
 ],
 "a": "2023-03-15"
-},
-{
-"n": "swiftnotes.ai",
-"u": "https://swiftnotes.ai/",
-"d": "Turn YouTube videos into AI-generated notes in seconds",
-"c": [
-37
-],
-"a": "2025-01-22"
 },
 {
 "n": "Swiper",
@@ -62118,15 +61278,6 @@
 "r": 30
 },
 {
-"n": "transcript",
-"u": "https://2016.cssconf.com/",
-"d": "watch: 37:24 - Pete Hunt @ CSS conf 2016.",
-"c": [
-36
-],
-"a": ""
-},
-{
 "n": "Transform.tools",
 "u": "https://transform.tools/",
 "d": "Transform your code with a few clicks. I most commonly use this tool to convert JSON to TypeScript interfaces",
@@ -62230,16 +61381,6 @@
 ],
 "a": "2025-08-08",
 "r": 457658
-},
-{
-"n": "Travel Coffee",
-"u": "https://travelcoffeebook.tumblr.com/",
-"d": "Sharing beautiful travel moments. All photos are listed under cc0. That means you can do whatever you want with them.",
-"c": [
-0
-],
-"a": "",
-"r": 163
 },
 {
 "n": "Treact",
@@ -62795,15 +61936,6 @@
 "a": "2023-02-22"
 },
 {
-"n": "Twitdget",
-"u": "https://twitdget.com/",
-"d": "Master X and AI Tools",
-"c": [
-26
-],
-"a": "2024-06-24"
-},
-{
 "n": "Twitter Algorithm Rank Validator",
 "u": "https://twitter-algorithm.vercel.app/",
 "d": "See how your tweet performs on the Twitter algorithm",
@@ -62812,16 +61944,6 @@
 ],
 "a": "2023-04-04",
 "r": 556
-},
-{
-"n": "Twitter Backup Tool",
-"u": "https://twitter-backup.authory.com/",
-"d": "A shareable, auto-updating archive of your Twitter account",
-"c": [
-26
-],
-"a": "2023-02-07",
-"r": 235699
 },
 {
 "n": "Twitter Card Validator",
@@ -63281,15 +62403,6 @@
 "a": ""
 },
 {
-"n": "UI Breakfast",
-"u": "https://uibreakfast.com/category/podcast/",
-"d": "UI Breakfast Podcast. Join us for exciting conversations about UI/UX design, products, marketing, and so much more.",
-"c": [
-19
-],
-"a": "2022-03-16"
-},
-{
 "n": "UI Builder + Mockup tool (Chrome extension)",
 "u": "https://chromewebstore.google.com/detail/ui-builder-%E2%80%93-mockup-tool/kcaolbnngiaedjenblchphhmmlcmajmi",
 "d": "Sketch UI mockups directly on live websites in Chrome",
@@ -63307,15 +62420,6 @@
 2
 ],
 "a": ""
-},
-{
-"n": "UI Colorful",
-"u": "https://uicolorful.com/example/saas",
-"d": "Effortless Shadcn and Tailwind color theme generator",
-"c": [
-2
-],
-"a": "2024-08-09"
 },
 {
 "n": "UI Component Libraries",
@@ -64068,15 +63172,6 @@
 ],
 "a": "",
 "r": 1351
-},
-{
-"n": "Unlighthouse Online",
-"u": "https://scan.raphaelbernhart.at/",
-"d": "A tool to scan your whole site with Google Lighthouse online",
-"c": [
-34
-],
-"a": "2022-11-21"
 },
 {
 "n": "Unminus",
@@ -64853,16 +63948,6 @@
 "r": 3212
 },
 {
-"n": "UX Myths",
-"u": "https://uxmyths.com/",
-"d": "UX Myths is aimed at both product designers and clients. They set themselves the task to end the battles of personal opinions and – often false – beliefs and move design conversations into the realm of facts and evidence.",
-"c": [
-18
-],
-"a": "2022-03-15",
-"r": 515913
-},
-{
 "n": "UX Notion",
 "u": "https://uxnotion.com/",
 "d": "Toolkit to learn UX design on a weekend",
@@ -64957,15 +64042,6 @@
 ],
 "a": "2024-03-07",
 "r": 70929
-},
-{
-"n": "UXReport Comprehensive Audit Kit",
-"u": "https://www.ux.report/l/uxreport",
-"d": "Get your UX audit done easily with our Notion template",
-"c": [
-18
-],
-"a": "2023-01-12"
 },
 {
 "n": "UXsniff",
@@ -67254,15 +66330,6 @@
 "r": 30
 },
 {
-"n": "WebGL Tutorials",
-"u": "https://www.webgltutorials.org/",
-"d": "Website with a really good collection of WebGL tutorials.",
-"c": [
-15
-],
-"a": ""
-},
-{
 "n": "WebGL Workshop",
 "u": "https://webgl-workshop.com/",
 "d": "Short and sweet online introduction to WebGL.",
@@ -67867,16 +66934,6 @@
 "a": ""
 },
 {
-"n": "WhoWhatWhyAi",
-"u": "https://whowhatwhyai.com/",
-"d": "The goldilocks of AI newsletters",
-"c": [
-33,
-37
-],
-"a": "2023-02-18"
-},
-{
 "n": "Whyser (Product Hunt)",
 "u": "https://www.producthunt.com/posts/whyser",
 "d": "Conduct and analyze user interviews at scale",
@@ -68292,15 +67349,6 @@
 "r": 41816
 },
 {
-"n": "Wordin",
-"u": "https://www.wordin.ai/",
-"d": "Write long content with AI without losing context",
-"c": [
-37
-],
-"a": "2025-08-09"
-},
-{
 "n": "WordMark",
 "u": "https://wordmark.it",
 "d": "Wordmark.it helps you choose fonts by quickly displaying your text with your fonts.",
@@ -68496,15 +67544,6 @@
 "a": ""
 },
 {
-"n": "Wowa",
-"u": "https://www.wowa.me/",
-"d": "Free (do whatever you want) music.",
-"c": [
-27
-],
-"a": ""
-},
-{
 "n": "WP Accessibility",
 "u": "https://www.joedolson.com/wp-accessibility/",
 "d": "",
@@ -68530,15 +67569,6 @@
 36
 ],
 "a": ""
-},
-{
-"n": "Wrapping Gum",
-"u": "https://www.wrappinggum.com/",
-"d": "Transform your Gumroad products into amazing sales pages",
-"c": [
-12
-],
-"a": "2022-12-26"
 },
 {
 "n": "Wren AI",
@@ -68627,15 +67657,6 @@
 ],
 "a": "2024-07-16",
 "r": 1
-},
-{
-"n": "X to Voice",
-"u": "https://www.xtovoice.com/",
-"d": "Analyze your X profile to generate a unique voice and avatar",
-"c": [
-47
-],
-"a": "2024-11-03"
 },
 {
 "n": "X-Design",
@@ -69155,16 +68176,6 @@
 29
 ],
 "a": "2025-06-25"
-},
-{
-"n": "Zaap.ai",
-"u": "https://www.zaap.ai/",
-"d": "Gumroad + Linktree alternative for creators",
-"c": [
-12,
-34
-],
-"a": "2023-01-03"
 },
 {
 "n": "Zai Santillan Portfolio (GitHub repo)",
@@ -74565,14 +73576,6 @@
 ]
 },
 {
-"n": "SVGeez",
-"d": "Customisable SVG background patterns.",
-"u": "https://www.svgeez.com",
-"c": [
-33
-]
-},
-{
 "n": "React Native Reusables",
 "d": "React Native components built with NativeWind.",
 "u": "https://reactnativereusables.com",
@@ -74610,14 +73613,6 @@
 "u": "https://100dayscss.com",
 "c": [
 33
-]
-},
-{
-"n": "SVGmix",
-"d": "Search over 300,000 free SVG icons and illustrations.",
-"u": "https://svgmix.com",
-"c": [
-5
 ]
 },
 {
@@ -74709,14 +73704,6 @@
 ]
 },
 {
-"n": "CSS Formalize",
-"d": "Base stylesheet that normalises form and input styling.",
-"u": "https://www.cssformalize.com",
-"c": [
-36
-]
-},
-{
 "n": "Flexbox.tech",
 "d": "Visual flexbox playground that writes the CSS for you.",
 "u": "https://flexbox.tech",
@@ -74784,14 +73771,6 @@
 "n": "Placehold",
 "d": "Placeholder image service with custom size, colour and text.",
 "u": "https://placehold.co",
-"c": [
-23
-]
-},
-{
-"n": "Placehold.it",
-"d": "Generates placeholder images by size and label.",
-"u": "https://place-hold.it",
 "c": [
 23
 ]
@@ -75309,14 +74288,6 @@
 ]
 },
 {
-"n": "Ready Player Me",
-"d": "Creates customisable 3D avatars for apps and games.",
-"u": "https://readyplayer.me",
-"c": [
-29
-]
-},
-{
 "n": "3DExport",
 "d": "Marketplace of free and paid 3D models for design work.",
 "u": "https://3dexport.com",
@@ -75525,14 +74496,6 @@
 ]
 },
 {
-"n": "Texture Labs",
-"d": "Free texture library for 3D and graphic work.",
-"u": "https://texturelabs.org",
-"c": [
-33
-]
-},
-{
 "n": "Texture Ninja",
 "d": "Free texture search across public sources.",
 "u": "https://texture.ninja",
@@ -75544,14 +74507,6 @@
 "n": "TextureCan",
 "d": "Free PBR textures and CC0 3D models.",
 "u": "https://www.texturecan.com",
-"c": [
-33
-]
-},
-{
-"n": "Solar System Scope Textures",
-"d": "Planet and space textures for 3D scenes.",
-"u": "https://www.solarsystemscope.com/textures",
 "c": [
 33
 ]
@@ -75664,14 +74619,6 @@
 "n": "Substance 3D Community Assets",
 "d": "Adobe's community library of 3D materials and models.",
 "u": "https://share.substance3d.com",
-"c": [
-33
-]
-},
-{
-"n": "Blender Addons",
-"d": "Directory of Blender addons for modelling and rendering.",
-"u": "https://blender-addons.org",
 "c": [
 33
 ]
@@ -76021,14 +74968,6 @@
 ]
 },
 {
-"n": "Alibaba Design",
-"d": "Alibaba.com international design system and patterns.",
-"u": "https://www.aliued.com",
-"c": [
-8
-]
-},
-{
 "n": "Bold Design System",
 "d": "Bold design system for Brazilian public services.",
 "u": "https://bold.bridge.ufsc.tech",
@@ -76272,14 +75211,6 @@
 "n": "Guardian Design",
 "d": "The Guardian's design and brand system.",
 "u": "https://design.theguardian.com/",
-"c": [
-8
-]
-},
-{
-"n": "Unit Design System",
-"d": "Unit design system of components and patterns.",
-"u": "https://unitsystem.pro/",
 "c": [
 8
 ]
@@ -76573,14 +75504,6 @@
 ]
 },
 {
-"n": "Johns Hopkins Design Standards",
-"d": "Johns Hopkins Medicine brand and design standards.",
-"u": "https://brand.hopkinsmedicine.org/brand/design-standards",
-"c": [
-8
-]
-},
-{
 "n": "LINE Design System",
 "d": "LINE design system for messaging interfaces.",
 "u": "https://designsystem.line.me",
@@ -76648,14 +75571,6 @@
 "n": "CSS Button Generator",
 "d": "Generates button CSS from sliders and colour pickers.",
 "u": "https://www.bestcssbuttongenerator.com",
-"c": [
-29
-]
-},
-{
-"n": "CSS Filter Generator",
-"d": "Builds CSS filter chains with a live preview.",
-"u": "https://www.cssfiltergenerator.com",
 "c": [
 29
 ]
@@ -76840,14 +75755,6 @@
 "n": "Mockups Freebies",
 "d": "Free mockup files for print and packaging presentations.",
 "u": "https://mockupsfreebies.com",
-"c": [
-11
-]
-},
-{
-"n": "T-Shirt Mockups",
-"d": "T-shirt mockups for showing apparel designs.",
-"u": "https://tshirtmockups.net",
 "c": [
 11
 ]
@@ -77373,14 +76280,6 @@
 ]
 },
 {
-"n": "CSS Grid Layout Generator",
-"d": "Visual CSS grid generator with copyable code.",
-"u": "https://css-grid-layout-generator.pw",
-"c": [
-29
-]
-},
-{
 "n": "btns",
 "d": "Collection of buttons with hover effects to copy.",
 "u": "https://enjeck.com/btns",
@@ -77717,14 +76616,6 @@
 ]
 },
 {
-"n": "Clarity Design · 协作产品 UI 设计语言",
-"d": "Clarity design language for collaboration products.",
-"u": "https://design.teambition.com",
-"c": [
-8
-]
-},
-{
 "n": "Material Minimal design system",
 "d": "Material Minimal design system of components.",
 "u": "https://material-minimal.com",
@@ -77944,14 +76835,6 @@
 "n": "3D Plant Models Library",
 "d": "Photorealistic 3D plant models.",
 "u": "https://www.globeplants.com",
-"c": [
-33
-]
-},
-{
-"n": "RevitCity.com",
-"d": "Revit families and CAD content library.",
-"u": "https://www.revitcity.com",
 "c": [
 33
 ]
@@ -78493,14 +77376,6 @@
 ]
 },
 {
-"n": "Screen Sizes",
-"d": "Reference of screen sizes and pixel densities.",
-"u": "https://screensiz.es/monitor",
-"c": [
-14
-]
-},
-{
 "n": "TinyWow",
 "d": "Compresses images in the browser with no signup.",
 "u": "https://tinywow.com/image/compress",
@@ -78853,14 +77728,6 @@
 ]
 },
 {
-"n": "Provideocoalition Footage",
-"d": "Royalty free stock footage in 4K and 8K.",
-"u": "https://provideofactory.com",
-"c": [
-1
-]
-},
-{
 "n": "Dissolve",
 "d": "Curated stock footage and photos for video projects.",
 "u": "https://dissolve.com",
@@ -78922,14 +77789,6 @@
 "u": "https://oklch.com",
 "c": [
 2
-]
-},
-{
-"n": "Design, develop and   ship faster with Sympli     ",
-"d": "Design handoff and versioning between design tools and code.",
-"u": "https://sympli.io",
-"c": [
-32
 ]
 },
 {
@@ -79253,14 +78112,6 @@
 ]
 },
 {
-"n": "UI Logos",
-"d": "Placeholder logos for UI mockups and demos.",
-"u": "https://uilogos.co",
-"c": [
-22
-]
-},
-{
 "n": "Deviceframes",
 "d": "Generates 3D device mockups from screenshots.",
 "u": "https://deviceframes.com",
@@ -79336,14 +78187,6 @@
 "n": "shadcn Design",
 "d": "Theme editor and design system manager for shadcn/ui.",
 "u": "https://www.shadcndesign.com",
-"c": [
-36
-]
-},
-{
-"n": "Disy",
-"d": "SaaS UI kit and design system for Figma.",
-"u": "https://www.disy.design",
 "c": [
 36
 ]
@@ -81687,15 +80530,6 @@
 "n": "PCjs",
 "u": "https://pcjs.org",
 "d": "Emulates early PCs and their software in the browser, faithful down to the beep.",
-"c": [
-54
-],
-"a": "2026-12-24"
-},
-{
-"n": "QuakeJS",
-"u": "https://quakejs.com",
-"d": "Quake III compiled to run in a browser tab, with bots and servers.",
 "c": [
 54
 ],
