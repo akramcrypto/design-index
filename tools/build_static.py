@@ -1297,6 +1297,19 @@ def main():
     page_count, page_bytes = build_site_pages(cats, sites, members, price, cssver, favver)
     build_saved_page(cssver, favver, savedver, len(sites))
     print('wrote %d category pages, %d sitemap urls, data=%s, app.js=%s' % (written, len(sm) - 3, data_name, ver))
+    # the alternatives pages are part of the site, not a separate step: this runs
+    # last so a rebuild by the hourly action regenerates them too, instead of
+    # quietly dropping them from the sitemap and from the tool pages
+    try:
+        import importlib.util as _ilu
+        _sp = _ilu.spec_from_file_location('build_alternatives',
+                                           os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                        'build_alternatives.py'))
+        _mod = _ilu.module_from_spec(_sp)
+        _sp.loader.exec_module(_mod)
+        _mod.main()
+    except Exception as exc:
+        print('  alternatives pages skipped: %s' % exc)
     print('built in %.1fs; site pages %.1f MB of the repo' % (time.time() - started, page_bytes / 1048576.0))
 
 if __name__ == '__main__':
