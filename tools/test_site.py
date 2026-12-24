@@ -192,7 +192,9 @@ def main():
     rnd = random.Random(20261221)
     picks = [s for s in slugs]
     all_slugs = sorted(set(re.findall(r'<loc>%ss/([a-z0-9-]+)/</loc>' % re.escape(BASE), sm)))
-    sample = picks[:6] + [ 's/%s/' % s for s in rnd.sample(all_slugs, min(args.sample, len(all_slugs))) ]
+    # a fixed pick can also come up in the random draw; the same page twice is
+    # not a duplicate title, so the sample is de-duplicated before it is fetched
+    sample = list(dict.fromkeys(picks[:6] + [ 's/%s/' % s for s in rnd.sample(all_slugs, min(args.sample, len(all_slugs))) ]))
     titles, problems, worst = [], [], (0, '')
     for slug in sample:
         code, page = text(slug)
