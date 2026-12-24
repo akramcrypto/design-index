@@ -137,7 +137,6 @@ export function start() {
     if (data.fb && !document.getElementById('pnl-auth-s')) {
       window.__PANEL_FB__ = { cfg: data.fb, up };
       const t = document.createElement('script');
-      t.type = 'module';
       t.id = 'pnl-auth-s';
       t.src = up + 'panel-auth.js';
       document.head.appendChild(t);
