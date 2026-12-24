@@ -1349,6 +1349,18 @@ def main():
         _mod2.build(cssver, favver, account_version(), firebase_config(), BASE)
     except Exception as exc:
         print('  account page skipped: %s' % exc)
+    # the side panel is on every page, so it goes last: it writes panel.json and
+    # injects its button and script into every page that exists by then
+    try:
+        import importlib.util as _ilu3
+        _sp3 = _ilu3.spec_from_file_location('panel',
+                                             os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                          'panel.py'))
+        _mod3 = _ilu3.module_from_spec(_sp3)
+        _sp3.loader.exec_module(_mod3)
+        print('  side panel on %d pages' % _mod3.build(data))
+    except Exception as exc:
+        print('  side panel skipped: %s' % exc)
     print('built in %.1fs; site pages %.1f MB of the repo' % (time.time() - started, page_bytes / 1048576.0))
 
 if __name__ == '__main__':
