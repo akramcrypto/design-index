@@ -104,7 +104,7 @@ def norm(u):
     h = h[4:] if h.startswith('www.') else h
     if not h or BAD_HOST.match(h) or BAD_PATH.search(s.path or ''):
         return None
-    if h.endswith('github.io') and '/awesome' in (s.path or '').lower():
+    if (h == 'github.io' or h.endswith('.github.io')) and '/awesome' in (s.path or '').lower():
         return None
     return urlunsplit(('https', h, (s.path or '').rstrip('/'), '', ''))
 
