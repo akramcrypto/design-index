@@ -137,7 +137,7 @@ def root_rows(cats, sites, members, seq):
     return '\n'.join(out)
 
 
-def write_404(root_html):
+def write_404(root_html, ncats):
     """A real page, not a dead end: same head, same header, a search that works."""
     head = root_html[:root_html.index('</head>') + 7]
     head = head.replace('<title>Index \u00b7 design resources</title>',
@@ -164,7 +164,6 @@ def write_404(root_html):
     <a class="home-btn" href="./" aria-label="Home">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span>
     </a>
-    <a class="home-btn" href="./" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
     <a class="saved-btn" href="saved/" aria-label="Saved sites" title="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
     <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
     <a class="home-btn news-btn" href="news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
@@ -174,7 +173,7 @@ def write_404(root_html):
   <div class="main" style="padding:56px 32px">
     <p class="kicker"><b>404</b> &middot; not found</p>
     <h1 id="title" style="margin:10px 0 6px">This page is not here</h1>
-    <p style="color:var(--mute);max-width:52ch;line-height:1.6">The address may be mistyped, or the entry may have been removed from the index. Everything lives on the index page: 54 categories, searchable in one keystroke.</p>
+    <p style="color:var(--mute);max-width:52ch;line-height:1.6">The address may be mistyped, or the entry may have been removed from the index. Everything lives on the index page: __NCATS__ categories, searchable in one keystroke.</p>
     <p style="margin-top:22px"><a class="home-btn" href="./" style="display:inline-flex;text-decoration:none">Back to the index</a></p>
   </div>
 </main>
@@ -190,6 +189,7 @@ def write_404(root_html):
 </body>
 </html>
 """
+    body = body.replace('__NCATS__', f"{ncats:,}")
     (ROOT / '404.html').write_text(head.replace('</head>', vcheck('')) + body.replace('__FAV__', fav_version()),
                                     encoding='utf-8')
 
@@ -1275,7 +1275,7 @@ def main():
                   root, count=1, flags=re.S)
     # written every build: the stamp has to move with the deploy
     (ROOT / 'index.html').write_text(root.replace('</head>', vcheck('')), encoding='utf-8')
-    write_404(root)
+    write_404(root, len(cats))
 
     if (ROOT / 'news.json').exists():
         build_news_page(root)
