@@ -79,8 +79,11 @@ def main():
     code, sm = text('sitemap.xml')
     check('sitemap.xml is served', code == 200, 'status %s' % code)
     locs = re.findall(r'<loc>([^<]+)</loc>', sm)
-    expect = 1 + 1 + n_cats + 1 + n_sites   # root, news, categories, saved, one per site
+    alt_urls = [u for u in locs if '/alternatives/' in u]
+    expect = 1 + 1 + n_cats + 1 + n_sites + len(alt_urls)   # root, news, categories, saved, one per site, the alternatives set
     check('sitemap lists every page', len(locs) == expect, '%d urls, expected %d' % (len(locs), expect))
+    check('sitemap carries the alternatives pages', len(alt_urls) >= 5 and
+          any(u.rstrip('/').endswith('/alternatives') for u in alt_urls), '%d alternatives urls' % len(alt_urls))
     check('sitemap urls are absolute', all(u.startswith(BASE) for u in locs),
           [u for u in locs if not u.startswith(BASE)][:1].__str__())
     check('sitemap carries the saved page', (BASE + 'saved/') in locs)
