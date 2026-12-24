@@ -23,7 +23,7 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 634
+"n": 635
 },
 {
 "id": "icon-sets",
@@ -48,7 +48,7 @@
 {
 "id": "icon-finders",
 "name": "Icon Finders",
-"n": 28
+"n": 29
 },
 {
 "id": "gradient-tools",
@@ -78,7 +78,7 @@
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 137
+"n": 138
 },
 {
 "id": "for-notion",
@@ -98,7 +98,7 @@
 {
 "id": "designer-podcasts",
 "name": "Designer Podcasts",
-"n": 59
+"n": 61
 },
 {
 "id": "productivity",
@@ -113,7 +113,7 @@
 {
 "id": "logo-tools",
 "name": "Logo Tools",
-"n": 65
+"n": 67
 },
 {
 "id": "placeholder-texts",
@@ -158,7 +158,7 @@
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 48
+"n": 50
 },
 {
 "id": "handoff",
@@ -282,13 +282,13 @@
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 36,
+"n": 37,
 "parent": 37
 },
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 75
+"n": 78
 }
 ],
 "sites": [
@@ -79854,6 +79854,99 @@
 "d": "Design handoff with specs and versions",
 "c": [
 32
+],
+"a": "2026-12-24"
+},
+{
+"n": "LogoSearch",
+"u": "https://logosear.ch",
+"d": "Searches SVG logos across repositories",
+"c": [
+22,
+9
+],
+"a": "2026-12-24"
+},
+{
+"n": "FlexJobs",
+"u": "https://flexjobs.com",
+"d": "Remote and flexible job listings",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Dice",
+"u": "https://dice.com",
+"d": "Tech job board",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "JKLM.fun",
+"u": "https://jklm.fun",
+"d": "Party games in the browser",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Colonist",
+"u": "https://colonist.io",
+"d": "Settlers of Catan online",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Bloxd",
+"u": "https://bloxd.io",
+"d": "Block-building games in the browser",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "UI Breakfast",
+"u": "https://uibreakfast.com",
+"d": "Podcast about UI and UX practice",
+"c": [
+19
+],
+"a": "2026-12-24"
+},
+{
+"n": "Logo Geek",
+"u": "https://logogeek.uk/podcast",
+"d": "Podcast about logo design",
+"c": [
+19,
+22
+],
+"a": "2026-12-24"
+},
+{
+"n": "ScrollReveal",
+"u": "https://scrollrevealjs.org",
+"d": "Reveal elements as the page scrolls",
+"c": [
+15,
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Metafluff",
+"u": "https://metafluff.com",
+"d": "Design studio site with playful interaction",
+"c": [
+4
 ],
 "a": "2026-12-24"
 }
