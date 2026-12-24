@@ -33,6 +33,22 @@ SOURCES = [
      'https://raw.githubusercontent.com/brunopulis/awesome-a11y/main/README.md'),
     ('awesome-figma',
      'https://raw.githubusercontent.com/davoox/awesome-figma/main/README.md'),
+    ('awesome-gamedev',
+     'https://raw.githubusercontent.com/Calinou/awesome-gamedev/master/README.md'),
+    ('magictools',
+     'https://raw.githubusercontent.com/ellisonleao/magictools/master/README.md'),
+    ('awesome-react-components',
+     'https://raw.githubusercontent.com/brillout/awesome-react-components/master/README.md'),
+    ('frontend-dev-bookmarks',
+     'https://raw.githubusercontent.com/dypsilon/frontend-dev-bookmarks/master/README.md'),
+    ('free-design-resources',
+     'https://raw.githubusercontent.com/AnanthaRajuC/Free-Design-Resources/master/README.md'),
+    ('awesome-webcomponents',
+     'https://raw.githubusercontent.com/webcomponents/awesome-webcomponents/main/README.md'),
+    ('awesome-dashboard',
+     'https://raw.githubusercontent.com/obazoud/awesome-dashboard/master/README.md'),
+    ('css-protips',
+     'https://raw.githubusercontent.com/AllThingsSmitty/css-protips/master/README.md'),
 ]
 
 BAD_HOST = re.compile(r'^(github\.com|gist\.github\.com|raw\.githubusercontent\.com|'

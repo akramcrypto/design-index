@@ -3,7 +3,7 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 136
+"n": 139
 },
 {
 "id": "stock-videos",
@@ -13,7 +13,7 @@
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 175
+"n": 176
 },
 {
 "id": "for-figma",
@@ -28,12 +28,12 @@
 {
 "id": "icon-sets",
 "name": "Icon Sets",
-"n": 252
+"n": 253
 },
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 174
+"n": 176
 },
 {
 "id": "typography",
@@ -43,7 +43,7 @@
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 255
+"n": 256
 },
 {
 "id": "icon-finders",
@@ -78,7 +78,7 @@
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 132
+"n": 135
 },
 {
 "id": "for-notion",
@@ -93,12 +93,12 @@
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 126
+"n": 128
 },
 {
 "id": "designer-podcasts",
 "name": "Designer Podcasts",
-"n": 60
+"n": 61
 },
 {
 "id": "productivity",
@@ -138,7 +138,7 @@
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 125
+"n": 126
 },
 {
 "id": "user-flow",
@@ -148,7 +148,7 @@
 {
 "id": "generators",
 "name": "Generators",
-"n": 304
+"n": 305
 },
 {
 "id": "collaboration-tools",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 651
+"n": 671
 },
 {
 "id": "other",
@@ -183,7 +183,7 @@
 {
 "id": "uikits",
 "name": "UI Kits & CSS",
-"n": 648
+"n": 649
 },
 {
 "id": "ai",
@@ -288,7 +288,7 @@
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 33
+"n": 36
 }
 ],
 "sites": [
@@ -83558,6 +83558,286 @@
 "d": "Design news, events and competitions across disciplines.",
 "c": [
 4
+],
+"a": "2026-12-24"
+},
+{
+"n": "LinkedIn Brand Guidelines",
+"u": "https://brand.linkedin.com",
+"d": "LinkedIn's own brand rules, a useful reference for social asset sizing.",
+"c": [
+8,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Magdeleine",
+"u": "https://magdeleine.co",
+"d": "Hand-picked free stock photos, curated rather than dumped.",
+"c": [
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "Snappy Goat",
+"u": "https://snappygoat.com",
+"d": "Searches millions of public-domain and CC0 images in one box.",
+"c": [
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "Death to the Stock Photo",
+"u": "https://join.deathtothestockphoto.com",
+"d": "Photo packs mailed out monthly, made to look less like stock.",
+"c": [
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "Jamendo",
+"u": "https://jamendo.com",
+"d": "Independent music under Creative Commons licences, free for projects.",
+"c": [
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "The Pattern Library",
+"u": "https://thepatternlibrary.com",
+"d": "Free tiling patterns made by designers, free to download.",
+"c": [
+29,
+6
+],
+"a": "2026-12-24"
+},
+{
+"n": "Entypo",
+"u": "https://entypo.com",
+"d": "The classic pictogram suite, still one of the cleanest small icon sets.",
+"c": [
+5
+],
+"a": "2026-12-24"
+},
+{
+"n": "Uideo",
+"u": "https://uideo.net",
+"d": "Design conference talks, indexed and searchable by topic.",
+"c": [
+33,
+19
+],
+"a": "2026-12-24"
+},
+{
+"n": "Loading",
+"u": "https://loading.onemilliontools.com",
+"d": "A hundred-plus loading animations built from a single element, CSS included.",
+"c": [
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "OKLCH Studio",
+"u": "https://oklchstudio.pages.dev",
+"d": "Builds perceptually even palettes in OKLCH and exports the CSS.",
+"c": [
+2
+],
+"a": "2026-12-24"
+},
+{
+"n": "CreativeLive",
+"u": "https://creativelive.com",
+"d": "Live and on-demand classes in photography, design and video.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Platzi",
+"u": "https://platzi.com",
+"d": "Spanish-language courses in design and development, widely used in Latin America.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Greyscalegorilla",
+"u": "https://greyscalegorilla.com",
+"d": "3D assets, materials and training for Cinema 4D and Blender.",
+"c": [
+33,
+6
+],
+"a": "2026-12-24"
+},
+{
+"n": "Web Field Manual",
+"u": "https://webfieldmanual.com",
+"d": "A curated manual of web design resources, organised by task.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "VChart",
+"u": "https://visactor.io/vchart",
+"d": "Multi-terminal charting library from ByteDance, strong on interaction.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Chartist",
+"u": "https://chartist.dev",
+"d": "Lightweight SVG charts with a simple, readable API.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "UX Project Checklist",
+"u": "https://ux-checklist.com",
+"d": "A step-by-step UX checklist that follows a project from research to launch.",
+"c": [
+18
+],
+"a": "2026-12-24"
+},
+{
+"n": "Center Centre Articles",
+"u": "https://articles.centercentre.com",
+"d": "UIE's archive of interface design and UX articles.",
+"c": [
+18
+],
+"a": "2026-12-24"
+},
+{
+"n": "Atomizer",
+"u": "https://acss-io.github.io/atomizer",
+"d": "Generates the atomic CSS a page actually uses, nothing more.",
+"c": [
+36,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "OpenGameArt",
+"u": "https://opengameart.org",
+"d": "Free art for games: sprites, tilesets, music and sound under open licences.",
+"c": [
+33,
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "TexturePacker",
+"u": "https://codeandweb.com/texturepacker",
+"d": "The standard tool for packing sprites and optimising game textures.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Tiled",
+"u": "https://mapeditor.org",
+"d": "The level editor most 2D games are built with, free and open source.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Spine",
+"u": "https://esotericsoftware.com",
+"d": "2D skeletal animation for games, the tool behind most polished sprite animation.",
+"c": [
+33,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "Cascadeur",
+"u": "https://cascadeur.com",
+"d": "Physics-aware character animation with an AI-assisted posing workflow.",
+"c": [
+33,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "GameMaker",
+"u": "https://gamemaker.io",
+"d": "The 2D engine behind Undertale and Hyper Light Drifter, exports to web.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Defold",
+"u": "https://defold.com",
+"d": "Free 2D game engine from the makers of Candy Crush, with a browser target.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "LÖVE",
+"u": "https://love2d.org",
+"d": "Lua 2D game framework, the one most small web-friendly games start on.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "libGDX",
+"u": "https://libgdx.com",
+"d": "Java game framework with a fast HTML5 backend.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "GB Studio",
+"u": "https://gbstudio.dev",
+"d": "Drag-and-drop Game Boy game maker that runs its games in the browser.",
+"c": [
+33,
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "bitsy",
+"u": "https://ledoux.itch.io/bitsy",
+"d": "Tiny game maker for little worlds, playable straight from a web page.",
+"c": [
+33,
+54
 ],
 "a": "2026-12-24"
 }
