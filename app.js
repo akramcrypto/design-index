@@ -753,7 +753,11 @@
       btns[i].classList.toggle('is-on', active);
       btns[i].setAttribute('aria-current', active ? 'true' : 'false');
     }
-    document.body.classList.toggle('is-landing', !q && state.cat < 0);
+    /* the landing state hides the sort and count row; on the home page that row
+       is the only place the total is shown, so it stays a landing state only
+       until the directory is on screen */
+    var hasDir = !!list.querySelector('.crow');
+    document.body.classList.toggle('is-landing', !q && state.cat < 0 && !hasDir);
     document.body.classList.toggle('is-search', !!q);
     var act = rail.querySelector('.cat.is-on');
     if (act && rail.scrollWidth > rail.clientWidth) {
