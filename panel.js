@@ -129,13 +129,18 @@ export function start() {
       if (e.target.closest('a') && wide()) setOpen(false);
     });
 
-    // the account card is the only part that needs the network, so it loads
-    // when the panel is first opened, and only when the build wrote a config
-    const slot = panel.querySelector('[data-panel-acct]');
-    if (data.fb) {
-      import(up + 'panel-auth.js')
-        .then((m) => m.mount(slot, data.fb, up))
-        .catch(() => {});
+    // the account card is the only part that needs the network, so it loads when
+    // the panel is first opened, and only when the build wrote a config.
+    // A plain module script tag, not import(): a dynamic import of a same-origin
+    // module is refused in some browsers, and the card then silently never
+    // mounts, which is how the signed-in card failed to appear.
+    if (data.fb && !document.getElementById('pnl-auth-s')) {
+      window.__PANEL_FB__ = { cfg: data.fb, up };
+      const t = document.createElement('script');
+      t.type = 'module';
+      t.id = 'pnl-auth-s';
+      t.src = up + 'panel-auth.js';
+      document.head.appendChild(t);
     }
   }
 
