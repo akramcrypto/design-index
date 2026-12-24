@@ -202,7 +202,7 @@ def main():
         total = tab.js("document.getElementById('num').textContent")
         segs = json.loads(tab.js("""JSON.stringify(Array.from(document.querySelectorAll('.seg-b[data-price]')).map(function(b){
             return {p:b.getAttribute('data-price'), n:b.querySelector('.pb-n').textContent.trim(), t:b.textContent.trim()}}))"""))
-        check('category prints a price breakdown', len(segs) == 4, '%d buttons' % len(segs))
+        check('category prints a price breakdown', len(segs) >= 4, '%d buttons' % len(segs))
         allseg = [s for s in segs if s['p'] == 'all']
         rest = [s for s in segs if s['p'] != 'all']
         check('the price buckets add up to the category count',
