@@ -13,12 +13,12 @@
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 173
+"n": 174
 },
 {
 "id": "for-figma",
 "name": "For Figma",
-"n": 152
+"n": 154
 },
 {
 "id": "inspiration",
@@ -33,17 +33,17 @@
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 173
+"n": 174
 },
 {
 "id": "typography",
 "name": "Typography",
-"n": 326
+"n": 327
 },
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 252
+"n": 253
 },
 {
 "id": "icon-finders",
@@ -58,17 +58,17 @@
 {
 "id": "mockup-tools",
 "name": "Mockup Tools",
-"n": 106
+"n": 108
 },
 {
 "id": "builders",
 "name": "Builders",
-"n": 155
+"n": 166
 },
 {
 "id": "font-tools",
 "name": "Font Tools",
-"n": 29
+"n": 30
 },
 {
 "id": "design-tools",
@@ -128,7 +128,7 @@
 {
 "id": "wireframe-tools",
 "name": "Wireframe Tools",
-"n": 22
+"n": 23
 },
 {
 "id": "social-media-tools",
@@ -143,7 +143,7 @@
 {
 "id": "user-flow",
 "name": "User Flow",
-"n": 21
+"n": 22
 },
 {
 "id": "generators",
@@ -158,17 +158,17 @@
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 39
+"n": 45
 },
 {
 "id": "handoff",
 "name": "Handoff",
-"n": 21
+"n": 22
 },
 {
 "id": "resources",
 "name": "Resources",
-"n": 624
+"n": 639
 },
 {
 "id": "other",
@@ -178,12 +178,12 @@
 {
 "id": "accessibility",
 "name": "Accessibility",
-"n": 165
+"n": 168
 },
 {
 "id": "uikits",
 "name": "UI Kits & CSS",
-"n": 645
+"n": 648
 },
 {
 "id": "ai",
@@ -83006,6 +83006,344 @@
 "d": "No-code game maker that exports straight to the web.",
 "c": [
 54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Creative Market",
+"u": "https://creativemarket.com",
+"d": "Marketplace for fonts, templates, graphics and mockups from independent shops.",
+"c": [
+11,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "ThemeForest",
+"u": "https://themeforest.net",
+"d": "Envato's marketplace of site templates and themes.",
+"c": [
+33,
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "UI8",
+"u": "https://ui8.net",
+"d": "Marketplace for paid UI kits, Figma files and design assets.",
+"c": [
+36,
+11
+],
+"a": "2026-12-24"
+},
+{
+"n": "Fontke",
+"u": "https://fontke.com",
+"d": "Font search that covers Chinese and Latin families, with previews.",
+"c": [
+13,
+7
+],
+"a": "2026-12-24"
+},
+{
+"n": "Silhouette AC",
+"u": "https://silhouette-ac.com",
+"d": "Free silhouette library, mostly people, animals and objects for cut-outs.",
+"c": [
+6
+],
+"a": "2026-12-24"
+},
+{
+"n": "Figma Resources",
+"u": "https://figmaresources.com",
+"d": "Curated directory of Figma files, plugins and kits worth installing.",
+"c": [
+3,
+36
+],
+"a": "2026-12-24"
+},
+{
+"n": "UI Prep",
+"u": "https://uiprep.com",
+"d": "Figma design system and UI kit resources for product designers.",
+"c": [
+36,
+3
+],
+"a": "2026-12-24"
+},
+{
+"n": "Recharts",
+"u": "https://recharts.org",
+"d": "Composable React chart library built on D3, the default for dashboards.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Chart.js",
+"u": "https://chartjs.org",
+"d": "Simple canvas charts for the web, with sensible defaults.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "D3.js",
+"u": "https://d3js.org",
+"d": "Data-driven documents: the library behind most bespoke web data visuals.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Observable",
+"u": "https://observablehq.com",
+"d": "Notebooks for exploring data and building charts you can share.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "APCA Contrast",
+"u": "https://git.apcacontrast.com",
+"d": "The newer perceptual contrast method, with a calculator and reference.",
+"c": [
+35,
+2
+],
+"a": "2026-12-24"
+},
+{
+"n": "Lighthouse",
+"u": "https://developer.chrome.com/docs/lighthouse/overview",
+"d": "Chrome's audit for performance, accessibility and SEO, built into DevTools.",
+"c": [
+35,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Accessibility Developer Guide",
+"u": "https://accessibility-developer-guide.com",
+"d": "Practical, example-led guidance on building accessible interfaces.",
+"c": [
+35
+],
+"a": "2026-12-24"
+},
+{
+"n": "UX Jobs Board",
+"u": "https://uxjobsboard.com",
+"d": "Job board focused on UX, product and interaction design roles.",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Himalayas",
+"u": "https://himalayas.app",
+"d": "Remote job board with a design section and salary ranges shown.",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Smashing Jobs",
+"u": "https://jobs.smashingmagazine.com",
+"d": "Design and front-end roles posted through Smashing Magazine.",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Lobsters",
+"u": "https://lobste.rs",
+"d": "Invite-based link aggregator for programming, quieter than Hacker News.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Hacker News",
+"u": "https://news.ycombinator.com",
+"d": "Where most new developer tools are announced first, with a design thread or two.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "BetaList",
+"u": "https://betalist.com",
+"d": "New startups in beta, a good source for early product and UI ideas.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Fiverr",
+"u": "https://fiverr.com",
+"d": "Marketplace of small design gigs, from logos to social templates.",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Upwork",
+"u": "https://upwork.com",
+"d": "Freelance marketplace where most contract design work is found.",
+"c": [
+31
+],
+"a": "2026-12-24"
+},
+{
+"n": "Superpath",
+"u": "https://superpath.co",
+"d": "Community and job board for content designers and UX writers.",
+"c": [
+31,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "UX Writing Hub",
+"u": "https://uxwritinghub.com",
+"d": "UX writing courses and a job board for product copy.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Design Tokens",
+"u": "https://designtokens.org",
+"d": "The W3C design tokens format spec, plus the tooling around it.",
+"c": [
+8,
+32
+],
+"a": "2026-12-24"
+},
+{
+"n": "Excalidraw Libraries",
+"u": "https://libraries.excalidraw.com",
+"d": "Drop-in shape libraries for wireframes and architecture sketches.",
+"c": [
+28,
+25
+],
+"a": "2026-12-24"
+},
+{
+"n": "Hugo Themes",
+"u": "https://themes.gohugo.io",
+"d": "Theme gallery for the Hugo static site generator.",
+"c": [
+33,
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Netlify",
+"u": "https://netlify.com",
+"d": "Hosting for static sites and front-end builds, the usual home for a portfolio.",
+"c": [
+12,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "GitHub Pages",
+"u": "https://pages.github.com",
+"d": "Static hosting straight from a repository, how this index itself is served.",
+"c": [
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Render",
+"u": "https://render.com",
+"d": "Hosting for web apps, cron jobs and databases with free tiers.",
+"c": [
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Sanity",
+"u": "https://sanity.io",
+"d": "Structured content platform with a customisable editor and API.",
+"c": [
+12,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Contentful",
+"u": "https://contentful.com",
+"d": "Headless CMS used widely for editorial sites and design system docs.",
+"c": [
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Strapi",
+"u": "https://strapi.io",
+"d": "Open-source headless CMS you host yourself.",
+"c": [
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Prismic",
+"u": "https://prismic.io",
+"d": "Headless CMS with a page builder and slices for component-driven sites.",
+"c": [
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Storyblok",
+"u": "https://storyblok.com",
+"d": "Visual headless CMS where editors edit inside the rendered page.",
+"c": [
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Payload",
+"u": "https://payloadcms.com",
+"d": "Code-first CMS that installs into your own app, no separate service.",
+"c": [
+12
 ],
 "a": "2026-12-24"
 }
