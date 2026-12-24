@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare tools | AKRAM / INDEX</title>
+<meta name="description" content="Put two or three design tools side by side: price, free tier, what each one is best at.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="__BASE__compare/">
+<link rel="stylesheet" href="../style.css?v=d4636193">
+<script src="../theme.js"></script>
+</head>
+<body>
+<header class="top">
+<button class="pnl-t" id="pnl-t" type="button" aria-expanded="false" aria-controls="pnl" aria-label="Open menu" data-up="../" data-json="../panel.json"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 4.6h10.8M2.6 8h10.8M2.6 11.4h7"/></svg><span class="pnl-t-l">Menu</span></button>
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home" dir="ltr">
+    <span class="mark-a" aria-hidden="true">αƙɾαɱ ʅɱ</span>
+  </a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="saved-btn" href="../saved/" aria-label="Saved sites" title="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span></a>
+    <a class="home-btn news-btn" href="../news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2zM10.4 6.2h3.4v6.2h-3.4M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
+  </div>
+</header>
+<main class="wrap cmp-wrap">
+  <div class="cmp">
+    <p class="kicker"><b>COMPARE</b> &middot; 284 tools</p>
+    <h1 class="cmp-h1">Two or three, side by side</h1>
+    <p class="cmp-lead">Pick a tool, then another. The columns are the price, whether there is a free tier, the category it sits in, and what each one is best at. Nothing is invented: a fact the index does not hold is left out rather than guessed.</p>
+    <div class="cmp-pick" id="cmp-pick">
+      <label class="cmp-field">
+        <span class="cmp-lbl">Add a tool</span>
+        <input id="cmp-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search 284 tools" aria-label="Search tools to compare">
+      </label>
+      <ul class="cmp-results" id="cmp-results" hidden></ul>
+    </div>
+    <div class="cmp-chips" id="cmp-chips"></div>
+    <p class="cmp-note" id="cmp-note">Pick two tools to see them side by side.</p>
+    <div class="cmp-table-wrap"><table class="cmp-table" id="cmp-table" hidden></table></div>
+  </div>
+</main>
+<script src="../fav.js?v=b5cf69e6"></script>
+<script src="compare.js?v=d4636193"></script>
+<!--pnl:start--><script type="module" src="../panel.js?v=9cda8aee"></script>
+<!--pnl:end--></body>
+</html>

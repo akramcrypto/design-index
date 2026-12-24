@@ -1354,6 +1354,17 @@ def main():
         _mod2.build(cssver, favver, account_version(), firebase_config(), BASE)
     except Exception as exc:
         print('  account page skipped: %s' % exc)
+    # compare: the page, its facts, and the panel entry that points at it
+    try:
+        import importlib.util as _ilu4
+        _sp4 = _ilu4.spec_from_file_location('compare',
+                                             os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                          'compare.py'))
+        _mod4 = _ilu4.module_from_spec(_sp4)
+        _sp4.loader.exec_module(_mod4)
+        _mod4.build(cssver, favver)
+    except Exception as exc:
+        print('  compare page skipped: %s' % exc)
     # the side panel is on every page, so it goes last: it writes panel.json and
     # injects its button and script into every page that exists by then
     try:
