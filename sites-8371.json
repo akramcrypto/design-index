@@ -33,7 +33,7 @@
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 172
+"n": 173
 },
 {
 "id": "typography",
@@ -63,7 +63,7 @@
 {
 "id": "builders",
 "name": "Builders",
-"n": 166
+"n": 167
 },
 {
 "id": "font-tools",
@@ -98,12 +98,12 @@
 {
 "id": "designer-podcasts",
 "name": "Designer Podcasts",
-"n": 58
+"n": 59
 },
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 485
+"n": 486
 },
 {
 "id": "instagram-tools",
@@ -138,7 +138,7 @@
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 126
+"n": 127
 },
 {
 "id": "user-flow",
@@ -204,7 +204,7 @@
 {
 "id": "ai-photo",
 "name": "AI Photo",
-"n": 40,
+"n": 41,
 "parent": 37
 },
 {
@@ -240,7 +240,7 @@
 {
 "id": "ai-3d",
 "name": "AI 3D",
-"n": 21,
+"n": 22,
 "parent": 37
 },
 {
@@ -270,7 +270,7 @@
 {
 "id": "ai-design",
 "name": "AI Design & UI",
-"n": 30,
+"n": 32,
 "parent": 37
 },
 {
@@ -282,13 +282,13 @@
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 31,
+"n": 36,
 "parent": 37
 },
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 62
+"n": 69
 }
 ],
 "sites": [
@@ -79441,6 +79441,147 @@
 "c": [
 53,
 4
+],
+"a": "2026-12-24"
+},
+{
+"n": "Design Matters",
+"u": "https://designmattersmedia.com",
+"d": "Long-form interviews with designers",
+"c": [
+19
+],
+"a": "2026-12-24"
+},
+{
+"n": "Ableton Learning Music",
+"u": "https://learningmusic.ableton.com",
+"d": "Learn music making in the browser",
+"c": [
+54,
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Neal.fun",
+"u": "https://neal.fun",
+"d": "Small interactive toys and experiments",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Sketchful",
+"u": "https://sketchful.io",
+"d": "Draw and guess with other players",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Codenames Online",
+"u": "https://codenames.game",
+"d": "Play Codenames with friends in the browser",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Chess.com",
+"u": "https://chess.com",
+"d": "Play and learn chess online",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Lichess",
+"u": "https://lichess.org",
+"d": "Free and open source chess server",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Sketchpad",
+"u": "https://sketch.io/sketchpad",
+"d": "Simple drawing app in the browser",
+"c": [
+54,
+6
+],
+"a": "2026-12-24"
+},
+{
+"n": "Replit",
+"u": "https://replit.com",
+"d": "Browser IDE with AI help",
+"c": [
+53,
+12
+],
+"a": "2026-12-24"
+},
+{
+"n": "v0",
+"u": "https://v0.app",
+"d": "Generates React interfaces from prompts",
+"c": [
+53,
+51
+],
+"a": "2026-12-24"
+},
+{
+"n": "Leonardo AI",
+"u": "https://leonardo.ai",
+"d": "Image generation for game and product art",
+"c": [
+40,
+51
+],
+"a": "2026-12-24"
+},
+{
+"n": "ShapeDiver",
+"u": "https://shapediver.com",
+"d": "Parametric 3D models on the web",
+"c": [
+46
+],
+"a": "2026-12-24"
+},
+{
+"n": "Algolia",
+"u": "https://algolia.com",
+"d": "Search API for sites and apps",
+"c": [
+53,
+20
+],
+"a": "2026-12-24"
+},
+{
+"n": "GitLab",
+"u": "https://about.gitlab.com",
+"d": "DevOps platform with repos and CI",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Bitbucket",
+"u": "https://bitbucket.org",
+"d": "Git hosting by Atlassian",
+"c": [
+53
 ],
 "a": "2026-12-24"
 }

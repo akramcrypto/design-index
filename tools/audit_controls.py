@@ -98,9 +98,15 @@ TAP = r"""(function(){
 
 FOCUS = r"""(function(){
   var e=document.querySelector('#q'); if(!e) return 'no search field';
+  var w=e.closest('.find'); if(!w) return 'no field wrapper';
+  e.blur(); if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  var b=getComputedStyle(w);
+  var pre={b:b.borderColor, s:b.boxShadow.slice(0,40)};
   e.focus();
-  var s=getComputedStyle(e);
-  return JSON.stringify({outline:s.outlineStyle+' '+s.outlineWidth, shadow:s.boxShadow.slice(0,40), border:s.borderColor});
+  var a=getComputedStyle(w);
+  var r=e.getBoundingClientRect();
+  return JSON.stringify({before:pre, after:{b:a.borderColor, s:a.boxShadow.slice(0,40)},
+                         q:{h:Math.round(r.height), w:Math.round(r.width)}});
 })()"""
 
 
