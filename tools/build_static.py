@@ -1110,6 +1110,17 @@ def price_bar(cat_idx, members, sites, price):
     return PRICE_BAR % ('\n'.join(buttons), note)
 
 
+def fill_counts(html, sites, cats):
+    """The description and the link-preview copy carry the same numbers as the
+    page, so they are filled from the data on every build, never left baked in."""
+    n, c = f"{len(sites):,}", str(len(cats))
+    html = re.sub(r'A working index of [\d,]+ design resources across \d+ categories',
+                  'A working index of %s design resources across %s categories' % (n, c), html)
+    html = re.sub(r'[\d,]+ sites across \d+ categories, searchable in one keystroke',
+                  '%s sites across %s categories, searchable in one keystroke' % (n, c), html)
+    return html
+
+
 def main():
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
@@ -1224,6 +1235,7 @@ def main():
         page = re.sub(r'(<span id="foot-c">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(cats):,}" + m.group(2), page, count=1)
         d = ROOT / 'c' / c['id']
         d.mkdir(parents=True, exist_ok=True)
+        page = fill_counts(page, sites, cats)
         (d / 'index.html').write_text(page.replace('</head>', vcheck('../../')), encoding='utf-8')
         written += 1
 
@@ -1235,6 +1247,7 @@ def main():
     root = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, root)
     root = re.sub(r'fav\.js(\?v=[0-9a-z]+)?', 'fav.js?v=' + favver, root)
     root = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, root)
+    root = fill_counts(root, sites, cats)
     root = share_tags(root)
     # the served markup carries the same rows, rail and counts as the category pages
     seq = display_order(cats)
