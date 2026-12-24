@@ -298,6 +298,30 @@ def main():
               'text %s, home links %s' % (len(t404 or ''), home_link))
         shot(tab, os.path.join(a.shots, 'ctrl-08-404-390.png'))
 
+        # --- an alternatives page: reachable, complete, and its links work ---
+        tab.go(base + 'alternatives/figma/' + cb, 2.0)
+        n_items = tab.js("document.querySelectorAll('.alt-item').length")
+        check('an alternatives page lists alternatives', n_items >= 4, '%s items' % n_items)
+        first_href = tab.js("(function(){var a=document.querySelector('.alt-item a.alt-name');return a?a.getAttribute('href'):''})()")
+        check('each alternative links to its own page on the site', bool(first_href) and '/s/' in first_href, first_href or 'none')
+        tab.click('.alt-item a.alt-name', 1.8)
+        landed = (tab.js('location.pathname') or '')
+        check('an alternative link opens the site page', '/s/' in landed, landed)
+        tab.go(base + 'alternatives/figma/' + cb, 1.8)
+        lang_before = tab.js("document.documentElement.dir")
+        tab.click('#lang', 1.4)
+        lang_after = tab.js("document.documentElement.dir")
+        ar_visible = tab.js("(function(){var e=document.querySelector('.alt-best .ar');return e?getComputedStyle(e).display:'missing'})()")
+        check('the alternatives page switches to Arabic', lang_before != lang_after and ar_visible == 'block',
+              '%s -> %s, arabic %s' % (lang_before, lang_after, ar_visible))
+        tab.click('#lang', 1.2)
+        check('the alternatives page fits the phone', tab.js("document.documentElement.scrollWidth") <= 391,
+              'scrollW %s' % tab.js("document.documentElement.scrollWidth"))
+        tab.go(base + 'alternatives/' + cb, 1.6)
+        hub_links = tab.js("document.querySelectorAll('.rel a').length")
+        check('the alternatives hub lists the pages', hub_links >= 10, '%s links' % hub_links)
+        shot(tab, os.path.join(a.shots, 'ctrl-13-alternatives-390.png'))
+
         # --- a site page ---
         tab.go(base + cb, 2.2)
         href = tab.js("(document.querySelector('#list .row .row-main')||{}).href")
