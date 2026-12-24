@@ -369,6 +369,24 @@ def main():
         check('a tap outside closes the panel',
               tab.js("document.getElementById('pnl').dataset.open") == '0')
 
+        # --- the account card in the panel actually mounts and follows auth ---
+        # it mounts its own script when the panel opens, so give it a moment
+        tab.click('#pnl-t', 1.2)
+        time.sleep(4)
+        card = json.loads(tab.js(
+            "(function(){var s=document.querySelector('[data-panel-acct]');if(!s)return '{}';"
+            "return JSON.stringify({mounted:s.dataset.mounted||'',txt:s.innerText.trim().slice(0,40),"
+            "fb:typeof window.firebase,"
+            "g:performance.getEntriesByType('resource').filter(function(r){return r.name.indexOf('gstatic')>-1}).length})})()") or '{}')
+        check('the panel account card mounts its auth module', card.get('mounted') == '1',
+              json.dumps(card)[:160])
+        check('the panel account card loads the auth SDK', (card.get('g') or 0) > 0,
+              'gstatic resources: %s' % card.get('g'))
+        check('the panel account card shows a state, not an empty slot',
+              'Sign in with Google' in (card.get('txt') or ''), card.get('txt'))
+        tab.js("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));1")
+        time.sleep(0.4)
+
         # --- desktop ---
         tab.cmd('Emulation.setDeviceMetricsOverride', width=1440, height=900, deviceScaleFactor=1, mobile=False)
         tab.go(base + cb, 2.2)
@@ -376,6 +394,53 @@ def main():
               'scrollW %s' % tab.js("document.documentElement.scrollWidth"))
         check('desktop home lists rows', tab.js(VIS) > 0)
         shot(tab, os.path.join(a.shots, 'ctrl-10-home-1440.png'))
+
+        # --- every page type is actually styled ---
+        # a page can answer 200, link a stylesheet and still render as bare HTML:
+        # the alternatives hub shipped with an asset path one level too deep and
+        # nobody looked. This compares what the browser computed, not what the
+        # markup claimed, against the home page.
+        STYLE = ("(function(){var b=getComputedStyle(document.body);var a=document.querySelector('a');"
+                 "return JSON.stringify({font:b.fontFamily,color:b.color,"
+                 "link:a?getComputedStyle(a).color:'',sheets:document.styleSheets.length})})()")
+        home_style = json.loads(tab.js(STYLE) or '{}')
+        check('the home page reports a real computed style',
+              bool(home_style.get('font')) and (home_style.get('sheets') or 0) > 0,
+              json.dumps(home_style)[:120])
+        cat_href = tab.js("(function(){var a=document.querySelector('.rail a.cat[href*=\"/c/\"]');"
+                          "return a?a.getAttribute('href'):''})()") or 'c/stock-photos/'
+        site_href = tab.js("(function(){var a=document.querySelector('#list .row .row-main');"
+                           "return a?a.getAttribute('href'):''})()") or ''
+        pages = [('the alternatives hub', 'alternatives/'),
+                 ('a category page', cat_href),
+                 ('an alternative page', 'alternatives/figma/'),
+                 ('the news page', 'news/'),
+                 ('the saved page', 'saved/'),
+                 ('the account page', 'account/'),
+                 ('the privacy page', 'privacy/'),
+                 ('the 404 page', 'this-page-is-not-here/')]
+        if site_href:
+            pages.insert(2, ('a site page', site_href))
+        for label, path in pages:
+            if path.startswith('http'):
+                url = path
+            elif path.startswith('c/') or path.startswith('s/') or path.startswith('alternatives/') \
+                    or path.startswith('news') or path.startswith('saved') or path.startswith('account') \
+                    or path.startswith('privacy'):
+                url = base + path
+            else:
+                url = base + path
+            tab.go(url, 1.4)
+            got = json.loads(tab.js(STYLE) or '{}')
+            same = (got.get('font') == home_style.get('font')
+                    and got.get('color') == home_style.get('color')
+                    and (got.get('sheets') or 0) > 0)
+            check('%s is styled like the home page' % label, same,
+                  'font %r colour %r sheets %r' % (got.get('font'), got.get('color'),
+                                                   got.get('sheets')))
+        tab.go(base + cb, 1.6)
+        tab.cmd('Emulation.setDeviceMetricsOverride', width=1440, height=900, deviceScaleFactor=1, mobile=False)
+        time.sleep(0.4)
 
         # --- the panel on the desktop: a layer, not a layout shift ---
         tab.js("document.getElementById('pnl-t').click();1")

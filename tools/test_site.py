@@ -300,6 +300,38 @@ def main():
     code, own404 = text('404.html')
     check('the 404 page carries the same header', 'class="saved-btn"' in own404)
 
+    # ---------------------------------------------------------------- every page loads its stylesheet
+    # A page can answer 200, carry a stylesheet link and still render as bare
+    # HTML if that link is one level too deep: the alternatives hub shipped that
+    # way. Each page's own depth decides how many ../ its asset paths need.
+    print('\n-- asset paths match each page\'s depth')
+    def depth_of(path):
+        parts = [p for p in path.split('/') if p]
+        return max(0, len(parts) - 1)
+    for label, path in (('the alternatives hub', 'alternatives/'),
+                        ('an alternative page', 'alternatives/figma/'),
+                        ('the news page', 'news/'),
+                        ('the saved page', 'saved/'),
+                        ('the account page', 'account/'),
+                        ('the privacy page', 'privacy/')):
+        code, body = text(path)
+        m = re.search(r'href="([^"]*?)style\.css', body)
+        ups = m.group(1).count('../') if m else -1
+        check('%s links its stylesheet at the right depth' % label,
+              ups == depth_of(path), 'needs %d ../, has %s' % (depth_of(path), ups))
+
+    print('\n-- robots.txt')
+    code, rb = fetch('robots.txt')
+    check('robots.txt is served', code == 200, 'status %s' % code)
+    check('robots.txt allows crawling', 'Allow: /' in rb.decode('utf-8', 'replace'))
+    check('robots.txt names the sitemap', (BASE + 'sitemap.xml') in rb.decode('utf-8', 'replace'))
+
+    print('\n-- the saved page is personal, not indexable')
+    code, saved = text('saved/')
+    check('the saved page is kept out of search results', 'noindex' in saved)
+    check('the saved page no longer claims the list lives only in this browser',
+          'kept in this browser' not in saved.lower())
+
     print('\n%d checks passed, %d failed' % (PASSES, len(FAILS)))
     if FAILS:
         for name, detail in FAILS:

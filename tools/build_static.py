@@ -1051,10 +1051,11 @@ SAVED_PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saved sites | AKRAM / INDEX</title>
-<meta name="description" content="The sites you saved from the AKRAM / INDEX, kept in this browser, and a link you can share.">
+<meta name="description" content="The sites you saved from the AKRAM / INDEX, with a link you can share.">
+<meta name="robots" content="noindex,follow">
 <link rel="canonical" href="__BASE__saved/">
 <meta property="og:title" content="Saved sites | AKRAM / INDEX">
-<meta property="og:description" content="A personal list of design resources, saved in the browser.">
+<meta property="og:description" content="A personal list of design resources from the index.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="__BASE__saved/">
 <meta property="og:image" content="__BASE__og.png">

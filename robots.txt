@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akramcrypto.github.io/design-index/sitemap.xml
