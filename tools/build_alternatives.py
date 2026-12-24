@@ -237,6 +237,10 @@ def main():
     hub = hub.replace('<h2 class="alt-h"><span class="en">Real alternatives</span><span class="ar">بدائل حقيقية</span></h2>', '')
     hub = hub.replace('<p class="alt-lead"><a href="../../s//">', '<p class="alt-lead" hidden><a href="../../">')
     hub = hub.replace('<ul class="alt-list">', '<ul class="rel">')
+    # the hub sits one level deep, not two: every asset path in HEAD was written
+    # for /alternatives/<slug>/ and has to lose one '../' here or the page loads
+    # with no stylesheet at all
+    hub = hub.replace('"../../', '"../')
     open(os.path.join(ROOT, 'alternatives', 'index.html'), 'w', encoding='utf-8').write(hub)
     urls.insert(0, BASE + 'alternatives/')
 
