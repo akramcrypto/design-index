@@ -33,7 +33,7 @@
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 173
+"n": 174
 },
 {
 "id": "typography",
@@ -73,12 +73,12 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 615
+"n": 616
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 138
+"n": 139
 },
 {
 "id": "for-notion",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 492
+"n": 493
 },
 {
 "id": "instagram-tools",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 783
+"n": 785
 },
 {
 "id": "most-searched",
@@ -204,7 +204,7 @@
 {
 "id": "ai-photo",
 "name": "AI Photo",
-"n": 41,
+"n": 42,
 "parent": 37
 },
 {
@@ -240,7 +240,7 @@
 {
 "id": "ai-3d",
 "name": "AI 3D",
-"n": 25,
+"n": 26,
 "parent": 37
 },
 {
@@ -282,7 +282,7 @@
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 37,
+"n": 46,
 "parent": 37
 },
 {
@@ -80157,6 +80157,127 @@
 "d": "UK design industry news",
 "c": [
 33
+],
+"a": "2026-12-24"
+},
+{
+"n": "CorelDRAW",
+"u": "https://coreldraw.com",
+"d": "Vector graphics suite",
+"c": [
+14,
+6
+],
+"a": "2026-12-24"
+},
+{
+"n": "Unreal Engine",
+"u": "https://unrealengine.com",
+"d": "Real-time 3D creation engine",
+"c": [
+46,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "React",
+"u": "https://react.dev",
+"d": "Library for building user interfaces",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Vue",
+"u": "https://vuejs.org",
+"d": "Progressive JavaScript framework",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Svelte",
+"u": "https://svelte.dev",
+"d": "Compiler-first UI framework",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "TypeScript",
+"u": "https://typescriptlang.org",
+"d": "Typed JavaScript",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Vite",
+"u": "https://vite.dev",
+"d": "Fast front-end build tool",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "npm",
+"u": "https://npmjs.com",
+"d": "JavaScript package registry",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Node.js",
+"u": "https://nodejs.org",
+"d": "JavaScript runtime",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Bun",
+"u": "https://bun.sh",
+"d": "Fast all-in-one JavaScript runtime",
+"c": [
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Stability AI",
+"u": "https://stability.ai",
+"d": "Open image models including Stable Diffusion",
+"c": [
+40
+],
+"a": "2026-12-24"
+},
+{
+"n": "Pinokio",
+"u": "https://pinokio.co",
+"d": "One-click installer for local AI tools",
+"c": [
+37,
+20
+],
+"a": "2026-12-24"
+},
+{
+"n": "Ollama",
+"u": "https://ollama.com",
+"d": "Runs open language models locally",
+"c": [
+37,
+53
 ],
 "a": "2026-12-24"
 }
