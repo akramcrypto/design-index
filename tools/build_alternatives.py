@@ -180,7 +180,8 @@ def main():
         for k, v in (('__TITLE__', esc(title)), ('__DESC__', esc(desc)), ('__URL__', url),
                      ('__OG__', BASE + 'og.png'), ('__CSS__', cssver), ('__FAV__', favver),
                      ('__LD__', ld), ('__NAME__', esc(tool)), ('__NAME_AR__', esc(tool)),
-                     ('__BEST_EN__', esc(spec_['best_en'])), ('__BEST_AR__', esc(spec_['best_ar'])),
+                     ('__BEST_EN__', esc(spec_['best_en'][:1].upper() + spec_['best_en'][1:])),
+                     ('__BEST_AR__', esc(spec_['best_ar'])),
                      ('__COUNT_EN__', esc('%d alternatives below, each one checked to do the same job.' % len(rows))),
                      ('__COUNT_AR__', esc('%d بدائل أدناه، كل واحد منها يؤدي المهمة نفسها.' % len(rows))),
                      ('__ITEMS__', items), ('__SLUG__', site_slug(t['u'], t['n']))):
