@@ -991,6 +991,10 @@ html.pnl-open .rail{opacity:0; pointer-events:none}
 
 .pnl-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 10px 4px 16px}
 .pnl-title{font-family:"JBM",monospace; font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim)}
+.pnl-x-t{display:none; place-items:center; width:28px; height:28px; padding:0; cursor:pointer;
+  border:1px solid transparent; border-radius:8px; background:none; color:var(--mute)}
+.pnl-x-t svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
+.pnl-x-t:hover{color:var(--ink); background:rgba(255,255,255,.07)}
 .pnl-rail-t{display:grid; place-items:center; width:26px; height:26px; padding:0; cursor:pointer;
   border:1px solid transparent; border-radius:8px; background:none; color:var(--dim);
   transition:color .18s var(--ease), background .18s var(--ease), transform .26s var(--ease)}
@@ -1077,6 +1081,9 @@ html.pnl-open .rail{opacity:0; pointer-events:none}
   .pnl[data-mode="rail"] .pnl-signin .pnl-av,
   .pnl[data-mode="rail"] .pnl-user .pnl-av{width:30px; height:30px}
   .pnl-rail-t{display:none}
+  .pnl-x-t{display:grid}
+  /* the drawer is the top layer on a phone, header and all */
+  .pnl{z-index:80}
 }
 @media (prefers-reduced-motion:reduce){
   .pnl,.pnl-t,.pnl-rail-t,.pnl-i{transition:none}

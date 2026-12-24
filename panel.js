@@ -93,6 +93,9 @@ export function start() {
     panel = el(`<aside class="pnl" id="pnl" aria-label="Menu" data-open="0"${rail ? ' data-mode="rail"' : ' data-mode="full"'}>
       <div class="pnl-head">
         <span class="pnl-title">Menu</span>
+        <button class="pnl-x-t" type="button" aria-label="Close menu" title="Close menu">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
         <button class="pnl-rail-t" type="button" aria-label="Narrow the menu" aria-pressed="${rail ? 'true' : 'false'}" title="Narrow the menu">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 4 6 8l3.5 4"/></svg>
         </button>
@@ -125,6 +128,8 @@ export function start() {
     });
 
     scrim.addEventListener('click', () => setOpen(false));
+    const closeBtn = panel.querySelector('.pnl-x-t');
+    if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
 
     // following a link closes the drawer instead of leaving it over the new page
     panel.addEventListener('click', (e) => {
