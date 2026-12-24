@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Mine curated lists for candidate sites the index does not have yet.
+
+    python3 tools/mine_lists.py --out /tmp/cands.json [--limit 600]
+
+Fetches the README of each list in SOURCES, pulls every markdown link, throws
+away the noise (badges, sponsor links, github repos, socials, docs anchors), and
+keeps the ones whose host is not already in the index. The result is a JSON list
+of {"n","u","source"} for a human to judge and describe, not something that goes
+straight into the data file.
+"""
+import argparse, json, os, re, subprocess, sys
+from urllib.parse import urlsplit, urlunsplit
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+SOURCES = [
+    ('design-resources-for-developers',
+     'https://raw.githubusercontent.com/bradtraversy/design-resources-for-developers/master/readme.md'),
+    ('awesome-design-tools',
+     'https://raw.githubusercontent.com/goabstract/Awesome-Design-Tools/main/README.md'),
+    ('awesome-design',
+     'https://raw.githubusercontent.com/gztchan/awesome-design/master/README.md'),
+    ('awesome-stock-resources',
+     'https://raw.githubusercontent.com/neutraltone/awesome-stock-resources/master/README.md'),
+    ('awesome-design-systems',
+     'https://raw.githubusercontent.com/alexpate/awesome-design-systems/main/README.md'),
+    ('awesome-creative-coding',
+     'https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/readme.md'),
+    ('awesome-css',
+     'https://raw.githubusercontent.com/awesome-css-group/awesome-css/master/README.md'),
+    ('awesome-a11y',
+     'https://raw.githubusercontent.com/brunopulis/awesome-a11y/main/README.md'),
+    ('awesome-figma',
+     'https://raw.githubusercontent.com/davoox/awesome-figma/main/README.md'),
+]
+
+BAD_HOST = re.compile(r'^(github\.com|gist\.github\.com|raw\.githubusercontent\.com|'
+                      r'img\.shields\.io|badgen\.net|travis-ci\.org|twitter\.com|x\.com|'
+                      r'facebook\.com|linkedin\.com|youtube\.com|medium\.com|reddit\.com|'
+                      r'amazon\.[a-z.]+|patreon\.com|opencollective\.com|'
+                      r'discord\.(gg|com)|t\.me|bit\.ly|youtu\.be)$')
+BAD_PATH = re.compile(r'\.(png|jpe?g|gif|svg|webp|css|js|json|yml|yaml|md)$', re.I)
+
+
+def norm(u):
+    u = u.strip().rstrip('.,);')
+    if not u.lower().startswith(('http://', 'https://')):
+        return None
+    s = urlsplit(u)
+    h = (s.hostname or '').lower()
+    h = h[4:] if h.startswith('www.') else h
+    if not h or BAD_HOST.match(h) or BAD_PATH.search(s.path or ''):
+        return None
+    if h.endswith('github.io') and '/awesome' in (s.path or '').lower():
+        return None
+    return urlunsplit(('https', h, (s.path or '').rstrip('/'), '', ''))
+
+
+def fetch(url):
+    r = subprocess.run(['curl', '-sSL', '--max-time', '45', url], capture_output=True, text=True)
+    return r.stdout or ''
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='/tmp/candidates.json')
+    ap.add_argument('--limit', type=int, default=0)
+    a = ap.parse_args()
+
+    data = json.load(open(os.path.join(ROOT, open(os.path.join(ROOT, 'data-current.txt')).read().strip()),
+                          encoding='utf-8'))
+    have = set()
+    for s in data['sites']:
+        h = (urlsplit(s['u']).hostname or '').lower()
+        have.add(h[4:] if h.startswith('www.') else h)
+
+    LINK = re.compile(r'\[([^\]\n]{2,90})\]\((https?://[^)\s]+)\)')
+    seen, out, per_source = set(), [], {}
+    for name, url in SOURCES:
+        text = fetch(url)
+        n_new = 0
+        for label, link in LINK.findall(text):
+            u = norm(link)
+            if not u:
+                continue
+            h = urlsplit(u).hostname
+            if h in have or h in seen:
+                continue
+            seen.add(h)
+            out.append({'n': re.sub(r'`|\*|_', '', label).strip()[:80], 'u': u, 'source': name})
+            n_new += 1
+        per_source[name] = {'bytes': len(text), 'new': n_new}
+    if a.limit:
+        out = out[:a.limit]
+    json.dump(out, open(a.out, 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps(per_source, indent=1))
+    print('\n%d candidates written to %s' % (len(out), a.out))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

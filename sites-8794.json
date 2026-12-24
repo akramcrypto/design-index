@@ -3,7 +3,7 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 135
+"n": 136
 },
 {
 "id": "stock-videos",
@@ -13,7 +13,7 @@
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 174
+"n": 175
 },
 {
 "id": "for-figma",
@@ -23,7 +23,7 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 773
+"n": 781
 },
 {
 "id": "icon-sets",
@@ -43,7 +43,7 @@
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 253
+"n": 255
 },
 {
 "id": "icon-finders",
@@ -73,12 +73,12 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 591
+"n": 592
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 131
+"n": 132
 },
 {
 "id": "for-notion",
@@ -88,12 +88,12 @@
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 299
+"n": 300
 },
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 123
+"n": 126
 },
 {
 "id": "designer-podcasts",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 639
+"n": 651
 },
 {
 "id": "other",
@@ -83344,6 +83344,220 @@
 "d": "Code-first CMS that installs into your own app, no separate service.",
 "c": [
 12
+],
+"a": "2026-12-24"
+},
+{
+"n": "Encycolorpedia",
+"u": "https://encycolorpedia.com",
+"d": "Look up any hex or paint colour and see its nearest matches in real paint ranges.",
+"c": [
+2
+],
+"a": "2026-12-24"
+},
+{
+"n": "SMACSS",
+"u": "https://smacss.com",
+"d": "Scalable and Modular Architecture for CSS, the book and the conventions.",
+"c": [
+33,
+8
+],
+"a": "2026-12-24"
+},
+{
+"n": "CUBE CSS",
+"u": "https://cube.fyi",
+"d": "CSS methodology built on composition, utilities, blocks and exceptions.",
+"c": [
+33,
+8
+],
+"a": "2026-12-24"
+},
+{
+"n": "ApexCharts",
+"u": "https://apexcharts.com",
+"d": "Charting library with interactive charts and a simple config API.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Apache ECharts",
+"u": "https://echarts.apache.org",
+"d": "Apache's charting library, strong on large datasets and rich interactions.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Nivo",
+"u": "https://nivo.rocks",
+"d": "React dataviz components built on D3, with a live playground for every chart.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Vizzu",
+"u": "https://lib.vizzuhq.com",
+"d": "Animated data storytelling library that morphs between chart types.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Ant Design Charts",
+"u": "https://ant-design-charts.antgroup.com",
+"d": "Ant Design's React charting suite, consistent with the rest of Ant.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Shields.io",
+"u": "https://shields.io",
+"d": "The badge service behind most README badges, with a badge builder.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Google Web Designer",
+"u": "https://webdesigner.withgoogle.com",
+"d": "Google's tool for building animated HTML5 ads and banners.",
+"c": [
+14,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "BeFunky",
+"u": "https://befunky.com",
+"d": "Browser photo editor and collage maker, no install needed.",
+"c": [
+17
+],
+"a": "2026-12-24"
+},
+{
+"n": "Creative Commons Search",
+"u": "https://search.creativecommons.org",
+"d": "Search openly licensed images and media across many sources at once.",
+"c": [
+0,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Design Milk",
+"u": "https://design-milk.com",
+"d": "Design magazine covering products, interiors and the occasional digital project.",
+"c": [
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "Yanko Design",
+"u": "https://yankodesign.com",
+"d": "Industrial design magazine, a steady source of product form ideas.",
+"c": [
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "Swiss Miss",
+"u": "https://swiss-miss.com",
+"d": "Tina Roth Eisenberg's design blog, still a good filter for what is worth seeing.",
+"c": [
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "UX Magazine",
+"u": "https://uxmag.com",
+"d": "Long-running UX publication with practitioner articles.",
+"c": [
+18
+],
+"a": "2026-12-24"
+},
+{
+"n": "IDEO",
+"u": "https://ideo.com",
+"d": "The design firm that codified human-centred design, with its methods published.",
+"c": [
+18,
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "Webdesigner Depot",
+"u": "https://webdesignerdepot.com",
+"d": "Web design blog with tutorials and round-ups for working designers.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Abduzeedo",
+"u": "https://abduzeedo.com",
+"d": "Daily design inspiration, strong on illustration and branding.",
+"c": [
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "UnderConsideration",
+"u": "https://underconsideration.com",
+"d": "Design writing and the Brand New reviews of rebrands.",
+"c": [
+4,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "HeyDesigner",
+"u": "https://heydesigner.com",
+"d": "Daily hand-picked design links, short enough to skim.",
+"c": [
+33,
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "The UX of VR",
+"u": "https://uxofvr.com",
+"d": "Curated guidance on designing interfaces for VR and spatial computing.",
+"c": [
+18
+],
+"a": "2026-12-24"
+},
+{
+"n": "Dexigner",
+"u": "https://dexigner.com",
+"d": "Design news, events and competitions across disciplines.",
+"c": [
+4
 ],
 "a": "2026-12-24"
 }
