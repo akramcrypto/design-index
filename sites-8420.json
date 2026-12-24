@@ -73,7 +73,7 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 616
+"n": 615
 },
 {
 "id": "animation-tools",
@@ -57685,15 +57685,6 @@
 14
 ],
 "a": "2024-01-21"
-},
-{
-"n": "Templated",
-"u": "https://templated.io/embed-image-editor-in-your-app/",
-"d": "Embed a Canva-like editor to your app",
-"c": [
-14
-],
-"a": "2024-12-12"
 },
 {
 "n": "Templatemo",

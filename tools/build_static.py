@@ -926,12 +926,19 @@ REL_ITEM = ('<li><a href="../../s/%s/"><span><span class="rel-n">%s</span>'
             '<span class="rel-d">%s</span></span><span class="rel-u" dir="ltr">%s</span></a></li>')
 
 
-def site_page(site, cat, catid, pos, total, related, price, cssver, favver):
+def site_page(site, cat, catid, pos, total, related, price, cssver, favver, dup=False):
     name = site['n']
     text = (site.get('d') or '').strip() or ('A resource listed under %s in the AKRAM / INDEX.' % cat)
     dom = domain_of(site['u'])
     url = BASE + 's/%s/' % site_slug(site['u'], name)
-    title = '%s - %s | AKRAM / INDEX' % (name, cat)
+    if dup:
+        # two products can share a name and even a host: the path tells them apart
+        from urllib.parse import urlsplit as _us
+        tail = _us(site['u']).path.strip('/')
+        tag = dom + ('/' + tail if tail else '')
+        title = '%s (%s) - %s | AKRAM / INDEX' % (name, tag, cat)
+    else:
+        title = '%s - %s | AKRAM / INDEX' % (name, cat)
     desc = text if len(text) <= 110 else text[:107].rstrip() + '...'
     desc = '%s | %s resource in AKRAM / INDEX.' % (desc, cat)
     ld = json.dumps({
@@ -974,6 +981,11 @@ def build_site_pages(cats, sites, members, price, cssver, favver):
     catid = {i: c['id'] for i, c in enumerate(cats)}
     count = 0
     total_bytes = 0
+    # two different products can share a name; the page title has to stay unique
+    seen_names = {}
+    for s_ in sites:
+        k = (s_['n'] or '').strip().lower()
+        seen_names[k] = seen_names.get(k, 0) + 1
     for i, site in enumerate(sites):
         ci = site['c'][0] if site.get('c') else None
         if ci is None or ci not in catname:
@@ -995,7 +1007,8 @@ def build_site_pages(cats, sites, members, price, cssver, favver):
             related = [sites[j] for j in after[:8]]
         pv = price.get(norm_url(site['u']))
         html_text = site_page(site, cat, cid, pos, total, related,
-                              PRICE_WORD.get(pv, 'Not confirmed'), cssver, favver)
+                              PRICE_WORD.get(pv, 'Not confirmed'), cssver, favver,
+                              dup=seen_names.get((name or '').strip().lower(), 0) > 1)
         d = out_root / site_slug(site['u'], name)
         d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(html_text, encoding='utf-8')
