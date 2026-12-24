@@ -8,42 +8,42 @@
 {
 "id": "stock-videos",
 "name": "Stock Videos",
-"n": 63
+"n": 64
 },
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 176
+"n": 178
 },
 {
 "id": "for-figma",
 "name": "For Figma",
-"n": 154
+"n": 158
 },
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 644
+"n": 640
 },
 {
 "id": "icon-sets",
 "name": "Icon Sets",
-"n": 250
+"n": 249
 },
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 177
+"n": 176
 },
 {
 "id": "typography",
 "name": "Typography",
-"n": 324
+"n": 323
 },
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 257
+"n": 265
 },
 {
 "id": "icon-finders",
@@ -58,27 +58,27 @@
 {
 "id": "mockup-tools",
 "name": "Mockup Tools",
-"n": 108
+"n": 110
 },
 {
 "id": "builders",
 "name": "Builders",
-"n": 166
+"n": 175
 },
 {
 "id": "font-tools",
 "name": "Font Tools",
-"n": 31
+"n": 32
 },
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 577
+"n": 627
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 134
+"n": 137
 },
 {
 "id": "for-notion",
@@ -88,32 +88,32 @@
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 301
+"n": 316
 },
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 128
+"n": 134
 },
 {
 "id": "designer-podcasts",
 "name": "Designer Podcasts",
-"n": 61
+"n": 62
 },
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 491
+"n": 505
 },
 {
 "id": "instagram-tools",
 "name": "Instagram Tools",
-"n": 6
+"n": 7
 },
 {
 "id": "logo-tools",
 "name": "Logo Tools",
-"n": 64
+"n": 66
 },
 {
 "id": "placeholder-texts",
@@ -123,7 +123,7 @@
 {
 "id": "prototyping",
 "name": "Prototyping",
-"n": 48
+"n": 50
 },
 {
 "id": "wireframe-tools",
@@ -138,57 +138,57 @@
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 123
+"n": 125
 },
 {
 "id": "user-flow",
 "name": "User Flow",
-"n": 22
+"n": 26
 },
 {
 "id": "generators",
 "name": "Generators",
-"n": 302
+"n": 326
 },
 {
 "id": "collaboration-tools",
 "name": "Collaboration Tools",
-"n": 88
+"n": 109
 },
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 45
+"n": 49
 },
 {
 "id": "handoff",
 "name": "Handoff",
-"n": 22
+"n": 24
 },
 {
 "id": "resources",
 "name": "Resources",
-"n": 653
+"n": 678
 },
 {
 "id": "other",
 "name": "Other",
-"n": 1742
+"n": 963
 },
 {
 "id": "accessibility",
 "name": "Accessibility",
-"n": 170
+"n": 171
 },
 {
 "id": "uikits",
 "name": "UI Kits & CSS",
-"n": 611
+"n": 636
 },
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 293
+"n": 821
 },
 {
 "id": "most-searched",
@@ -198,25 +198,25 @@
 {
 "id": "ai-logo",
 "name": "AI Logo",
-"n": 10,
+"n": 11,
 "parent": 37
 },
 {
 "id": "ai-photo",
 "name": "AI Photo",
-"n": 34,
+"n": 41,
 "parent": 37
 },
 {
 "id": "ai-video",
 "name": "AI Video",
-"n": 29,
+"n": 42,
 "parent": 37
 },
 {
 "id": "ai-websites",
 "name": "AI Websites",
-"n": 16,
+"n": 22,
 "parent": 37
 },
 {
@@ -228,31 +228,31 @@
 {
 "id": "ai-voice",
 "name": "AI Voice & Audio",
-"n": 25,
+"n": 27,
 "parent": 37
 },
 {
 "id": "ai-music",
 "name": "AI Music",
-"n": 9,
+"n": 11,
 "parent": 37
 },
 {
 "id": "ai-3d",
 "name": "AI 3D",
-"n": 9,
+"n": 21,
 "parent": 37
 },
 {
 "id": "ai-avatars",
 "name": "AI Avatars",
-"n": 7,
+"n": 13,
 "parent": 37
 },
 {
 "id": "ai-upscaling",
 "name": "AI Upscaling",
-"n": 8,
+"n": 9,
 "parent": 37
 },
 {
@@ -264,31 +264,31 @@
 {
 "id": "ai-copy",
 "name": "AI Copy",
-"n": 27,
+"n": 31,
 "parent": 37
 },
 {
 "id": "ai-design",
 "name": "AI Design & UI",
-"n": 24,
+"n": 29,
 "parent": 37
 },
 {
 "id": "ai-presentations",
 "name": "AI Presentations",
-"n": 7,
+"n": 22,
 "parent": 37
 },
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 25,
+"n": 29,
 "parent": 37
 },
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 61
+"n": 62
 }
 ],
 "sites": [
@@ -587,7 +587,7 @@
 "u": "https://trello.com/b/4BPkSY1w/100-ai-prompts-resources-prompt-lovers",
 "d": "A collection of ChatGPT, MidJourney, Dalle2 prompts",
 "c": [
-34
+37
 ],
 "a": "2023-01-02",
 "r": 1920
@@ -597,7 +597,7 @@
 "u": "https://aistartupideas.com/",
 "d": "AI Startup Ideas you can build using ChatGPT, GPT3 & more",
 "c": [
-34
+37
 ],
 "a": "2022-12-30"
 },
@@ -742,7 +742,7 @@
 "u": "https://21st.dev/",
 "d": "Github + Pinterest to make your AI websites look beautiful",
 "c": [
-34
+37
 ],
 "a": "2025-01-11",
 "r": 53806
@@ -761,7 +761,7 @@
 "u": "https://24hourhomepage.com/",
 "d": "A 24 hour canvas to promote anything",
 "c": [
-34
+14
 ],
 "a": "2023-12-21"
 },
@@ -808,7 +808,7 @@
 "u": "https://app.2pr.io/",
 "d": "AI interviews that turn your ideas into viral LinkedIn posts",
 "c": [
-34
+37
 ],
 "a": "2025-02-10"
 },
@@ -817,7 +817,7 @@
 "u": "https://2slash.ai/",
 "d": "Your own AI assistant, Everywhere.",
 "c": [
-34
+37
 ],
 "a": "2023-07-28"
 },
@@ -864,7 +864,7 @@
 "u": "https://chrome.google.com/webstore/detail/365-design-tips/hjclckaejjkkhpfjblmfdkknjbgijepe",
 "d": "Every tab a new design tip!",
 "c": [
-34
+33
 ],
 "a": "2023-08-09",
 "r": 1
@@ -1181,7 +1181,7 @@
 "u": "https://preyanmehtaedu.editorx.io/mbedify/",
 "d": "No-Code Embeddable UI Widgets for Solopreneurs",
 "c": [
-34
+36
 ],
 "a": "2023-06-10",
 "r": 373073
@@ -1241,7 +1241,7 @@
 "u": "https://supabase.com/assistant",
 "d": "Idea to Postgres database",
 "c": [
-34
+37
 ],
 "a": "2024-12-04",
 "r": 3970
@@ -1987,7 +1987,7 @@
 "u": "https://www.cookieyes.com/product/accessibility-widget/",
 "d": "Accessibility widget for any website",
 "c": [
-34
+35
 ],
 "a": "2025-06-28",
 "r": 2815
@@ -2056,7 +2056,7 @@
 "u": "https://pro.aceternity.com/",
 "d": "Build world class websites at warp speed",
 "c": [
-34
+36
 ],
 "a": "2024-08-23",
 "r": 426916
@@ -2125,7 +2125,7 @@
 "u": "https://www.useparagon.com/actionkit",
 "d": "Instantly add 1000+ integration actions to your AI agent",
 "c": [
-34
+37
 ],
 "a": "2025-03-31",
 "r": 205193
@@ -2370,7 +2370,7 @@
 "u": "https://www.producthunt.com/posts/adobe-premiere-pro-25-2",
 "d": "Smarter search & generative AI for video",
 "c": [
-34
+37
 ],
 "a": "2025-04-06",
 "r": 4319
@@ -2419,7 +2419,7 @@
 "u": "https://adsgency.ai/",
 "d": "Optimize your ads performances 10X better with AI",
 "c": [
-34
+37
 ],
 "a": "2023-04-17"
 },
@@ -2555,7 +2555,7 @@
 "u": "https://agendahero.com/magic",
 "d": "Turn text, images, and PDFs into calendar events.",
 "c": [
-34
+20
 ],
 "a": "2024-10-27"
 },
@@ -2585,7 +2585,7 @@
 "u": "https://agentauth.dev/",
 "d": "Connect your AI Agents with your Accounts",
 "c": [
-34
+37
 ],
 "a": "2024-11-30"
 },
@@ -2614,7 +2614,7 @@
 "u": "https://agentplace.io/",
 "d": "The platform for creating interactive AI websites and apps",
 "c": [
-34
+37
 ],
 "a": "2024-12-02"
 },
@@ -2632,7 +2632,7 @@
 "u": "https://www.agentx.so/",
 "d": "Build your own cross-vendor multi-agent AI team",
 "c": [
-34
+37
 ],
 "a": "2025-06-17"
 },
@@ -2678,7 +2678,8 @@
 "u": "https://anotherwrapper.com/tools/ai-app-generator",
 "d": "Turn AI ideas into working apps in seconds",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-11-13",
 "r": 380776
@@ -2726,7 +2727,7 @@
 "u": "https://blaze.today/aiblaze/",
 "d": "Your personal AI co-pilot",
 "c": [
-34
+37
 ],
 "a": "2024-09-08",
 "r": 91022
@@ -2736,7 +2737,7 @@
 "u": "https://getaiblogarticles.com/",
 "d": "Boost your website's traffic with SEO-optimized content",
 "c": [
-34
+37
 ],
 "a": "2024-04-28"
 },
@@ -2765,7 +2766,8 @@
 "u": "https://pitchavatar.com/ai-chat-avatar/",
 "d": "Conversational AI assistant always ready do the job for you",
 "c": [
-34
+37,
+47
 ],
 "a": "2025-01-29"
 },
@@ -2774,7 +2776,7 @@
 "u": "https://www.animaapp.com/lp/code-personalization",
 "d": "Let Anima code like you",
 "c": [
-34
+37
 ],
 "a": "2024-02-03",
 "r": 171984
@@ -2793,7 +2795,7 @@
 "u": "https://www.krater.ai/detector",
 "d": "Check if your content is detected as AI generated",
 "c": [
-34
+37
 ],
 "a": "2023-06-30",
 "r": 570007
@@ -2840,7 +2842,7 @@
 "u": "https://contentatscale.ai/ai-content-detector/",
 "d": "Detect with confidence, your ultimate AI detector",
 "c": [
-34
+37
 ],
 "a": "2023-03-12",
 "r": 226212
@@ -2850,7 +2852,8 @@
 "u": "https://aidezigner.com/",
 "d": "Revolutionize interior design with AI Dezigner",
 "c": [
-34
+37,
+51
 ],
 "a": "2023-08-04"
 },
@@ -2888,7 +2891,7 @@
 "u": "https://aiemploye.com/",
 "d": "GPT-4 Vision Powered First-ever reliable browser automation",
 "c": [
-34
+37
 ],
 "a": "2024-01-03"
 },
@@ -2897,7 +2900,8 @@
 "u": "https://quickblox.com/ui-kit/",
 "d": "Design and innovate effortlessly with AI",
 "c": [
-34
+36,
+37
 ],
 "a": "2023-12-26",
 "r": 130363
@@ -2907,7 +2911,7 @@
 "u": "https://aiflash.cards/",
 "d": "Create personalized flashcards from any text or pdf file",
 "c": [
-34
+37
 ],
 "a": "2024-05-08"
 },
@@ -2925,7 +2929,7 @@
 "u": "https://aigifs.vercel.app/",
 "d": "Generate GIFs using AI",
 "c": [
-34
+37
 ],
 "a": "2023-10-12",
 "r": 556
@@ -2935,7 +2939,7 @@
 "u": "https://aihomedesign.com/",
 "d": "#1 Platform to re-décor your room with 2 clicks",
 "c": [
-34
+37
 ],
 "a": "2023-10-17"
 },
@@ -3057,7 +3061,8 @@
 "u": "https://www.producthunt.com/posts/ai-meeting-notes-by-notion",
 "d": "Perfect meeting memory in Notion.",
 "c": [
-34
+20,
+37
 ],
 "a": "2025-05-14",
 "r": 4319
@@ -3076,7 +3081,7 @@
 "u": "https://www.funblocks.net/ai-mindmap",
 "d": "Transform Web page, PDF, YT Video into Mind Maps Instantly",
 "c": [
-34
+37
 ],
 "a": "2025-07-08"
 },
@@ -3085,7 +3090,7 @@
 "u": "https://ainotebook.app/",
 "d": "AI-Powered Second Brain🧠",
 "c": [
-34
+37
 ],
 "a": "2024-05-31"
 },
@@ -3103,7 +3108,7 @@
 "u": "https://www.blackbox.ai/",
 "d": "Your Browser AI Agent for EVERYTHING on Your Screen!",
 "c": [
-34
+37
 ],
 "a": "2025-05-20",
 "r": 61639
@@ -3113,7 +3118,7 @@
 "u": "https://www.aiornot.com/",
 "d": "Detect AI generated images, audio & KYC documents for free.",
 "c": [
-34
+37
 ],
 "a": "2024-04-30",
 "r": 286162
@@ -3123,7 +3128,7 @@
 "u": "https://ixeau.com/ai-photo/",
 "d": "Run Stable Diffusion offline on macOS and iOS",
 "c": [
-34
+37
 ],
 "a": "2023-01-11"
 },
@@ -3150,7 +3155,7 @@
 "u": "https://aiphotos.ai/",
 "d": "Artfully Inspiring",
 "c": [
-34
+37
 ],
 "a": "2023-01-15"
 },
@@ -3159,7 +3164,7 @@
 "u": "https://newsroom.spotify.com/2024-04-07/spotify-premium-users-can-now-turn-any-idea-into-a-personalized-playlist-with-ai-playlist-in-beta/",
 "d": "Type a prompt and let AI build your playlist",
 "c": [
-34
+37
 ],
 "a": "2024-04-12",
 "r": 79
@@ -3169,7 +3174,8 @@
 "u": "https://simplified.com/ai-short-repurpose",
 "d": "Repurpose audio or video podcast, start video repurposing.",
 "c": [
-34
+37,
+41
 ],
 "a": "2024-12-18",
 "r": 79381
@@ -3227,7 +3233,7 @@
 "u": "https://remotesetups.xyz/",
 "d": "AI generated remote work setups for inspiration 🪄",
 "c": [
-34
+37
 ],
 "a": "2023-01-11"
 },
@@ -3245,7 +3251,7 @@
 "u": "https://composio.dev/ai-sdr/",
 "d": "Build your own AI-Sales agent",
 "c": [
-34
+37
 ],
 "a": "2025-01-17",
 "r": 28441
@@ -3264,7 +3270,8 @@
 "u": "https://ai-signaturegenerator.com/",
 "d": "Effortlessly Create Your Perfect Digital Signature",
 "c": [
-34
+29,
+37
 ],
 "a": "2025-01-14"
 },
@@ -3311,7 +3318,7 @@
 "u": "https://openai.com/blog/new-ai-classifier-for-indicating-ai-written-text/",
 "d": "New AI classifier for indicating AI-written text",
 "c": [
-34
+37
 ],
 "a": "2023-02-03",
 "r": 124
@@ -3340,7 +3347,7 @@
 "u": "https://writesonic.com/generative-engine-optimization-geo/ai-traffic-analytics",
 "d": "ChatGPT visits your website daily. Track & optimize for it.",
 "c": [
-34
+37
 ],
 "a": "2025-03-12",
 "r": 19461
@@ -3350,7 +3357,7 @@
 "u": "https://keyword.com/ai-search-visibility/",
 "d": "Track brand visibility in AI search results",
 "c": [
-34
+37
 ],
 "a": "2025-06-20",
 "r": 314759
@@ -3360,7 +3367,8 @@
 "u": "https://aivoicecloning.io/",
 "d": "Clone Any Voice in 3 Seconds – Hyper-Realistic and Free",
 "c": [
-34
+37,
+44
 ],
 "a": "2025-05-11"
 },
@@ -3379,7 +3387,8 @@
 "u": "https://chromewebstore.google.com/detail/mailmeteor-ai-email-write/loclkojldkjladfhbngilnhbeffbkgdm",
 "d": "The AI email writer that Google wishes they built",
 "c": [
-34
+37,
+50
 ],
 "a": "2024-12-20",
 "r": 1
@@ -3417,7 +3426,7 @@
 "u": "https://ai-o-app.vercel.app/",
 "d": "Browse the web and chat with AI, side by side.",
 "c": [
-34
+37
 ],
 "a": "2024-01-23",
 "r": 556
@@ -3448,7 +3457,7 @@
 "u": "https://aiagent.app/",
 "d": "User-friendly Ai Agent in the browser",
 "c": [
-34
+37
 ],
 "a": "2023-04-21"
 },
@@ -3477,7 +3486,7 @@
 "u": "https://aicamp.so/",
 "d": "Private and Secure AI platform for businesses",
 "c": [
-34
+37
 ],
 "a": "2024-08-09"
 },
@@ -3619,7 +3628,7 @@
 "u": "https://www.airtable.com/platform/ai",
 "d": "Build apps through conversation, not clicks",
 "c": [
-34
+37
 ],
 "a": "2025-04-11",
 "r": 2716
@@ -3639,7 +3648,7 @@
 "u": "https://airtrackbot.com/flight-price-predictor",
 "d": "AI predicts if flight prices will drop or rise",
 "c": [
-34
+37
 ],
 "a": "2025-03-02"
 },
@@ -3695,7 +3704,7 @@
 "u": "https://app.ecomdimes.com/",
 "d": "AItoZee is your go-to hub for AI code, content & image",
 "c": [
-34
+37
 ],
 "a": "2024-01-22"
 },
@@ -3867,7 +3876,7 @@
 "u": "https://www.algebras.ai/",
 "d": "Scale apps fast in any language with AI, no proofreading",
 "c": [
-34
+37
 ],
 "a": "2025-05-25"
 },
@@ -3876,7 +3885,7 @@
 "u": "https://app.algo.tv/demos/",
 "d": "Turn episodes into social videos, with AI",
 "c": [
-34
+37
 ],
 "a": "2023-04-21"
 },
@@ -3885,7 +3894,7 @@
 "u": "https://heyalice.app/",
 "d": "AI Automation tool that talks to Make, Zapier & your API",
 "c": [
-34
+37
 ],
 "a": "2025-04-01"
 },
@@ -4055,7 +4064,8 @@
 "u": "https://alphabird-ai.bubbleapps.io/",
 "d": "Free AI copywriter, unlimited words",
 "c": [
-34
+37,
+50
 ],
 "a": "2023-01-07",
 "r": 64427
@@ -4085,7 +4095,7 @@
 "u": "https://aitable.ai/",
 "d": "Turn tables into AI chatbots for your website & social media",
 "c": [
-34
+37
 ],
 "a": "2023-11-12",
 "r": 630047
@@ -4104,7 +4114,7 @@
 "u": "https://altern.ai/",
 "d": "Find almost anything related to AI",
 "c": [
-34
+37
 ],
 "a": "2023-12-24"
 },
@@ -4159,7 +4169,7 @@
 "u": "https://www.alva.solutions/alva-ai",
 "d": "Alva AI - Your Trusted Co-Pilot in Assistance",
 "c": [
-34
+37
 ],
 "a": "2024-06-11"
 },
@@ -4206,7 +4216,7 @@
 "u": "https://aws.amazon.com/ai/generative-ai/nova/speech/",
 "d": "AI That Hears How You Speak",
 "c": [
-34
+37
 ],
 "a": "2025-04-14",
 "r": 28
@@ -4335,7 +4345,7 @@
 "u": "https://andisearch.com/",
 "d": "AI, chat, and search",
 "c": [
-34
+37
 ],
 "a": "2023-01-27",
 "r": 195954
@@ -4372,7 +4382,7 @@
 "u": "https://www.android.com/xr/",
 "d": "Reality, Expanded by Google AI",
 "c": [
-34
+37
 ],
 "a": "2025-04-22",
 "r": 135
@@ -4448,7 +4458,8 @@
 "u": "https://app.anything.world/animation-rigging",
 "d": "Animate your static 3D models with AI",
 "c": [
-34
+37,
+46
 ],
 "a": "2023-10-03"
 },
@@ -4589,16 +4600,6 @@
 "r": 127
 },
 {
-"n": "Anmol-Baranwal_Awesome-Illustrations-4Projects_Banner",
-"u": "https://user-images.githubusercontent.com/74038190/216432602-b64084c4-0d8c-4774-b39e-18e13fa8420a.png",
-"d": "",
-"c": [
-6
-],
-"a": "",
-"r": 397
-},
-{
 "n": "Annotate",
 "u": "https://annotate.achuth.dev/",
 "d": "Menubar app to draw on any app or screen on macOs",
@@ -4612,7 +4613,7 @@
 "u": "https://www.byanomaly.co/",
 "d": "Subscription-based design studio for early stage founders.",
 "c": [
-34
+14
 ],
 "a": "2024-03-20"
 },
@@ -4765,7 +4766,7 @@
 "u": "https://antimetal.com/",
 "d": "An AI-powered command and control system for AWS",
 "c": [
-34
+37
 ],
 "a": "2024-04-05"
 },
@@ -4860,7 +4861,7 @@
 "u": "https://anythingllm.com/",
 "d": "The all-in-one desktop AI application",
 "c": [
-34
+37
 ],
 "a": "2024-09-06",
 "r": 105414
@@ -5126,7 +5127,7 @@
 "u": "https://apyhub.com/product/fusion",
 "d": "Build, test, document & collaborate",
 "c": [
-34
+30
 ],
 "a": "2024-06-28"
 },
@@ -5273,7 +5274,7 @@
 "u": "https://www.producthunt.com/posts/archie-4",
 "d": "Design and plan software in minutes with a single prompt",
 "c": [
-34
+51
 ],
 "a": "2024-07-18",
 "r": 4319
@@ -5303,7 +5304,7 @@
 "u": "https://ai-architect.net/",
 "d": "Architect AI generate high-quality architectural renderings",
 "c": [
-34
+37
 ],
 "a": "2023-09-10"
 },
@@ -5312,7 +5313,8 @@
 "u": "https://architectureinsights.co/",
 "d": "Ai newsletter for Architects & Designers",
 "c": [
-34
+33,
+37
 ],
 "a": "2023-11-09"
 },
@@ -5456,7 +5458,7 @@
 "u": "https://www.arro.co/",
 "d": "Build better products using AI-powered research",
 "c": [
-34
+37
 ],
 "a": "2025-02-19"
 },
@@ -5549,7 +5551,7 @@
 "u": "https://artbot.ai/",
 "d": "Let AI create your perfect Halloween art",
 "c": [
-34
+37
 ],
 "a": "2022-10-22"
 },
@@ -5618,7 +5620,7 @@
 "u": "https://www.artlas.art/",
 "d": "An AI art companion that helps you easily explore art",
 "c": [
-34
+37
 ],
 "a": "2025-02-01"
 },
@@ -5683,16 +5685,6 @@
 "r": 30
 },
 {
-"n": "Ashutosh Hathidara Portfolio",
-"u": "https://iili.io/HsLAPxS.png",
-"d": "ashutoshhathidara.com",
-"c": [
-4
-],
-"a": "",
-"r": 33143
-},
-{
 "n": "ashutoshhathidara.com",
 "u": "https://ashutoshhathidara.com/",
 "d": "Github",
@@ -5716,7 +5708,7 @@
 "u": "https://slite.com/ask",
 "d": "Use AI to ask your workspace questions",
 "c": [
-34
+37
 ],
 "a": "2023-01-28",
 "r": 76692
@@ -5800,7 +5792,7 @@
 "u": "https://assignly.app/",
 "d": "The AI built for teachers, by teachers",
 "c": [
-34
+37
 ],
 "a": "2024-12-01"
 },
@@ -6096,7 +6088,7 @@
 "u": "https://attio.com/",
 "d": "Customizable, collaborative CRM for startups",
 "c": [
-34
+30
 ],
 "a": "2023-03-05",
 "r": 45891
@@ -6126,7 +6118,7 @@
 "u": "https://atua.app/",
 "d": "Instant ChatGPT access on any Mac app with a simple hotkey",
 "c": [
-34
+37
 ],
 "a": "2023-04-16"
 },
@@ -6135,7 +6127,7 @@
 "u": "https://atwork.io/",
 "d": "Your Work OS, Supercharged by AI",
 "c": [
-34
+37
 ],
 "a": "2025-02-04"
 },
@@ -6174,7 +6166,7 @@
 "u": "https://www.beehiiv.com/?via=bh-product-hunt",
 "d": "Engage your audience in new ways with audio newsletters",
 "c": [
-34
+33
 ],
 "a": "2024-08-04",
 "r": 5790
@@ -6184,7 +6176,7 @@
 "u": "https://audionotesai.com/",
 "d": "Turn Chaotic Ideas into Practical Notes.",
 "c": [
-34
+37
 ],
 "a": "2024-01-03"
 },
@@ -6223,7 +6215,8 @@
 "u": "https://audit.landin.page/",
 "d": "Audit landing page copy like a behavioral scientist with AI",
 "c": [
-34
+37,
+42
 ],
 "a": "2023-08-13"
 },
@@ -6252,7 +6245,7 @@
 "u": "https://aurore.ai/",
 "d": "Gaming and working with companion",
 "c": [
-34
+37
 ],
 "a": "2024-08-25"
 },
@@ -6272,7 +6265,7 @@
 "u": "https://www.producthunt.com/posts/authentigpt",
 "d": "Verify and certify contents generated by human, AI, or mixed",
 "c": [
-34
+37
 ],
 "a": "2024-01-05",
 "r": 4319
@@ -6301,7 +6294,8 @@
 "u": "https://www.ssemble.com/features/add-subtitles-to-video/",
 "d": "ai, video, subtitles",
 "c": [
-34
+29,
+37
 ],
 "a": "2023-11-05",
 "r": 170760
@@ -6321,7 +6315,7 @@
 "u": "https://autogpt.thesamur.ai/",
 "d": "AutoGPT in the browser",
 "c": [
-34
+37
 ],
 "a": "2023-04-18"
 },
@@ -6414,7 +6408,7 @@
 "u": "https://www.truenation.ai/",
 "d": "The end of fake news",
 "c": [
-34
+37
 ],
 "a": "2024-01-10"
 },
@@ -6835,7 +6829,7 @@
 "u": "https://www.b12.io/no-code-ai",
 "d": "Build custom AI tools without code",
 "c": [
-34
+37
 ],
 "a": "2023-06-25",
 "r": 107928
@@ -6942,7 +6936,7 @@
 "u": "https://alexandersandberg.com/apps/balance/",
 "d": "A time tracking app with focus on work-life balance",
 "c": [
-34
+20
 ],
 "a": "2022-12-28"
 },
@@ -6998,7 +6992,7 @@
 "u": "https://bananotate.com/",
 "d": "Make every screen like Canva and annotate your whole screen",
 "c": [
-34
+14
 ],
 "a": "2024-10-23"
 },
@@ -7072,7 +7066,7 @@
 "u": "https://bardy.io/",
 "d": "Live HTML/CSS edits with visual feedback",
 "c": [
-34
+14
 ],
 "a": "2025-06-18"
 },
@@ -7284,7 +7278,8 @@
 "u": "https://bazium.com/",
 "d": "Website builder for SEO with Google Pagespeed score above 90",
 "c": [
-34
+12,
+42
 ],
 "a": "2024-07-18"
 },
@@ -7360,7 +7355,7 @@
 "u": "https://bearly.ai/",
 "d": "World's best AI models at your fingertips",
 "c": [
-34
+37
 ],
 "a": "2022-11-21",
 "r": 493581
@@ -7464,7 +7459,7 @@
 "u": "https://get.bebop.ai/",
 "d": "Revenue at speed",
 "c": [
-34
+37
 ],
 "a": "2025-03-22"
 },
@@ -7483,7 +7478,8 @@
 "u": "https://www.beehiiv.com/create/ai",
 "d": "Artificial Intelligence built for newsletter operators",
 "c": [
-34
+33,
+37
 ],
 "a": "2023-07-12",
 "r": 5790
@@ -7522,7 +7518,7 @@
 "u": "https://www.producthunt.com/posts/beeyondai",
 "d": "Unlock 50+ AI tools under one subscription",
 "c": [
-34
+37
 ],
 "a": "2024-07-16",
 "r": 4319
@@ -7560,7 +7556,7 @@
 "u": "https://www.beloga.xyz/",
 "d": "Your personal AI knowledge amplifier",
 "c": [
-34
+37
 ],
 "a": "2024-07-29"
 },
@@ -7917,7 +7913,7 @@
 "u": "https://www.bilds.ai/",
 "d": "AI that saves builders from late nights drawing blueprints",
 "c": [
-34
+37
 ],
 "a": "2025-02-16"
 },
@@ -8146,7 +8142,7 @@
 "u": "https://blink.new/",
 "d": "Build any app in seconds with AI",
 "c": [
-34
+37
 ],
 "a": "2025-07-17",
 "r": 170269
@@ -8213,7 +8209,7 @@
 "u": "https://useblocks.io/",
 "d": "AI-powered builder to create your emails",
 "c": [
-34
+37
 ],
 "a": "2023-11-15"
 },
@@ -8666,7 +8662,7 @@
 "u": "https://booom.ai/",
 "d": "Multiplayer AI generated trivia",
 "c": [
-34
+37
 ],
 "a": "2023-02-13"
 },
@@ -8831,7 +8827,7 @@
 "u": "https://cmgriffing.github.io/boringer-avatars/",
 "d": "Procedurally generated avatars for your JS applications",
 "c": [
-34
+47
 ],
 "a": "2023-01-09",
 "r": 127
@@ -8898,7 +8894,7 @@
 "u": "https://www.brainfishai.com/",
 "d": "Self-Generating Knowledge Base powered by Ambient AI",
 "c": [
-34
+37
 ],
 "a": "2025-02-23"
 },
@@ -8916,7 +8912,7 @@
 "u": "https://brand.dev/",
 "d": "The internet's brand & logo api",
 "c": [
-34
+22
 ],
 "a": "2025-01-05",
 "r": 992916
@@ -8983,7 +8979,7 @@
 "u": "https://www.brandbrief.io/",
 "d": "Free Graphic Design Briefs to practice every Monday!",
 "c": [
-34
+51
 ],
 "a": "2022-12-08"
 },
@@ -8992,7 +8988,7 @@
 "u": "https://getbranddox.com/",
 "d": "Design Systems Start Here",
 "c": [
-34
+8
 ],
 "a": "2023-05-03"
 },
@@ -9094,7 +9090,7 @@
 "u": "https://brave.com/search/",
 "d": "Brave Search’s AI-powered answer engine",
 "c": [
-34
+37
 ],
 "a": "2024-04-19",
 "r": 269
@@ -9168,7 +9164,7 @@
 "u": "https://www.breezemail.ai/",
 "d": "Categorize your emails with AI",
 "c": [
-34
+37
 ],
 "a": "2024-04-16"
 },
@@ -9187,7 +9183,7 @@
 "u": "https://app.looppanel.com/brewnote",
 "d": "AI-powered notes for user interviews",
 "c": [
-34
+37
 ],
 "a": "2023-07-06"
 },
@@ -9234,7 +9230,7 @@
 "u": "https://brickgenerator.com/",
 "d": "Transform text into Lego models",
 "c": [
-34
+29
 ],
 "a": "2024-02-10"
 },
@@ -9243,7 +9239,8 @@
 "u": "https://www.brickcenter.net/",
 "d": "AI Lego Generator, Custom Minifigures, & Lego Creations",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-04-29"
 },
@@ -9261,7 +9258,7 @@
 "u": "https://www.briefqb.com/",
 "d": "AI-powered news with clear, concise and unbiased information",
 "c": [
-34
+37
 ],
 "a": "2025-05-23"
 },
@@ -9335,7 +9332,7 @@
 "u": "https://browseragent.dev/",
 "d": "Browser-based AI agents - unlimited runs, fixed cost",
 "c": [
-34
+37
 ],
 "a": "2025-03-25"
 },
@@ -9414,7 +9411,7 @@
 "u": "https://bubblet.app/",
 "d": "One snippet to rule them all: make your websites alive",
 "c": [
-34
+36
 ],
 "a": "2025-07-11"
 },
@@ -9471,7 +9468,7 @@
 "u": "https://buglab.ai/",
 "d": "Spellcheck for UI",
 "c": [
-34
+37
 ],
 "a": "2024-06-01"
 },
@@ -9765,7 +9762,7 @@
 "u": "https://byterover.dev/",
 "d": "Memory layer for your AI coding agents",
 "c": [
-34
+37
 ],
 "a": "2025-07-01"
 },
@@ -9793,7 +9790,7 @@
 "u": "https://www.cabanaforframer.com/",
 "d": "The world's first design system for Framer",
 "c": [
-34
+8
 ],
 "a": "2023-06-08"
 },
@@ -9851,7 +9848,7 @@
 "u": "https://cal.com/ai",
 "d": "World's first open source AI scheduling assistant",
 "c": [
-34
+37
 ],
 "a": "2023-10-16",
 "r": 5684
@@ -9871,7 +9868,7 @@
 "u": "https://calbotservice.com/beta",
 "d": "AI assistant that handles your calendar, all from your email",
 "c": [
-34
+37
 ],
 "a": "2025-06-01"
 },
@@ -9918,7 +9915,7 @@
 "u": "https://calget.com/",
 "d": "Add to calendar link generator",
 "c": [
-34
+29
 ],
 "a": "2025-02-16",
 "r": 962787
@@ -9947,7 +9944,7 @@
 "u": "https://calmtopia.com/",
 "d": "The Future of Wellness Starts Within — With a Touch of AI.",
 "c": [
-34
+37
 ],
 "a": "2025-05-21"
 },
@@ -10037,7 +10034,8 @@
 "u": "https://www.producthunt.com/posts/canva-magic-studio",
 "d": "Supercharge your workflow with the power of AI",
 "c": [
-34
+14,
+37
 ],
 "a": "2023-10-06",
 "r": 4319
@@ -10047,7 +10045,8 @@
 "u": "https://www.producthunt.com/posts/canva-visual-suite-2-0",
 "d": "Meet Canva AI & Canva Code",
 "c": [
-34
+14,
+37
 ],
 "a": "2025-04-11",
 "r": 4319
@@ -10077,7 +10076,7 @@
 "u": "https://www.canvid.com/",
 "d": "Next generation AI powered screen recorder",
 "c": [
-34
+37
 ],
 "a": "2024-05-23"
 },
@@ -10154,7 +10153,7 @@
 "u": "https://apps.apple.com/us/app/captions-for-photos-captioned/id6472856464?itsct=apps_box_link&itscg=30200&at=1000l6eA",
 "d": "Create post captions with AI",
 "c": [
-34
+37
 ],
 "a": "2023-12-18",
 "r": 9
@@ -10242,7 +10241,7 @@
 "u": "https://cartfuls.io/",
 "d": "Step into the future with a ChatGPT enhanced store",
 "c": [
-34
+37
 ],
 "a": "2024-01-04"
 },
@@ -10289,7 +10288,7 @@
 "u": "https://www.cashyourflow.com/",
 "d": "What should you charge for Webflow?",
 "c": [
-34
+14
 ],
 "a": "2022-11-30"
 },
@@ -10308,7 +10307,7 @@
 "u": "https://chromewebstore.google.com/detail/castlepass-chess-password/imedbekciejflfnbpeliamodjaldecod",
 "d": "Password generator using chess moves",
 "c": [
-34
+29
 ],
 "a": "2025-02-17",
 "r": 1
@@ -10336,7 +10335,7 @@
 "u": "https://tailwindui.com/templates/catalyst",
 "d": "A modern UI kit for React, by the creators of Tailwind CSS",
 "c": [
-34
+36
 ],
 "a": "2025-01-28",
 "r": 208874
@@ -10413,7 +10412,7 @@
 "u": "https://cgdream.ai/",
 "d": "Combine 3D and AI to create stunning 2D images.",
 "c": [
-34
+37
 ],
 "a": "2023-12-03"
 },
@@ -10422,7 +10421,7 @@
 "u": "https://chaibar.ai/",
 "d": "Supercharge your Mac with ChatGPT & DALLE",
 "c": [
-34
+37
 ],
 "a": "2023-03-29"
 },
@@ -10470,7 +10469,7 @@
 "u": "https://www.chance.vision/",
 "d": "The Smarter Google Lens Alternative",
 "c": [
-34
+37
 ],
 "a": "2025-02-22"
 },
@@ -10479,7 +10478,7 @@
 "u": "https://www.change.photos/",
 "d": "The photo API for developers",
 "c": [
-34
+17
 ],
 "a": "2024-12-26"
 },
@@ -10575,7 +10574,7 @@
 "u": "https://openwidget.com/widgets/chat-interface-for-open-ai-assistants",
 "d": "ChatGPT-like customer interactions in a website widget",
 "c": [
-34
+37
 ],
 "a": "2024-02-01",
 "r": 58209
@@ -10585,7 +10584,7 @@
 "u": "https://www.krater.ai/chat",
 "d": "Chat with 15+ AI Models, Web-enabled, File Analyzer.",
 "c": [
-34
+37
 ],
 "a": "2024-07-07",
 "r": 570007
@@ -10604,7 +10603,7 @@
 "u": "https://chat.d-id.com/",
 "d": "Have a face-to-face conversation with ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-03-10",
 "r": 42109
@@ -10634,7 +10633,7 @@
 "u": "https://chatboxai.app/",
 "d": "Better UI & Desktop App for ChatGPT, Claude and other LLMs.",
 "c": [
-34
+37
 ],
 "a": "2023-12-14",
 "r": 55645
@@ -10664,7 +10663,7 @@
 "u": "https://chatgptbuddy.com/",
 "d": "Your personal AI assistant within WhatsApp",
 "c": [
-34
+37
 ],
 "a": "2023-03-21"
 },
@@ -10673,7 +10672,8 @@
 "u": "https://www.producthunt.com/posts/chatgpt-canvas",
 "d": "OpenAI's answer to Claude Artifacts",
 "c": [
-34
+14,
+37
 ],
 "a": "2024-10-05",
 "r": 4319
@@ -10683,7 +10683,7 @@
 "u": "https://chrome.google.com/webstore/detail/chatgpt-for-search-engine/feeonheemodpkdckaljcjogdncpiiban",
 "d": "Display ChatGPT responses on search engines",
 "c": [
-34
+37
 ],
 "a": "2022-12-29",
 "r": 1
@@ -10703,7 +10703,7 @@
 "u": "https://chromewebstore.google.com/detail/chatgpt-minimap/oogildegagmilmcdgpnhfpdffefghdcp",
 "d": "Get a minimap overview in every ChatGPT conversation",
 "c": [
-34
+37
 ],
 "a": "2025-02-08",
 "r": 1
@@ -10713,7 +10713,7 @@
 "u": "https://operator.chatgpt.com/",
 "d": "Agent that can use its own browser to perform tasks for you",
 "c": [
-34
+37
 ],
 "a": "2025-02-02",
 "r": 106
@@ -10723,7 +10723,7 @@
 "u": "https://www.producthunt.com/posts/chatgpt-pro-1",
 "d": "Scaled access to research-grade intelligence",
 "c": [
-34
+37
 ],
 "a": "2024-12-07",
 "r": 4319
@@ -10752,7 +10752,7 @@
 "u": "https://chromewebstore.google.com/detail/chatgpt-saved-chats/aonhnhcglgpnpopfghdplgcdkhchkkcg",
 "d": "Easily save your most important conversations in ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2024-12-26",
 "r": 1
@@ -10772,7 +10772,7 @@
 "u": "https://openai.com/chatgpt/team",
 "d": "A customized, superassistant for every member of your team",
 "c": [
-34
+37
 ],
 "a": "2024-01-29",
 "r": 124
@@ -10791,7 +10791,7 @@
 "u": "https://www.chatio.ai/",
 "d": "ChatGPT-like chatbot for your website",
 "c": [
-34
+37
 ],
 "a": "2023-12-05"
 },
@@ -10810,7 +10810,7 @@
 "u": "https://chatperk.ai/",
 "d": "Build smart AI assistants for your brand",
 "c": [
-34
+37
 ],
 "a": "2025-01-23"
 },
@@ -10819,7 +10819,7 @@
 "u": "https://www.chatplayground.ai/",
 "d": "Achieve Better AI Answers 73% of the Time w/ Multi Chatbots",
 "c": [
-34
+37
 ],
 "a": "2024-05-21",
 "r": 544098
@@ -10829,7 +10829,7 @@
 "u": "https://chromewebstore.google.com/detail/chatplaygroundai-12-ai-ap/bmheaicmcnedjkbkidcfegibipknddga",
 "d": "Access and compare top AI models & AI browser copilots",
 "c": [
-34
+37
 ],
 "a": "2024-08-06",
 "r": 1
@@ -10849,7 +10849,7 @@
 "u": "https://chattab.app/",
 "d": "The ChatGPT Mac App for Minimalist Enthusiasts",
 "c": [
-34
+37
 ],
 "a": "2023-07-31"
 },
@@ -10858,7 +10858,7 @@
 "u": "https://manuelkehl.com/apps/chatterbox/",
 "d": "Native macOS ChatGPT app with powerful screenshot tools",
 "c": [
-34
+17
 ],
 "a": "2022-12-22"
 },
@@ -10876,7 +10876,7 @@
 "u": "https://www.producthunt.com/posts/cheatsheet-ai",
 "d": "Create a cheatsheet for anything, fast",
 "c": [
-34
+37
 ],
 "a": "2024-08-31",
 "r": 4319
@@ -11225,7 +11225,7 @@
 "u": "https://www.peakstep.com/claquette/",
 "d": "Capture, edit and convert videos and GIFs on your Mac 🎬",
 "c": [
-34
+15
 ],
 "a": "2022-10-28"
 },
@@ -11243,7 +11243,7 @@
 "u": "https://www.clarityux.in/",
 "d": "Boost conversions with predictive UX analytics",
 "c": [
-34
+18
 ],
 "a": "2025-06-05"
 },
@@ -11280,7 +11280,7 @@
 "u": "https://www.anthropic.com/news/claude-4",
 "d": "Anthropic's next leap in coding, reasoning & AI agents",
 "c": [
-34
+37
 ],
 "a": "2025-05-25",
 "r": 257
@@ -11311,7 +11311,7 @@
 "u": "https://www.anthropic.com/claude",
 "d": "The official AI assistant by Anthropic, in your back pocket",
 "c": [
-34
+37
 ],
 "a": "2024-05-02",
 "r": 257
@@ -11341,7 +11341,7 @@
 "u": "https://www.clayy.ai/",
 "d": "An all-in-one goal app, personalized by AI",
 "c": [
-34
+37
 ],
 "a": "2025-04-10"
 },
@@ -11669,7 +11669,8 @@
 "u": "https://www.clipfly.ai/",
 "d": "All-in-one AI video editor",
 "c": [
-34
+37,
+41
 ],
 "a": "2024-01-28",
 "r": 229312
@@ -11727,7 +11728,7 @@
 "u": "https://www.cliptutor.com/",
 "d": "Learn and teach 10x faster with AI-powered video lectures",
 "c": [
-34
+37
 ],
 "a": "2023-12-31"
 },
@@ -11783,7 +11784,7 @@
 "u": "https://meetclones.com/",
 "d": "Chat, learn, and grow with AI companions",
 "c": [
-34
+37
 ],
 "a": "2024-09-22"
 },
@@ -11801,7 +11802,7 @@
 "u": "https://lowtechguys.com/clop",
 "d": "Image, video, PDF and clipboard optimiser",
 "c": [
-34
+17
 ],
 "a": "2023-10-14"
 },
@@ -11888,7 +11889,7 @@
 "u": "https://croct.com/templates",
 "d": "Component library with personalization and AB testing",
 "c": [
-34
+8
 ],
 "a": "2025-06-03"
 },
@@ -11897,7 +11898,7 @@
 "u": "https://chromewebstore.google.com/detail/co-present/bbfdjjkhcmdpcjodlhnaijoionkjpiae",
 "d": "Seamless remote co-presenting for Google Slides",
 "c": [
-34
+52
 ],
 "a": "2025-03-24",
 "r": 1
@@ -11945,7 +11946,7 @@
 "u": "https://www.cocolor.app/",
 "d": "Play intuitively with colors & try to make the pic blend in",
 "c": [
-34
+2
 ],
 "a": "2024-11-17"
 },
@@ -12136,7 +12137,7 @@
 "u": "https://x-codex.vercel.app/",
 "d": "A web code editor with AI & multi-language support",
 "c": [
-34
+37
 ],
 "a": "2025-03-13",
 "r": 556
@@ -12213,7 +12214,7 @@
 "u": "https://joincogent.com/",
 "d": "If Google Drive met Quizlet and ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2024-11-26"
 },
@@ -12222,7 +12223,7 @@
 "u": "https://www.cognee.ai/",
 "d": "Memory for AI Agents in 5 lines of code",
 "c": [
-34
+37
 ],
 "a": "2025-04-12",
 "r": 382553
@@ -12382,7 +12383,7 @@
 "u": "https://collov.ai/",
 "d": "Redesign any space into your dream home with AI in seconds",
 "c": [
-34
+37
 ],
 "a": "2023-11-26",
 "r": 591572
@@ -12660,7 +12661,7 @@
 "u": "https://colorchef.vercel.app/",
 "d": "Website to help out designers and developers.",
 "c": [
-34
+2
 ],
 "a": "2024-03-26",
 "r": 556
@@ -13013,7 +13014,7 @@
 "u": "https://comigo.ai/",
 "d": "AI productivity co-pilot for people with ADHD",
 "c": [
-34
+37
 ],
 "a": "2025-03-07"
 },
@@ -13022,7 +13023,7 @@
 "u": "https://command.ai/",
 "d": "AI for your users",
 "c": [
-34
+37
 ],
 "a": "2024-09-12"
 },
@@ -13041,7 +13042,7 @@
 "u": "https://www.commandbar.com/mobile",
 "d": "AI-powered user assistance for mobile apps",
 "c": [
-34
+37
 ],
 "a": "2023-11-09",
 "r": 406243
@@ -13127,7 +13128,7 @@
 "u": "https://compressimage.app/",
 "d": "Compress any image on macOS in two clicks, right from Finder",
 "c": [
-34
+17
 ],
 "a": "2024-09-02"
 },
@@ -13212,7 +13213,7 @@
 "u": "https://hieudinh.com/compressx",
 "d": "Significant file size reduction, similar video quality!",
 "c": [
-34
+17
 ],
 "a": "2024-01-05"
 },
@@ -13438,7 +13439,7 @@
 "u": "https://www.producthunt.com/posts/conversational-ai-2-0-from-elevenlabs",
 "d": "Powering the next-gen of smart, trusted voice agents",
 "c": [
-34
+37
 ],
 "a": "2025-06-01",
 "r": 4319
@@ -13448,7 +13449,7 @@
 "u": "https://convert3d.org/",
 "d": "100% private + no ads + no upload + all platforms",
 "c": [
-34
+46
 ],
 "a": "2023-09-01",
 "r": 597855
@@ -13488,7 +13489,7 @@
 "u": "https://coob.app/",
 "d": "Create & launch full-featured online courses inside Telegram",
 "c": [
-34
+33
 ],
 "a": "2025-06-20"
 },
@@ -13604,7 +13605,7 @@
 "u": "https://www.microsoft.com/en-us/microsoft-copilot/blog/2025/06/12/copilot-vision-on-windows-with-highlights-is-now-available-in-the-u-s/",
 "d": "The AI companion that sees what you see on Windows",
 "c": [
-34
+37
 ],
 "a": "2025-06-16",
 "r": 12
@@ -13614,7 +13615,7 @@
 "u": "https://www.producthunt.com/posts/copilot-pc",
 "d": "The fastest, most AI-ready Windows PCs ever built",
 "c": [
-34
+37
 ],
 "a": "2024-05-22",
 "r": 4319
@@ -13643,7 +13644,7 @@
 "u": "https://copyui.com/",
 "d": "Your Shortcut to Stunning Web Design",
 "c": [
-34
+36
 ],
 "a": "2023-10-09"
 },
@@ -13691,7 +13692,7 @@
 "u": "https://copyfrog.ai/",
 "d": "AI-powered content creation platform",
 "c": [
-34
+37
 ],
 "a": "2024-07-31"
 },
@@ -13709,7 +13710,8 @@
 "u": "https://apps.shopify.com/copyninja",
 "d": "Shopify app that creates SEO optimized product descriptions",
 "c": [
-34
+37,
+50
 ],
 "a": "2023-12-20",
 "r": 144
@@ -13740,7 +13742,7 @@
 "u": "https://www.producthunt.com/posts/copystyleguide-com",
 "d": "Create a copy style guide for your startup in minutes",
 "c": [
-34
+8
 ],
 "a": "2023-11-25",
 "r": 4319
@@ -13778,7 +13780,7 @@
 "u": "https://correctmygrammar.netlify.app/",
 "d": "AI based tool to correct your grammar & rephrase sentences",
 "c": [
-34
+37
 ],
 "a": "2023-01-24",
 "r": 746
@@ -13854,7 +13856,7 @@
 "u": "https://countless.dev/",
 "d": "Compare every AI model and find the best one",
 "c": [
-34
+37
 ],
 "a": "2024-12-08"
 },
@@ -13873,7 +13875,7 @@
 "u": "https://www.coursezy.online/",
 "d": "AI Powered Course Creation in Minutes",
 "c": [
-34
+37
 ],
 "a": "2024-09-23"
 },
@@ -13892,7 +13894,7 @@
 "u": "https://cove.ai/",
 "d": "Visual workspace for thinking with AI",
 "c": [
-34
+37
 ],
 "a": "2024-10-09"
 },
@@ -13911,7 +13913,7 @@
 "u": "https://coverletter-ai.com/",
 "d": "The ultimate tool for crafting the perfect cover letter",
 "c": [
-34
+37
 ],
 "a": "2023-01-02"
 },
@@ -13957,7 +13959,7 @@
 "u": "https://cowriter.org/",
 "d": "Your AI buddy for speeding up creative writing",
 "c": [
-34
+37
 ],
 "a": "2023-02-18"
 },
@@ -14110,7 +14112,7 @@
 "u": "https://www.createpost.ai/",
 "d": "Generate high-quality, persuasive content in seconds",
 "c": [
-34
+37
 ],
 "a": "2023-01-20"
 },
@@ -14119,7 +14121,7 @@
 "u": "https://createwise.ai/",
 "d": "AI Podcast Editor designed to maximize your productivity",
 "c": [
-34
+37
 ],
 "a": "2025-04-28"
 },
@@ -14267,7 +14269,7 @@
 "u": "https://www.crit.design/",
 "d": "Streamline design process with Crit Design",
 "c": [
-34
+14
 ],
 "a": "2023-12-16"
 },
@@ -14915,7 +14917,7 @@
 "u": "https://www.cubyts.com/",
 "d": "Design Management Done Your Way!",
 "c": [
-34
+14
 ],
 "a": "2023-10-21"
 },
@@ -15511,7 +15513,7 @@
 "u": "https://databar.ai/",
 "d": "Spreadsheets that update automatically.",
 "c": [
-34
+37
 ],
 "a": "2023-01-19",
 "r": 698556
@@ -15521,7 +15523,7 @@
 "u": "https://datadepot.xyz/",
 "d": "AI-Powered Research Terminal",
 "c": [
-34
+37
 ],
 "a": "2024-03-24"
 },
@@ -15539,7 +15541,7 @@
 "u": "https://datamotto.com/",
 "d": "Make Your Data Ready and Clean with AI",
 "c": [
-34
+37
 ],
 "a": "2024-03-25"
 },
@@ -15729,7 +15731,7 @@
 "u": "https://deathtohumans.com/",
 "d": "The latest in AI news, written by AI",
 "c": [
-34
+37
 ],
 "a": "2023-01-09"
 },
@@ -15804,7 +15806,7 @@
 "u": "https://www.deckd.io/",
 "d": "Meet the system for professional, on-brand slide creation",
 "c": [
-34
+52
 ],
 "a": "2025-02-19"
 },
@@ -16124,7 +16126,7 @@
 "u": "https://designbuddy.net/",
 "d": "Catch every design flaw, before it’s too late",
 "c": [
-34
+14
 ],
 "a": "2023-12-27"
 },
@@ -16152,7 +16154,7 @@
 "u": "https://designevents.guide/",
 "d": "A calendar of all UX, motion, design, and creativity events",
 "c": [
-34
+33
 ],
 "a": "2023-01-04"
 },
@@ -16236,7 +16238,8 @@
 "u": "https://www.kickstartds.com/concierge/",
 "d": "Your AI-powered Design System assistant",
 "c": [
-34
+8,
+37
 ],
 "a": "2023-05-07"
 },
@@ -16338,7 +16341,8 @@
 "u": "https://chromewebstore.google.com/detail/designdupe/egnodebjdnmkcpanhlgohlmlfhlmlhoi",
 "d": "Chrome Extension: Identify colors and fonts on any website",
 "c": [
-34
+2,
+13
 ],
 "a": "2024-08-26",
 "r": 1
@@ -16437,7 +16441,7 @@
 "u": "https://designesy.com/",
 "d": "Subscription-based design services (UX/UI & branding)",
 "c": [
-34
+14
 ],
 "a": "2023-05-11"
 },
@@ -16455,7 +16459,7 @@
 "u": "https://www.designgapp.com/about",
 "d": "Expertly showcase your designs.",
 "c": [
-34
+4
 ],
 "a": "2022-10-07"
 },
@@ -16474,7 +16478,7 @@
 "u": "https://www.designlist.so/",
 "d": "",
 "c": [
-34
+33
 ],
 "a": "2023-12-05"
 },
@@ -16483,7 +16487,7 @@
 "u": "https://designlytm.webflow.io/",
 "d": "Web Design Agency",
 "c": [
-34
+14
 ],
 "a": "2025-01-01",
 "r": 3212
@@ -16493,7 +16497,7 @@
 "u": "https://www.designment.co/",
 "d": "Design On-Demand: Your UI/UX, Web & Brand Solution",
 "c": [
-34
+14
 ],
 "a": "2023-09-28"
 },
@@ -16647,7 +16651,7 @@
 "u": "https://www.thomas.io/detect-gpt",
 "d": "A Chrome extension that spots AI-generated content.",
 "c": [
-34
+37
 ],
 "a": "2022-12-25"
 },
@@ -16675,7 +16679,7 @@
 "u": "https://www.figma.com/dev-mode/",
 "d": "A new space in Figma for developers",
 "c": [
-34
+3
 ],
 "a": "2023-06-22",
 "r": 861
@@ -16801,7 +16805,7 @@
 "u": "https://www.devgpt.com/",
 "d": "Autonomous AI that writes code; for human review.",
 "c": [
-34
+37
 ],
 "a": "2023-07-28"
 },
@@ -17007,7 +17011,7 @@
 "u": "https://diagramr.vercel.app/",
 "d": "Fastest way to find any diagram ✦ Google Images Sucks!",
 "c": [
-34
+28
 ],
 "a": "2025-04-09",
 "r": 556
@@ -17028,7 +17032,7 @@
 "u": "https://diagrams.markerjs.com/",
 "d": "Create and share flowcharts, org charts, mind maps, and more",
 "c": [
-34
+28
 ],
 "a": "2023-10-21"
 },
@@ -17293,7 +17297,7 @@
 "u": "https://dispatch.latecheckout.studio/",
 "d": "Unlimited monthly designs from world class designers",
 "c": [
-34
+14
 ],
 "a": "2023-05-10"
 },
@@ -17413,7 +17417,7 @@
 "u": "https://docer.to/",
 "d": "Bring any document to life! Your AI-Chat assistant.",
 "c": [
-34
+37
 ],
 "a": "2023-06-30"
 },
@@ -17541,7 +17545,7 @@
 "u": "https://www.docuwriter.ai/",
 "d": "✨ Automated AI-powered tools for Developers",
 "c": [
-34
+37
 ],
 "a": "2023-12-01"
 },
@@ -17634,7 +17638,7 @@
 "u": "https://www.getdolphin.ai/",
 "d": "Track customer requests from calls on autopilot",
 "c": [
-34
+37
 ],
 "a": "2025-05-15"
 },
@@ -17768,7 +17772,7 @@
 "u": "https://new.computer/",
 "d": "A living AI journal that talks back",
 "c": [
-34
+37
 ],
 "a": "2024-06-27"
 },
@@ -17795,7 +17799,7 @@
 "u": "https://www.dotomo.dev/",
 "d": "Bedtime Notes Reminded Tomorrow - Intuitive AI Note Taker",
 "c": [
-34
+37
 ],
 "a": "2025-01-05"
 },
@@ -17822,7 +17826,7 @@
 "u": "https://www.doublezero.tech/",
 "d": "Automate 100+ apps with a self-driving AI that asks for help",
 "c": [
-34
+37
 ],
 "a": "2025-02-22"
 },
@@ -17889,7 +17893,7 @@
 "u": "https://www.draftalpha.com/",
 "d": "The ultimate AI assistant for content creators.",
 "c": [
-34
+37
 ],
 "a": "2024-12-17"
 },
@@ -17926,7 +17930,7 @@
 "u": "https://www.dravter.com/",
 "d": "Next-generation UI starter kit for mobile",
 "c": [
-34
+36
 ],
 "a": "2023-03-05"
 },
@@ -18116,7 +18120,7 @@
 "u": "https://drymerge.com/",
 "d": "AI agents that work for you 24/7",
 "c": [
-34
+37
 ],
 "a": "2025-01-16"
 },
@@ -18245,7 +18249,7 @@
 "u": "https://blog.duolingo.com/duolingo-max/",
 "d": "A new learning experience powered by GPT-4",
 "c": [
-34
+37
 ],
 "a": "2023-03-18",
 "r": 445
@@ -18301,7 +18305,7 @@
 "u": "https://www.nocodeflow.net/dynamic-map-for-webflow",
 "d": "A filterable map component with location pins for Webflow",
 "c": [
-34
+14
 ],
 "a": "2023-10-12",
 "r": 286764
@@ -18320,7 +18324,7 @@
 "u": "https://www.getdynamiq.ai/product/agents",
 "d": "The fast lane from agentic AI idea to production",
 "c": [
-34
+37
 ],
 "a": "2025-06-20"
 },
@@ -18347,7 +18351,7 @@
 "u": "https://www.dynaui.design/",
 "d": "UI Library for Developers",
 "c": [
-34
+36
 ],
 "a": "2024-06-18"
 },
@@ -18403,7 +18407,8 @@
 "u": "https://www.startearly.ai/",
 "d": "AI Agent for test code generation",
 "c": [
-34
+37,
+53
 ],
 "a": "2024-11-15"
 },
@@ -18412,7 +18417,7 @@
 "u": "https://www.producthunt.com/posts/earnbetter",
 "d": "Your free AI job search assistant",
 "c": [
-34
+37
 ],
 "a": "2023-12-20",
 "r": 4319
@@ -18500,7 +18505,7 @@
 "u": "https://easy-peasy.ai/",
 "d": "Create amazing content 10X faster",
 "c": [
-34
+37
 ],
 "a": "2022-12-30",
 "r": 96262
@@ -18565,7 +18570,7 @@
 "u": "https://www.echo3d.com/",
 "d": "3D asset management in the cloud, for & by developers",
 "c": [
-34
+46
 ],
 "a": "2023-03-02"
 },
@@ -18574,7 +18579,7 @@
 "u": "https://echocomet.com/",
 "d": "Feed your code context directly to AI",
 "c": [
-34
+37
 ],
 "a": "2025-05-07"
 },
@@ -18611,7 +18616,7 @@
 "u": "https://chromewebstore.google.com/detail/witheden-ai-emoji-comment/kkfobcljflnlpbemjicenfkfnplaggkk",
 "d": "One-click create comments on any webpages with AI",
 "c": [
-34
+37
 ],
 "a": "2024-12-18",
 "r": 1
@@ -18631,7 +18636,7 @@
 "u": "https://www.editeur.ai/",
 "d": "Elevate your writing with artificial intelligence GPT-4",
 "c": [
-34
+37
 ],
 "a": "2023-03-19"
 },
@@ -18659,7 +18664,7 @@
 "u": "https://editor.do/",
 "d": "The all-in-one online IDE, visual builder, and host",
 "c": [
-34
+12
 ],
 "a": "2024-07-22"
 },
@@ -18677,7 +18682,7 @@
 "u": "https://www.educato.ai/",
 "d": "AI tutor prep for 10.000+ university exams",
 "c": [
-34
+37
 ],
 "a": "2025-04-15"
 },
@@ -18865,7 +18870,7 @@
 "u": "https://www.mailmodo.com/ebook/email-design-newbies/",
 "d": "A visual crash-course on email design",
 "c": [
-34
+33
 ],
 "a": "2023-10-13",
 "r": 140475
@@ -18875,7 +18880,7 @@
 "u": "https://www.mailmodo.com/email-design-system/get/",
 "d": "Create on-brand emails with 10X efficiency",
 "c": [
-34
+8
 ],
 "a": "2023-04-20",
 "r": 140475
@@ -18932,7 +18937,7 @@
 "u": "https://velt.dev/recording",
 "d": "Add AI powered Loom-style recording to your product!",
 "c": [
-34
+37
 ],
 "a": "2024-09-16",
 "r": 368359
@@ -19000,7 +19005,7 @@
 "u": "https://embolden.co/",
 "d": "AI writing for ecommerce stores",
 "c": [
-34
+37
 ],
 "a": "2022-12-28"
 },
@@ -19272,7 +19277,7 @@
 "u": "https://www.empty.app/",
 "d": "AI noise-canceling filter for your email",
 "c": [
-34
+37
 ],
 "a": "2023-12-22"
 },
@@ -19367,7 +19372,7 @@
 "u": "https://www.enhancor.ai/",
 "d": "AI-Powered Skin Texture Enhancement Tool",
 "c": [
-34
+37
 ],
 "a": "2025-05-18"
 },
@@ -19655,7 +19660,7 @@
 "u": "https://video.iggy.love/",
 "d": "Lights, camera, event-uation",
 "c": [
-34
+29
 ],
 "a": "2024-11-22"
 },
@@ -19683,7 +19688,7 @@
 "u": "https://everyonedraw.com/",
 "d": "Infinite collaborative pixel art canvas",
 "c": [
-34
+30
 ],
 "a": "2024-08-10"
 },
@@ -19835,7 +19840,7 @@
 "u": "https://exportwiz.com/",
 "d": "Export your Webflow & Framer website to a ZIP in seconds",
 "c": [
-34
+14
 ],
 "a": "2024-10-16"
 },
@@ -19913,7 +19918,7 @@
 "u": "https://www.ezsite.ai/",
 "d": "Build AI apps that ship revenue in seconds",
 "c": [
-34
+37
 ],
 "a": "2025-04-09"
 },
@@ -19922,7 +19927,7 @@
 "u": "https://ezytor.com/",
 "d": "Easy Website Editor for Developer",
 "c": [
-34
+12
 ],
 "a": "2022-11-27"
 },
@@ -20039,7 +20044,7 @@
 "u": "https://www.getfalcon.in/",
 "d": "Your AI Scrum Master",
 "c": [
-34
+37
 ],
 "a": "2024-06-17"
 },
@@ -20097,7 +20102,8 @@
 "u": "https://chatwith.tools/faq-generator",
 "d": "Enter website URL, get a ready AI generated FAQ",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-04-30",
 "r": 491359
@@ -20205,7 +20211,7 @@
 "u": "https://www.faviconextractor.com/",
 "d": "Download Favicon from any website",
 "c": [
-34
+17
 ],
 "a": "2024-08-26"
 },
@@ -20252,7 +20258,7 @@
 "u": "https://favicon.run/",
 "d": "Website favicon fetcher",
 "c": [
-34
+17
 ],
 "a": "2025-05-03"
 },
@@ -20328,7 +20334,7 @@
 "u": "https://superblog.ai/featured-image-creator",
 "d": "Stunning social sharing images for blog posts in seconds",
 "c": [
-34
+17
 ],
 "a": "2023-02-11"
 },
@@ -20409,7 +20415,7 @@
 "u": "https://www.feedbacksync.ai/",
 "d": "Digital library of your customer feedback, analyzed by AI.",
 "c": [
-34
+37
 ],
 "a": "2023-11-04"
 },
@@ -20484,7 +20490,7 @@
 "u": "https://felvin.com/",
 "d": "Wix for generative AI applications",
 "c": [
-34
+37
 ],
 "a": "2022-12-11"
 },
@@ -20493,7 +20499,7 @@
 "u": "https://fenado.ai/",
 "d": "Builds apps & websites in minutes",
 "c": [
-34
+37
 ],
 "a": "2025-01-10"
 },
@@ -20693,7 +20699,7 @@
 "u": "https://www.figma.com/buzz/",
 "d": "Asset production made easy.",
 "c": [
-34
+3
 ],
 "a": "2025-05-18",
 "r": 861
@@ -21033,7 +21039,7 @@
 "u": "https://www.intercom.com/ai-bot",
 "d": "An AI bot powered by GPT-4 and built for customer service",
 "c": [
-34
+37
 ],
 "a": "2023-03-16",
 "r": 1049
@@ -21127,7 +21133,7 @@
 "u": "https://fingertip.com/",
 "d": "More than a website—your ultimate small business toolbox",
 "c": [
-34
+12
 ],
 "a": "2025-01-22"
 },
@@ -21136,7 +21142,7 @@
 "u": "https://finsweet.com/components",
 "d": "Build complex components in Webflow without code",
 "c": [
-34
+14
 ],
 "a": "2024-08-07",
 "r": 59305
@@ -21295,7 +21301,7 @@
 "u": "https://www.fixflow.me/",
 "d": "Webflow templates customized in minutes",
 "c": [
-34
+14
 ],
 "a": "2022-12-15"
 },
@@ -21525,7 +21531,7 @@
 "u": "https://flexiple.com/",
 "d": "Build a dream team of developers and designers",
 "c": [
-34
+31
 ],
 "a": "2023-03-23",
 "r": 311311
@@ -21614,7 +21620,7 @@
 "u": "https://fliz.ai/",
 "d": "Turn any URL into a stunning video with AI",
 "c": [
-34
+37
 ],
 "a": "2024-01-11"
 },
@@ -21707,7 +21713,8 @@
 "u": "https://flowchart.fun/",
 "d": "Text-First Diagramming with AI Magic",
 "c": [
-34
+28,
+37
 ],
 "a": "2024-08-29"
 },
@@ -21725,7 +21732,7 @@
 "u": "https://tryflowdrive.com/",
 "d": "File hosting for webflow in minutes",
 "c": [
-34
+14
 ],
 "a": "2024-08-11",
 "r": 938155
@@ -21830,7 +21837,7 @@
 "u": "https://flowrl.ai/",
 "d": "Realtime UI Personalization, powered by AI",
 "c": [
-34
+37
 ],
 "a": "2023-10-29"
 },
@@ -22716,7 +22723,7 @@
 "u": "https://www.forgefluencer.com/",
 "d": "Bring your AI influencer to life now",
 "c": [
-34
+37
 ],
 "a": "2025-01-26"
 },
@@ -22734,7 +22741,7 @@
 "u": "https://www.producthunt.com/posts/forloop-ai",
 "d": "No-code platform for web scraping & data automation",
 "c": [
-34
+37
 ],
 "a": "2024-05-27",
 "r": 4319
@@ -22831,7 +22838,7 @@
 "u": "https://formless.ai/",
 "d": "AI-driven forms",
 "c": [
-34
+37
 ],
 "a": "2023-10-03"
 },
@@ -22840,7 +22847,7 @@
 "u": "https://www.tryformly.com/",
 "d": "Create multistep forms on Webflow with no-code",
 "c": [
-34
+14
 ],
 "a": "2022-10-12"
 },
@@ -22995,7 +23002,7 @@
 "u": "https://foundersfuel.beehiiv.com/subscribe",
 "d": "Daily motivational newsletter for founders and operators",
 "c": [
-34
+33
 ],
 "a": "2023-01-16",
 "r": 5790
@@ -23033,7 +23040,7 @@
 "u": "https://frame.io/v4",
 "d": "Creative work management, redesigned from the ground up",
 "c": [
-34
+30
 ],
 "a": "2024-04-10",
 "r": 10691
@@ -23129,7 +23136,7 @@
 "u": "https://framerauth.com/",
 "d": "Authentication for Framer websites",
 "c": [
-34
+14
 ],
 "a": "2024-04-17"
 },
@@ -23138,7 +23145,8 @@
 "u": "https://framesxfigma.buninux.com/",
 "d": "UI kit & design handbook for Figma",
 "c": [
-34
+3,
+36
 ],
 "a": "2023-01-24"
 },
@@ -23337,7 +23345,7 @@
 "u": "https://imagekit.io/tools/free-media-hosting/",
 "d": "Securely upload images and videos + Share links instantly",
 "c": [
-34
+17
 ],
 "a": "2025-01-11",
 "r": 14884
@@ -23404,7 +23412,7 @@
 "u": "https://uilearn.com/design-challenges/",
 "d": "Solve real world problems and build you portfolio",
 "c": [
-34
+33
 ],
 "a": "2023-11-17"
 },
@@ -23512,16 +23520,6 @@
 ],
 "a": "",
 "r": 561082
-},
-{
-"n": "free.svg (GitHub repo)",
-"u": "https://github.com/LisaDziuba/Awesome-Design-Tools/blob/master/Media/free.svg",
-"d": "",
-"c": [
-35
-],
-"a": "",
-"r": 30
 },
 {
 "n": "Freebie Supply",
@@ -23671,7 +23669,8 @@
 "u": "https://www.producthunt.com/posts/freepik-ai-video-upscaler",
 "d": "Upscale videos up to 4K in one click",
 "c": [
-34
+37,
+48
 ],
 "a": "2025-03-16",
 "r": 4319
@@ -23691,7 +23690,7 @@
 "u": "https://www.producthunt.com/posts/freepik-video-editor",
 "d": "Fast, easy editing with pro results",
 "c": [
-34
+41
 ],
 "a": "2025-04-12",
 "r": 4319
@@ -23817,7 +23816,7 @@
 "u": "https://www.frontitude.com/",
 "d": "One place for your product copy from design to production",
 "c": [
-34
+32
 ],
 "a": "2022-11-10"
 },
@@ -23939,7 +23938,7 @@
 "u": "https://furypage.com/",
 "d": "Design your unique 3D portfolio",
 "c": [
-34
+12
 ],
 "a": "2024-06-11"
 },
@@ -23948,7 +23947,7 @@
 "u": "https://nimbusweb.me/",
 "d": "Client collaboration platform for professional services",
 "c": [
-34
+30
 ],
 "a": "2023-12-13",
 "r": 44936
@@ -23987,7 +23986,7 @@
 "u": "https://www.futureagi.com/",
 "d": "Automate error detection and ensure high accuracy of your AI",
 "c": [
-34
+37
 ],
 "a": "2024-09-22",
 "r": 410866
@@ -24026,7 +24025,7 @@
 "u": "https://www.fynix.ai/",
 "d": "AI-powered development, from idea to execution",
 "c": [
-34
+37
 ],
 "a": "2025-03-07"
 },
@@ -24112,7 +24111,7 @@
 "u": "https://www.producthunt.com/posts/gamma-2-0",
 "d": "Presentations, websites, and socials created instantly",
 "c": [
-34
+52
 ],
 "a": "2025-04-19",
 "r": 4319
@@ -24131,7 +24130,7 @@
 "u": "https://www.gapflow.io/",
 "d": "Spam filter, autoreply & forwarding for Webflow native Forms",
 "c": [
-34
+14
 ],
 "a": "2025-03-31"
 },
@@ -24150,7 +24149,7 @@
 "u": "https://www.gazel.ai/",
 "d": "Ai that Instantly audits your website’s effectiveness",
 "c": [
-34
+37
 ],
 "a": "2025-07-09"
 },
@@ -24189,7 +24188,7 @@
 "u": "https://blog.google/products/gemini/gemini-2-5-deep-think/",
 "d": "Experience gold-medal AI reasoning",
 "c": [
-34
+37
 ],
 "a": "2025-08-03",
 "r": 1826
@@ -24286,7 +24285,7 @@
 "u": "https://www.generalcollaboration.com/",
 "d": "One inbox for all your work discussions.",
 "c": [
-34
+30
 ],
 "a": "2024-10-08"
 },
@@ -24407,7 +24406,7 @@
 "u": "https://gensmo.com/",
 "d": "Unlock the lifestyle you deserve with AI search",
 "c": [
-34
+37
 ],
 "a": "2024-12-23"
 },
@@ -24416,7 +24415,7 @@
 "u": "https://www.producthunt.com/posts/genspark",
 "d": "Reinvent search, the new AI agent engine",
 "c": [
-34
+37
 ],
 "a": "2024-06-19",
 "r": 4319
@@ -24579,7 +24578,7 @@
 "u": "https://gifcap.dev/",
 "d": "Create animated GIFs from a screen recording",
 "c": [
-34
+15
 ],
 "a": "2023-09-09"
 },
@@ -24741,7 +24740,7 @@
 "u": "https://wannathis.one/products/glass-phone-mockups",
 "d": "Attractive mobile device in stylish scenes",
 "c": [
-34
+11
 ],
 "a": "2023-09-07"
 },
@@ -24827,7 +24826,8 @@
 "u": "https://glimmerai.tech/",
 "d": "AI-powered presentation magic",
 "c": [
-34
+37,
+52
 ],
 "a": "2023-01-28"
 },
@@ -24883,7 +24883,7 @@
 "u": "https://www.glitter.io/",
 "d": "Turn any process into a step-by-step guide",
 "c": [
-34
+37
 ],
 "a": "2024-05-16"
 },
@@ -24901,7 +24901,7 @@
 "u": "https://www.globalseo.ai/",
 "d": "Multilingual SEO with AI",
 "c": [
-34
+37
 ],
 "a": "2024-07-02",
 "r": 971622
@@ -24911,7 +24911,7 @@
 "u": "https://useglobify.com/",
 "d": "Localize your entire iOS app in minutes with AI",
 "c": [
-34
+37
 ],
 "a": "2024-02-07"
 },
@@ -24958,7 +24958,7 @@
 "u": "https://www.customerglu.com/ai",
 "d": "Launch in-app streaks, quizzes and more in 60 secs",
 "c": [
-34
+37
 ],
 "a": "2023-07-29"
 },
@@ -24967,7 +24967,7 @@
 "u": "https://gluestack.io/ui/v1",
 "d": "Universal Themed & Unstyled Components",
 "c": [
-34
+36
 ],
 "a": "2023-10-14"
 },
@@ -25053,7 +25053,7 @@
 "u": "https://www.goatslider.com/",
 "d": "Goat Slider Webflow app",
 "c": [
-34
+14
 ],
 "a": "2024-06-04"
 },
@@ -25149,7 +25149,7 @@
 "u": "https://golex.ai/",
 "d": "Turn Ideas into interactive Demo Websites",
 "c": [
-34
+37
 ],
 "a": "2025-07-27"
 },
@@ -25195,7 +25195,7 @@
 "u": "https://goodlisten.co/",
 "d": "AI-driven audio comprehension for podcasts",
 "c": [
-34
+37
 ],
 "a": "2023-05-24"
 },
@@ -25352,7 +25352,7 @@
 "u": "https://www.designbase.studio/tools/google-fonts-auditor",
 "d": "Find and replace embedded Google fonts for GDPR-compliance",
 "c": [
-34
+14
 ],
 "a": "2022-11-18"
 },
@@ -25379,7 +25379,7 @@
 "u": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
 "d": "Google's new AI model for the agentic era",
 "c": [
-34
+37
 ],
 "a": "2024-12-15",
 "r": 1826
@@ -25459,7 +25459,7 @@
 "u": "https://www.serpdrill.com/tools/google-suggest-generator",
 "d": "Extract thousands of keywords from Google Suggest for FREE.",
 "c": [
-34
+29
 ],
 "a": "2023-10-15"
 },
@@ -25488,7 +25488,7 @@
 "u": "https://deepmind.google/models/veo/",
 "d": "Generate video alongside audio in a single place",
 "c": [
-34
+41
 ],
 "a": "2025-05-31",
 "r": 5303
@@ -25606,7 +25606,7 @@
 "u": "https://chatbotgpt3.bubbleapps.io/version-test",
 "d": "Drag and drop the world's smartest AI on your Bubble website",
 "c": [
-34
+37
 ],
 "a": "2023-01-08",
 "r": 64427
@@ -25616,7 +25616,7 @@
 "u": "https://gptisland.com/",
 "d": "The most beautiful way to chat with your AI",
 "c": [
-34
+37
 ],
 "a": "2025-06-27"
 },
@@ -25653,7 +25653,7 @@
 "u": "https://www.gptrules.com/",
 "d": "Supercharge your AI chats with cursor style rules",
 "c": [
-34
+37
 ],
 "a": "2025-03-25"
 },
@@ -25681,7 +25681,7 @@
 "u": "https://www.producthunt.com/posts/gpt-4o",
 "d": "Reason across audio, vision, and text in real time",
 "c": [
-34
+37
 ],
 "a": "2024-05-16",
 "r": 4319
@@ -25701,7 +25701,7 @@
 "u": "https://gptengineer.app/",
 "d": "Rapid prototyping of web apps using English",
 "c": [
-34
+24
 ],
 "a": "2024-01-06"
 },
@@ -25898,7 +25898,7 @@
 "u": "https://getgram.ai/",
 "d": "Create, curate and distribute tools for AI",
 "c": [
-34
+37
 ],
 "a": "2025-06-22"
 },
@@ -26100,7 +26100,7 @@
 "u": "https://greenscreenai.com/",
 "d": "Change the background of any image with AI",
 "c": [
-34
+37
 ],
 "a": "2023-01-01"
 },
@@ -26279,7 +26279,7 @@
 "u": "https://groweasy.ai/",
 "d": "Generative AI powered all in one Lead generation app",
 "c": [
-34
+37
 ],
 "a": "2023-12-16"
 },
@@ -26308,7 +26308,7 @@
 "u": "https://growthtrack.ai/",
 "d": "Make your website better, faster, higher earning.",
 "c": [
-34
+37
 ],
 "a": "2025-03-03"
 },
@@ -26377,7 +26377,7 @@
 "u": "https://www.guidde.com/",
 "d": "Create video documentation instantly with the magic of AI",
 "c": [
-34
+37
 ],
 "a": "2023-05-01",
 "r": 72832
@@ -26500,7 +26500,7 @@
 "u": "https://hackerpulse.substack.com/",
 "d": "Join 1600 builders, get weekly insights",
 "c": [
-34
+37
 ],
 "a": "2023-08-29",
 "r": 433
@@ -26903,7 +26903,7 @@
 "u": "https://haye.ai/",
 "d": "In-context AI assistant for macOS",
 "c": [
-34
+37
 ],
 "a": "2024-04-03"
 },
@@ -26922,7 +26922,7 @@
 "u": "https://haystackeditor.com/",
 "d": "Review code as a visual story on an infinite canvas",
 "c": [
-34
+14
 ],
 "a": "2025-04-13"
 },
@@ -26941,7 +26941,7 @@
 "u": "https://headai.io/",
 "d": "The world's first AI marketer",
 "c": [
-34
+37
 ],
 "a": "2025-05-23"
 },
@@ -26960,7 +26960,7 @@
 "u": "https://www.headroom.ee/",
 "d": "AI-powered macOS app to prep & publish podcasts seamlessly",
 "c": [
-34
+37
 ],
 "a": "2025-05-07"
 },
@@ -27018,7 +27018,7 @@
 "u": "https://www.hedy.bot/",
 "d": "The closest thing to plugging ChatGPT into your brain",
 "c": [
-34
+37
 ],
 "a": "2024-10-03",
 "r": 887557
@@ -27057,7 +27057,7 @@
 "u": "https://helix.app.fn7.io/admin/oa/UserPersonaModule",
 "d": "Know your ideal customer without doing 100 interviews.",
 "c": [
-34
+29
 ],
 "a": "2024-06-19"
 },
@@ -27076,7 +27076,7 @@
 "u": "https://help.center/",
 "d": "Modern knowledge base with AI search & chat ✨",
 "c": [
-34
+37
 ],
 "a": "2023-06-01",
 "r": 419312
@@ -27086,7 +27086,7 @@
 "u": "https://chat.helpedby.ai/",
 "d": "Revolutionize LLMs chat platform with pay-as-you-go pricing",
 "c": [
-34
+37
 ],
 "a": "2025-04-13"
 },
@@ -27095,7 +27095,7 @@
 "u": "https://helpix.ai/",
 "d": "Automated, intelligent customer service",
 "c": [
-34
+37
 ],
 "a": "2023-10-24"
 },
@@ -27213,7 +27213,8 @@
 "u": "https://www.heropack.me/",
 "d": "🦸‍♂️ Make gaming avatars with AI, inspired by video games.",
 "c": [
-34
+37,
+47
 ],
 "a": "2022-12-22"
 },
@@ -27328,7 +27329,8 @@
 "u": "https://ecosystem.hubspot.com/marketplace/apps/heygen-ai-avatar-3035101",
 "d": "Automate personalized videos at scale",
 "c": [
-34
+41,
+47
 ],
 "a": "2025-04-11",
 "r": 290
@@ -27413,7 +27415,7 @@
 "u": "https://www.highperformr.ai/tools",
 "d": "AI-powered tools that elevate your social presence & tasks",
 "c": [
-34
+37
 ],
 "a": "2023-09-28",
 "r": 545085
@@ -27554,7 +27556,7 @@
 "u": "https://horizon-ui.com/landing-kit/",
 "d": "Landing Library Kit for Tailwind CSS, HTML & Figma",
 "c": [
-34
+36
 ],
 "a": "2023-10-19"
 },
@@ -27668,7 +27670,7 @@
 "u": "https://howtoreplyto.com/",
 "d": "AI-powered replies for every message",
 "c": [
-34
+37
 ],
 "a": "2022-12-11"
 },
@@ -27733,7 +27735,7 @@
 "u": "https://chrome.google.com/webstore/detail/html-to-framer/haijifigpgpndcnbbjooffflaceedhdp",
 "d": "Move your site to Framer, one copy paste at a time",
 "c": [
-34
+14
 ],
 "a": "2023-09-08",
 "r": 1
@@ -28014,7 +28016,7 @@
 "u": "https://humanorai.io/",
 "d": "A Social game: Identify Image is Real Human or AI-Generated",
 "c": [
-34
+37
 ],
 "a": "2023-12-04"
 },
@@ -28061,7 +28063,7 @@
 "u": "https://github.com/Tencent/HunyuanVideo-I2V",
 "d": "High-Res Image-to-Video with LoRA",
 "c": [
-34
+41
 ],
 "a": "2025-03-09",
 "r": 30
@@ -28197,7 +28199,7 @@
 "u": "https://www.hyravision.com/",
 "d": "Immersive AI reading app for Apple Vision Pro",
 "c": [
-34
+37
 ],
 "a": "2024-04-30"
 },
@@ -28229,16 +28231,6 @@
 ],
 "a": "",
 "r": 158817
-},
-{
-"n": "i.imgur.com",
-"u": "https://i.imgur.com/TxglVle.png",
-"d": "jatinkamboj.me",
-"c": [
-4
-],
-"a": "",
-"r": 838
 },
 {
 "n": "iA Presenter",
@@ -28459,7 +28451,7 @@
 "u": "https://iconcreatorai.com/",
 "d": "Create icons using AI",
 "c": [
-34
+37
 ],
 "a": "2023-06-04"
 },
@@ -28855,7 +28847,7 @@
 "u": "https://ideaape.com/",
 "d": "AI market research tool that works",
 "c": [
-34
+37
 ],
 "a": "2024-03-10"
 },
@@ -28913,7 +28905,7 @@
 "u": "https://www.producthunt.com/posts/ideogram-2a",
 "d": "Fastest and most affordable text-to-image model to date",
 "c": [
-34
+40
 ],
 "a": "2025-03-03",
 "r": 4319
@@ -28923,7 +28915,7 @@
 "u": "https://about.ideogram.ai/character",
 "d": "Persistent character model that works with a single image",
 "c": [
-34
+40
 ],
 "a": "2025-08-08",
 "r": 25570
@@ -28990,7 +28982,7 @@
 "u": "https://iki.ai/",
 "d": "LLM-native space for professional knowledge",
 "c": [
-34
+37
 ],
 "a": "2025-03-24"
 },
@@ -29457,7 +29449,7 @@
 "u": "https://www.imerch.ai/",
 "d": "Next-generation one-stop e-commerce platform",
 "c": [
-34
+37
 ],
 "a": "2024-12-15"
 },
@@ -29494,7 +29486,7 @@
 "u": "https://www.img-pt.com/",
 "d": "AI Ads that don't feel AI generated",
 "c": [
-34
+37
 ],
 "a": "2025-08-07"
 },
@@ -29676,7 +29668,7 @@
 "u": "https://inbrackets.ai/",
 "d": "AI answers inline as you type, just use",
 "c": [
-34
+37
 ],
 "a": "2025-06-07"
 },
@@ -29824,7 +29816,7 @@
 "u": "https://www.getindigo.ai/",
 "d": "Your AI sidekick: save prompts and run them in any app",
 "c": [
-34
+37
 ],
 "a": "2024-09-08"
 },
@@ -29892,7 +29884,7 @@
 "u": "https://infography.in/",
 "d": "Turn your blogs into stunning, shareable infographics.",
 "c": [
-34
+51
 ],
 "a": "2024-03-23"
 },
@@ -30216,7 +30208,8 @@
 "u": "https://www.instant3d.ai/",
 "d": "Copilot for generating 3d assets for Blender/Unity",
 "c": [
-34
+37,
+46
 ],
 "a": "2025-01-01"
 },
@@ -30244,7 +30237,7 @@
 "u": "https://intellibar.app/",
 "d": "ChatGPT at your fingertips",
 "c": [
-34
+37
 ],
 "a": "2023-04-14"
 },
@@ -30408,7 +30401,7 @@
 "u": "https://interviewwith.ai/",
 "d": "Use AI to get your dream job",
 "c": [
-34
+37
 ],
 "a": "2024-04-15"
 },
@@ -30417,7 +30410,7 @@
 "u": "https://interviewjam.io/",
 "d": "Leverage AI to streamline and personalize your job search",
 "c": [
-34
+37
 ],
 "a": "2023-03-28"
 },
@@ -30426,7 +30419,7 @@
 "u": "https://intervo.ai/",
 "d": "The open-source platform for conversational AI",
 "c": [
-34
+37
 ],
 "a": "2025-07-14"
 },
@@ -30454,7 +30447,7 @@
 "u": "https://www.captions.ai/blog-post/introducing-mirage-tm-edit",
 "d": "Instantly turn your prompt into a fully-edited talking video",
 "c": [
-34
+41
 ],
 "a": "2025-04-17",
 "r": 89853
@@ -30779,7 +30772,7 @@
 "u": "https://www.iswift.dev/",
 "d": "Create apps in minutes with AI, export straight to Xcode",
 "c": [
-34
+37
 ],
 "a": "2025-04-03"
 },
@@ -30936,15 +30929,6 @@
 "r": 30
 },
 {
-"n": "Jahidul Islam",
-"u": "https://xahidex.com/site-preview.png",
-"d": "XahidEx.com",
-"c": [
-4
-],
-"a": ""
-},
-{
 "n": "jahir.dev",
 "u": "https://jahir.dev/",
 "d": "Github",
@@ -30968,7 +30952,7 @@
 "u": "https://jam.dev/ai",
 "d": "Your AI that writes bug reports + repro steps for you ⚡️",
 "c": [
-34
+37
 ],
 "a": "2025-02-10",
 "r": 20522
@@ -31036,7 +31020,7 @@
 "u": "https://www.withjanus.com/",
 "d": "Simulation Testing for AI Agents",
 "c": [
-34
+37
 ],
 "a": "2025-06-06"
 },
@@ -31276,7 +31260,7 @@
 "u": "https://www.usejina.com/",
 "d": "AI QA Engineer",
 "c": [
-34
+37
 ],
 "a": "2025-06-11"
 },
@@ -31485,7 +31469,7 @@
 "u": "https://www.jotapp.tech/",
 "d": "AI ad copy hub",
 "c": [
-34
+37
 ],
 "a": "2022-11-13"
 },
@@ -31504,7 +31488,7 @@
 "u": "https://www.jotform.com/products/boards/",
 "d": "Generate kanban tasks from AI agent conversations and more",
 "c": [
-34
+37
 ],
 "a": "2025-03-26",
 "r": 693
@@ -31514,7 +31498,7 @@
 "u": "https://www.jotform.com/canva-forms/",
 "d": "Create Powerful Forms for Canva",
 "c": [
-34
+14
 ],
 "a": "2025-01-29",
 "r": 693
@@ -31771,7 +31755,7 @@
 "u": "https://justgptit.com/",
 "d": "Show others obnoxiously how to use ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2024-12-15"
 },
@@ -31818,7 +31802,7 @@
 "u": "https://justmark.1object.ai/en",
 "d": "Zero-Burden:One-Click Save,Auto-Categorize,Semantic Search",
 "c": [
-34
+37
 ],
 "a": "2024-02-25"
 },
@@ -31886,7 +31870,7 @@
 "u": "https://trykai.app/",
 "d": "Add ChatGPT to your iPhone's Keyboard",
 "c": [
-34
+37
 ],
 "a": "2023-05-28"
 },
@@ -31904,7 +31888,7 @@
 "u": "https://www.kanba.co/",
 "d": "Open-source project management tool for modern teams",
 "c": [
-34
+20
 ],
 "a": "2025-07-25"
 },
@@ -32181,7 +32165,7 @@
 "u": "https://keycon.space/",
 "d": "Transform your ideas into beautiful icons",
 "c": [
-34
+5
 ],
 "a": "2025-06-19"
 },
@@ -32190,7 +32174,7 @@
 "u": "https://edgidesign.com/portfolio/keyflow-for-photoshop/",
 "d": "Custom Adobe Photoshop shortcuts, no matter the keyboard",
 "c": [
-34
+14
 ],
 "a": "2025-06-25"
 },
@@ -32324,7 +32308,7 @@
 "u": "https://kive.ai/features/studios",
 "d": "Visual AI studio with remixable presets",
 "c": [
-34
+37
 ],
 "a": "2025-04-10",
 "r": 196792
@@ -32344,7 +32328,7 @@
 "u": "https://www.producthunt.com/posts/klart-ai",
 "d": "AI assistant for everyone in your organization",
 "c": [
-34
+37
 ],
 "a": "2024-01-14",
 "r": 4319
@@ -32363,7 +32347,7 @@
 "u": "https://www.klero.ai/",
 "d": "AI assistants & docs for startup teams & founders",
 "c": [
-34
+37
 ],
 "a": "2025-06-19"
 },
@@ -32394,7 +32378,8 @@
 "u": "https://klingai.com/global/",
 "d": "Next-level AI video & image generation + editing",
 "c": [
-34
+37,
+40
 ],
 "a": "2025-04-19",
 "r": 6895
@@ -32404,7 +32389,7 @@
 "u": "https://www.klipml.com/",
 "d": "Create and edit viral shorts with AI agents",
 "c": [
-34
+37
 ],
 "a": "2025-01-26"
 },
@@ -32413,7 +32398,7 @@
 "u": "https://getklippy.com/",
 "d": "Screenshot to beautiful design in seconds",
 "c": [
-34
+14
 ],
 "a": "2025-02-09"
 },
@@ -32449,7 +32434,7 @@
 "u": "https://www.intercom.com/support-for-leaders",
 "d": "AI reporting, insights, automation, and robust integrations",
 "c": [
-34
+37
 ],
 "a": "2024-06-28",
 "r": 1049
@@ -32562,7 +32547,7 @@
 "u": "https://kompad.hudy9x.com/",
 "d": "An open-source note-taking app for tech guys",
 "c": [
-34
+20
 ],
 "a": "2024-10-22"
 },
@@ -32571,7 +32556,7 @@
 "u": "https://kompas.ai/dashboard/",
 "d": "An alternative to ChatGPT’s deep research",
 "c": [
-34
+37
 ],
 "a": "2025-02-08"
 },
@@ -32755,7 +32740,7 @@
 "u": "https://www.kuizu.studio/",
 "d": "AI for couples",
 "c": [
-34
+37
 ],
 "a": "2024-01-30"
 },
@@ -32803,7 +32788,7 @@
 "u": "https://www.kyotoui.com/",
 "d": "Aesthetic landing page kit to improve conversion rates",
 "c": [
-34
+42
 ],
 "a": "2022-10-30"
 },
@@ -32871,7 +32856,7 @@
 "u": "https://lanceboard.com/",
 "d": "The freelance platform of AI era-We get your todo list done.",
 "c": [
-34
+37
 ],
 "a": "2025-03-09"
 },
@@ -32994,7 +32979,7 @@
 "u": "https://www.langflow.org/desktop",
 "d": "Build AI-powered Agents -- in Minutes",
 "c": [
-34
+37
 ],
 "a": "2025-04-04",
 "r": 202526
@@ -33071,7 +33056,7 @@
 "u": "https://www.lasso.ai/",
 "d": "Find the revenue you’re missing, with AI",
 "c": [
-34
+37
 ],
 "a": "2024-11-02"
 },
@@ -33242,7 +33227,7 @@
 "u": "https://layers.to/explore",
 "d": "A home for designers",
 "c": [
-34
+33
 ],
 "a": "2024-02-27",
 "r": 685051
@@ -33281,7 +33266,7 @@
 "u": "https://layouts.dev/",
 "d": "A notebook for building interfaces with Tailwind & shadcn/UI",
 "c": [
-34
+36
 ],
 "a": "2024-10-11"
 },
@@ -33512,7 +33497,7 @@
 "u": "https://lemni.com/",
 "d": "Set up custom AI agents in minutes",
 "c": [
-34
+37
 ],
 "a": "2025-02-28"
 },
@@ -33521,7 +33506,7 @@
 "u": "https://www.lemonfox.ai/",
 "d": "The Fast, Easy and Cheap OpenAI Alternative",
 "c": [
-34
+37
 ],
 "a": "2023-11-03"
 },
@@ -33540,7 +33525,7 @@
 "u": "https://www.askleo.io/",
 "d": "AI phone assistants",
 "c": [
-34
+37
 ],
 "a": "2024-07-11"
 },
@@ -33609,7 +33594,7 @@
 "u": "https://letsask.ai/",
 "d": "ChatGPT with your data on your website, Discord & more",
 "c": [
-34
+37
 ],
 "a": "2023-04-25"
 },
@@ -33638,7 +33623,7 @@
 "u": "https://www.letterloop.co/",
 "d": "Private group newsletters for friends, families & teams",
 "c": [
-34
+33
 ],
 "a": "2022-10-25"
 },
@@ -33724,7 +33709,7 @@
 "u": "https://lexilexi.ai/",
 "d": "Create, Launch and Optimize Meta Ads with AI",
 "c": [
-34
+37
 ],
 "a": "2025-07-20"
 },
@@ -33937,7 +33922,7 @@
 "u": "https://www.lightningux.design/",
 "d": "Professional UX design services as a monthly subscription",
 "c": [
-34
+14
 ],
 "a": "2023-07-02"
 },
@@ -34175,7 +34160,7 @@
 "u": "https://linkz.ai/",
 "d": "Keep visitors on your website & blog with live link previews",
 "c": [
-34
+37
 ],
 "a": "2023-01-26"
 },
@@ -34184,7 +34169,7 @@
 "u": "https://www.linnk.ai/",
 "d": "Simplified, Efficient, and Insightful Reading with AI",
 "c": [
-34
+37
 ],
 "a": "2023-12-21",
 "r": 348859
@@ -34213,7 +34198,7 @@
 "u": "https://www.liquify.pro/",
 "d": "Create Shopify 2.0 themes with Webflow and Github",
 "c": [
-34
+14
 ],
 "a": "2025-01-15"
 },
@@ -34222,7 +34207,7 @@
 "u": "https://listenlabs.ai/",
 "d": "AI interviews reveal what people want",
 "c": [
-34
+37
 ],
 "a": "2025-05-06",
 "r": 271271
@@ -34328,7 +34313,7 @@
 "u": "https://liveblocks.io/document/yjs",
 "d": "Build collaborative Notion-like text editors in minutes",
 "c": [
-34
+30
 ],
 "a": "2023-09-07",
 "r": 60674
@@ -34366,7 +34351,7 @@
 "u": "https://img.coframe.ai/",
 "d": "Optimize your images with generative A/B testing",
 "c": [
-34
+40
 ],
 "a": "2024-03-31"
 },
@@ -34415,7 +34400,7 @@
 "u": "https://wakatime.io/",
 "d": "Detecting AI generated comments",
 "c": [
-34
+37
 ],
 "a": "2024-09-09"
 },
@@ -34424,7 +34409,7 @@
 "u": "https://llmseoeeat.com/",
 "d": "Free SEO Check for Google's E-E-A-T Content Guidelines",
 "c": [
-34
+37
 ],
 "a": "2025-07-21"
 },
@@ -34433,7 +34418,7 @@
 "u": "https://llmseoreport.com/",
 "d": "Check your brand's visibility on ChatGPT and Google Gemini",
 "c": [
-34
+37
 ],
 "a": "2025-06-16"
 },
@@ -34453,7 +34438,7 @@
 "u": "https://content.akool.com/beyond",
 "d": "Turn any ideas into visuals at studio quality",
 "c": [
-34
+29
 ],
 "a": "2023-11-20",
 "r": 73028
@@ -34538,7 +34523,7 @@
 "u": "https://local-operator.com/",
 "d": "An integrated team of proactive AI agents on your device",
 "c": [
-34
+37
 ],
 "a": "2025-05-18"
 },
@@ -34642,7 +34627,7 @@
 "u": "https://lofilab.me/",
 "d": "Stay focused with immersive sounds and visuals",
 "c": [
-34
+27
 ],
 "a": "2025-05-14"
 },
@@ -34792,7 +34777,7 @@
 "u": "https://logolivery.com/",
 "d": "Taking care of the logo while you take care of the product",
 "c": [
-34
+22
 ],
 "a": "2022-11-08"
 },
@@ -34973,7 +34958,7 @@
 "u": "https://www.loopple.com/ai-blog-builder",
 "d": "Create & publish Blog sites in 30 seconds with AI",
 "c": [
-34
+37
 ],
 "a": "2025-06-27"
 },
@@ -35231,7 +35216,7 @@
 "u": "https://framerit.com/products/luma",
 "d": "The Ultimate Membership Template for Framer.",
 "c": [
-34
+36
 ],
 "a": "2024-04-01"
 },
@@ -35299,7 +35284,8 @@
 "u": "https://www.lumora.run/",
 "d": "Your tool to collaborate, enhance, and create with AI",
 "c": [
-34
+30,
+37
 ],
 "a": "2024-09-03"
 },
@@ -35317,7 +35303,7 @@
 "u": "https://luna-park.app/challenge",
 "d": "Learn visual scripting to level up your no-code skills",
 "c": [
-34
+33
 ],
 "a": "2023-07-04"
 },
@@ -35326,7 +35312,7 @@
 "u": "https://lunabot.ai/",
 "d": "ChatGPT assistant on any webpages",
 "c": [
-34
+37
 ],
 "a": "2023-03-25"
 },
@@ -35335,7 +35321,7 @@
 "u": "https://lunacal.ai/",
 "d": "Turn your calendar link into a landing page that converts",
 "c": [
-34
+42
 ],
 "a": "2025-07-15"
 },
@@ -35355,7 +35341,8 @@
 "u": "https://www.lune.dev/",
 "d": "More accurate code generation directly in your IDE",
 "c": [
-34
+37,
+53
 ],
 "a": "2024-11-27"
 },
@@ -35403,7 +35390,7 @@
 "u": "https://www.lyzr.ai/",
 "d": "Design, build, and deploy AI agents effortlessly",
 "c": [
-34
+37
 ],
 "a": "2025-02-07",
 "r": 279684
@@ -35459,7 +35446,7 @@
 "u": "https://macaify.com/",
 "d": "Access ChatGPT quickly using keyboard shortcuts in any app.",
 "c": [
-34
+37
 ],
 "a": "2024-03-26"
 },
@@ -35632,7 +35619,7 @@
 "u": "https://riverside.fm/magic-clips",
 "d": "1-click & AI turns your recordings into perfect social clips",
 "c": [
-34
+37
 ],
 "a": "2023-07-27",
 "r": 28725
@@ -35767,7 +35754,7 @@
 "u": "https://www.magicform.ai/",
 "d": "Replacing Intercom with ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-01-20"
 },
@@ -35983,7 +35970,7 @@
 "u": "https://www.makelog.com/gpt3",
 "d": "Autogenerate your changelog with GPT-3",
 "c": [
-34
+37
 ],
 "a": "2023-01-29"
 },
@@ -36191,7 +36178,7 @@
 "u": "https://mapify.so/",
 "d": "Transform anything into mind maps by AI",
 "c": [
-34
+37
 ],
 "a": "2024-06-16",
 "r": 111239
@@ -36229,7 +36216,7 @@
 "u": "https://app.marbleflows.com/product-hunt",
 "d": "AI-generated forms to convert more leads and onboard users",
 "c": [
-34
+37
 ],
 "a": "2022-12-23"
 },
@@ -36276,7 +36263,7 @@
 "u": "https://readpo.com/en/poster",
 "d": "Convert markdown to a social media-friendly poster image",
 "c": [
-34
+14
 ],
 "a": "2024-11-10"
 },
@@ -36340,7 +36327,7 @@
 "u": "https://www.marqueekit.com/",
 "d": "Image Marquees With Ease",
 "c": [
-34
+36
 ],
 "a": "2024-11-21"
 },
@@ -36681,7 +36668,7 @@
 "u": "https://mattebox.com/",
 "d": "Make your photos & videos look amazing—without AI",
 "c": [
-34
+37
 ],
 "a": "2024-12-15"
 },
@@ -36905,7 +36892,7 @@
 "u": "https://meetforslack.com/",
 "d": "Quick-start Google Meet without leaving Slack, powered by AI",
 "c": [
-34
+37
 ],
 "a": "2023-07-11"
 },
@@ -36972,7 +36959,7 @@
 "u": "https://www.meilisearch.com/launch-week",
 "d": "Boost relevance and UX with fast hybrid and semantic search",
 "c": [
-34
+37
 ],
 "a": "2025-03-26",
 "r": 97901
@@ -37030,7 +37017,7 @@
 "u": "https://www.memberstack.com/",
 "d": "Make SaaS products + membership sites in Webflow and beyond",
 "c": [
-34
+14
 ],
 "a": "2023-07-21",
 "r": 54597
@@ -37060,7 +37047,8 @@
 "u": "https://memories.ai/",
 "d": "ChatGPT for your video library, with unlimited video context",
 "c": [
-34
+1,
+37
 ],
 "a": "2025-07-26",
 "r": 985622
@@ -37134,7 +37122,7 @@
 "u": "https://play.google.com/store/apps/details?id=app.mentor.ai&hl=en&gl=US",
 "d": "Unlock growth potential with AI mentors",
 "c": [
-34
+37
 ],
 "a": "2023-10-13",
 "r": 1
@@ -37251,7 +37239,7 @@
 "u": "https://www.mermaidchart.com/landing",
 "d": "Drag & Drop your Nodes with Mermaid's new Whiteboard!",
 "c": [
-34
+30
 ],
 "a": "2024-12-19",
 "r": 349304
@@ -37335,7 +37323,7 @@
 "u": "https://meshifai.com/",
 "d": "Text-To-3D Generation Platform For Developers",
 "c": [
-34
+46
 ],
 "a": "2025-03-29"
 },
@@ -37735,7 +37723,7 @@
 "u": "https://www.producthunt.com/posts/milestone-content-studio",
 "d": "AI-Powered Automation Platform for Marketing Teams",
 "c": [
-34
+37
 ],
 "a": "2025-01-20",
 "r": 4319
@@ -37808,7 +37796,8 @@
 "u": "https://everlearns.com/mindmap-generator",
 "d": "Free AI Mindmap Generator",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-06-09"
 },
@@ -37827,7 +37816,7 @@
 "u": "https://mindone.ai/",
 "d": "Advanced UI for AI",
 "c": [
-34
+37
 ],
 "a": "2023-12-14"
 },
@@ -37836,7 +37825,7 @@
 "u": "https://mindos.com/",
 "d": "Create autonomous AI agents for your professional tasks",
 "c": [
-34
+37
 ],
 "a": "2023-07-05"
 },
@@ -37855,7 +37844,7 @@
 "u": "https://mindpal.space/",
 "d": "Build any internal AI tool in 5 minutes",
 "c": [
-34
+37
 ],
 "a": "2024-07-08"
 },
@@ -37882,7 +37871,7 @@
 "u": "https://minform.io/",
 "d": "Build forms, AI tools and calculators",
 "c": [
-34
+37
 ],
 "a": "2025-05-01"
 },
@@ -38056,7 +38045,7 @@
 "u": "https://miro.com/ai/",
 "d": "You and your team, supercharged",
 "c": [
-34
+37
 ],
 "a": "2023-03-11",
 "r": 2475
@@ -38066,7 +38055,7 @@
 "u": "https://miro.com/app/board/uXjVMnWExbM=/?playRecording=06f5dfab-ea0c-42a0-90d7-b102f43425f6",
 "d": "Record interactive video walkthroughs of your Miro board",
 "c": [
-34
+30
 ],
 "a": "2023-09-17",
 "r": 2475
@@ -38104,7 +38093,7 @@
 "u": "https://t.me/MishkaAI_bot",
 "d": "Telegram AI chatbot with internet access and more.",
 "c": [
-34
+37
 ],
 "a": "2024-01-15",
 "r": 100
@@ -38406,7 +38395,7 @@
 "u": "https://mockin.work/",
 "d": "Job Interview Simulator for UX/UI & Product Designers",
 "c": [
-34
+18
 ],
 "a": "2025-07-16"
 },
@@ -38587,7 +38576,7 @@
 "u": "https://apps.apple.com/tr/app/modelify/id6740539347?l=en&at=1000l6eA",
 "d": "Transform 2D photos into stunning 3D models instantly.",
 "c": [
-34
+46
 ],
 "a": "2025-04-22",
 "r": 9
@@ -38799,7 +38788,7 @@
 "u": "https://www.alva.solutions/moneo-ai",
 "d": "Quickly access settings, chat with AI, split screens + more",
 "c": [
-34
+37
 ],
 "a": "2024-10-29"
 },
@@ -38819,7 +38808,7 @@
 "u": "https://monica.im/code",
 "d": "Stay in your IDE and code alongside GPT-4o + Claude 3.5",
 "c": [
-34
+37
 ],
 "a": "2024-11-03",
 "r": 14899
@@ -38896,7 +38885,7 @@
 "u": "https://www.moodboardcreator.dev/",
 "d": "AI-powered tool to kick-off branding projects",
 "c": [
-34
+37
 ],
 "a": "2024-01-04"
 },
@@ -39372,7 +39361,7 @@
 "u": "https://mukh.one/",
 "d": "Automate work with AI Agents",
 "c": [
-34
+37
 ],
 "a": "2025-05-16"
 },
@@ -39845,7 +39834,7 @@
 "u": "https://www.getnative.ai/",
 "d": "One AI interface for all your business apps.",
 "c": [
-34
+37
 ],
 "a": "2024-05-23"
 },
@@ -39956,7 +39945,7 @@
 "u": "https://needle-ai.com/",
 "d": "Enable AI-search across all your data in seconds",
 "c": [
-34
+37
 ],
 "a": "2025-01-21"
 },
@@ -40002,7 +39991,7 @@
 "u": "https://nelly.is/",
 "d": "Create your own team of AI agents",
 "c": [
-34
+37
 ],
 "a": "2025-05-10"
 },
@@ -40153,7 +40142,7 @@
 "u": "https://neural.cam/",
 "d": "AI auto-editing camera. Auto-remove people from photos",
 "c": [
-34
+37
 ],
 "a": "2023-07-07"
 },
@@ -40182,7 +40171,7 @@
 "u": "https://icons8.com/app/macos",
 "d": "Curated graphics, image organizer, and AI tools in one app",
 "c": [
-34
+37
 ],
 "a": "2022-11-11",
 "r": 5720
@@ -40202,7 +40191,7 @@
 "u": "https://www.creatosaurus.io/apps/muse/templates/cards/new-year",
 "d": "Unique new year card templates to unleash a fresh start",
 "c": [
-34
+36
 ],
 "a": "2022-12-31"
 },
@@ -40279,7 +40268,7 @@
 "u": "https://nextui.org/",
 "d": "Beautiful, fast and modern React and TailwindCSS UI library",
 "c": [
-34
+36
 ],
 "a": "2023-08-02"
 },
@@ -40490,7 +40479,7 @@
 "u": "https://www.nocodemapapp.com/",
 "d": "An AI-enhanced map builder for any industry",
 "c": [
-34
+37
 ],
 "a": "2025-05-31"
 },
@@ -40527,7 +40516,7 @@
 "u": "https://tavrn.art/",
 "d": "ChatGPT with your Google Drive and Notion documents",
 "c": [
-34
+37
 ],
 "a": "2023-08-24"
 },
@@ -40554,7 +40543,7 @@
 "u": "https://www.nocodecms.co/",
 "d": "Manage Webflow CMS on an Airtable like UI, for free",
 "c": [
-34
+14
 ],
 "a": "2023-06-10"
 },
@@ -40572,7 +40561,7 @@
 "u": "https://newsletter.nocodedevs.com/",
 "d": "Your gateway to the no code space",
 "c": [
-34
+33
 ],
 "a": "2023-08-20"
 },
@@ -40620,7 +40609,7 @@
 "u": "https://go.nodeflowai.com/",
 "d": "Connect YouTube, Instagram, TikTok, PDFs to ChatGPT & Claude",
 "c": [
-34
+37
 ],
 "a": "2025-03-27"
 },
@@ -40732,7 +40721,7 @@
 "u": "https://www.noodle4.com/",
 "d": "Review UGC & influencer content up to 70% quicker with AI",
 "c": [
-34
+37
 ],
 "a": "2024-05-02"
 },
@@ -40798,7 +40787,7 @@
 "u": "https://neotoday.ai/",
 "d": "Your First Safe AI-Native Browser",
 "c": [
-34
+37
 ],
 "a": "2025-07-26"
 },
@@ -40911,7 +40900,7 @@
 "u": "https://www.noteey.com/",
 "d": "The all-in-one infinite canvas app for thinking and creation",
 "c": [
-34
+14
 ],
 "a": "2024-09-01"
 },
@@ -40920,7 +40909,8 @@
 "u": "https://www.notega.co/",
 "d": "The ultimate AI content generator",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-01-19"
 },
@@ -41454,7 +41444,7 @@
 "u": "https://research.nvidia.com/labs/dir/edify-3d/",
 "d": "Scalable High-Quality 3D Asset Generation",
 "c": [
-34
+46
 ],
 "a": "2024-11-26",
 "r": 344
@@ -41581,7 +41571,8 @@
 "u": "https://www.octiai.com/",
 "d": "AI prompt generator",
 "c": [
-34
+29,
+37
 ],
 "a": "2023-10-21"
 },
@@ -41609,7 +41600,7 @@
 "u": "https://octopus.do/sitemap/generator",
 "d": "Create a sitemap from any website in 30 sec!",
 "c": [
-34
+28
 ],
 "a": "2025-02-20",
 "r": 383319
@@ -41649,7 +41640,7 @@
 "u": "https://odyssey.world/",
 "d": "AI video you can both watch and interact with in real-time",
 "c": [
-34
+37
 ],
 "a": "2025-06-02"
 },
@@ -41732,7 +41723,7 @@
 "u": "https://oghunt.com/",
 "d": "Discover real products, no AI slop",
 "c": [
-34
+37
 ],
 "a": "2025-06-17"
 },
@@ -41872,7 +41863,7 @@
 "u": "https://olvy.co/",
 "d": "Analyze user feedback 10x faster with Olvy AI",
 "c": [
-34
+37
 ],
 "a": "2023-06-20",
 "r": 453697
@@ -41882,7 +41873,7 @@
 "u": "https://olvy.co/changelogs",
 "d": "Write your changelog 10X faster with ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-03-08",
 "r": 453697
@@ -41892,7 +41883,7 @@
 "u": "https://www.producthunt.com/posts/omi-ai",
 "d": "Open-source AI companion app that works with any device",
 "c": [
-34
+37
 ],
 "a": "2024-08-30",
 "r": 4319
@@ -41912,7 +41903,7 @@
 "u": "https://personas.omi.me/",
 "d": "Connect 100+ tools to ChatGPT and make it 5x more personal",
 "c": [
-34
+37
 ],
 "a": "2025-05-03",
 "r": 213460
@@ -41922,7 +41913,7 @@
 "u": "https://omlet.dev/",
 "d": "Component analytics for developers and design system teams",
 "c": [
-34
+8
 ],
 "a": "2023-03-11"
 },
@@ -42026,7 +42017,7 @@
 "u": "https://ro.am/",
 "d": "AI office assistant that can handle meetings and your office",
 "c": [
-34
+37
 ],
 "a": "2025-07-02",
 "r": 132535
@@ -42187,7 +42178,7 @@
 "u": "https://www.onlycheat.com/",
 "d": "AI desktop assistant, it's silent, invisible and intelligent",
 "c": [
-34
+37
 ],
 "a": "2025-08-01"
 },
@@ -42216,7 +42207,7 @@
 "u": "https://www.zipy.ai/for-mobile",
 "d": "Debug Flutter & React Native apps with AI & Session Replays",
 "c": [
-34
+37
 ],
 "a": "2024-12-05",
 "r": 446284
@@ -42303,7 +42294,7 @@
 "u": "https://openpaper.ai/",
 "d": "AI-native workbench for understanding papers",
 "c": [
-34
+37
 ],
 "a": "2025-06-02"
 },
@@ -42350,7 +42341,8 @@
 "u": "https://www.producthunt.com/posts/openai-4o-image-generation",
 "d": "OpenAI most advanced image generator yet",
 "c": [
-34
+29,
+40
 ],
 "a": "2025-04-06",
 "r": 4319
@@ -42381,7 +42373,7 @@
 "u": "https://www.spreadsheet.com/integrations/openai",
 "d": "The power of ChatGPT in spreadsheets",
 "c": [
-34
+37
 ],
 "a": "2023-02-06"
 },
@@ -42497,7 +42489,7 @@
 "u": "https://www.openjobs-ai.com/",
 "d": "Let your dream job find you",
 "c": [
-34
+37
 ],
 "a": "2025-03-17"
 },
@@ -42516,7 +42508,7 @@
 "u": "https://openmemory.app/",
 "d": "Sync memory across AI's so they pick up where you left off.",
 "c": [
-34
+37
 ],
 "a": "2025-07-23"
 },
@@ -42601,7 +42593,7 @@
 "u": "https://opentaskai.com/",
 "d": "A marketplace that connects AI freelancers and business need",
 "c": [
-34
+37
 ],
 "a": "2024-01-05"
 },
@@ -42759,7 +42751,7 @@
 "u": "https://orango.ai/",
 "d": "Increase user activation with an AI Agent in your product",
 "c": [
-34
+37
 ],
 "a": "2025-03-12"
 },
@@ -42768,7 +42760,7 @@
 "u": "https://www.orate.dev/",
 "d": "The AI toolkit for speech",
 "c": [
-34
+37
 ],
 "a": "2025-02-02"
 },
@@ -42777,7 +42769,8 @@
 "u": "https://niftypm.com/",
 "d": "The only project management hub you’ll ever need.",
 "c": [
-34
+20,
+37
 ],
 "a": "2024-11-07",
 "r": 171928
@@ -42846,7 +42839,7 @@
 "u": "https://www.ordinarypeopleprompts.com/",
 "d": "Never be at a loss for words in front of ChatGPT again",
 "c": [
-34
+37
 ],
 "a": "2023-01-16"
 },
@@ -42998,7 +42991,7 @@
 "u": "https://www.our.space/",
 "d": "The collaborative team design canvas",
 "c": [
-34
+30
 ],
 "a": "2022-11-09"
 },
@@ -43016,7 +43009,7 @@
 "u": "https://outlign.co/",
 "d": "Process-driven project management for agencies & clients",
 "c": [
-34
+20
 ],
 "a": "2022-11-27"
 },
@@ -43100,7 +43093,7 @@
 "u": "https://crisp.chat/en/v4/",
 "d": "The new AI-powered site search experience",
 "c": [
-34
+37
 ],
 "a": "2024-11-12",
 "r": 6815
@@ -43368,7 +43361,7 @@
 "u": "https://pagetest.ai/",
 "d": "Smarter website content testing with AI",
 "c": [
-34
+37
 ],
 "a": "2025-04-25"
 },
@@ -43529,7 +43522,7 @@
 "u": "https://www.pally.com/",
 "d": "All your connections, across all your socials.",
 "c": [
-34
+37
 ],
 "a": "2025-06-26",
 "r": 717065
@@ -43539,7 +43532,7 @@
 "u": "https://blog.google/technology/ai/ai-developers-google-cloud-workspace/",
 "d": "A new AI API from Google",
 "c": [
-34
+37
 ],
 "a": "2023-03-16",
 "r": 1826
@@ -44078,7 +44071,7 @@
 "u": "https://peek.money/",
 "d": "AI personal finance coach that guides you through decisions",
 "c": [
-34
+37
 ],
 "a": "2025-04-24"
 },
@@ -44212,7 +44205,7 @@
 "u": "https://perigon.io/",
 "d": "AI-powered insights, instantly.",
 "c": [
-34
+37
 ],
 "a": "2025-03-08"
 },
@@ -44252,7 +44245,7 @@
 "u": "https://personalfoliokit.framer.website/",
 "d": "Perfect Your Presentation in Minutes",
 "c": [
-34
+52
 ],
 "a": "2023-05-28",
 "r": 15455
@@ -44262,7 +44255,7 @@
 "u": "https://www.personaliz.io/",
 "d": "2x your reply rate with fully personalized AI emails",
 "c": [
-34
+37
 ],
 "a": "2023-06-19"
 },
@@ -44489,7 +44482,7 @@
 "u": "https://www.topazlabs.com/topaz-photo-ai",
 "d": "Studio-level focus, detail, and clarity anywhere you shoot",
 "c": [
-34
+37
 ],
 "a": "2025-05-11",
 "r": 26109
@@ -44655,7 +44648,7 @@
 "u": "https://www.pickaxeproject.com/",
 "d": "Embed AI anywhere",
 "c": [
-34
+37
 ],
 "a": "2023-08-23",
 "r": 979099
@@ -45045,7 +45038,7 @@
 "u": "https://pinmy.co/",
 "d": "Annotate & collaborate on videos, images & PDFs with voice",
 "c": [
-34
+30
 ],
 "a": "2024-09-24"
 },
@@ -45102,7 +45095,7 @@
 "u": "https://pipl.ai/",
 "d": "AI-powered cold email automation without breaking the bank",
 "c": [
-34
+37
 ],
 "a": "2024-01-09",
 "r": 607952
@@ -45112,7 +45105,7 @@
 "u": "https://pippit.capcut.com/",
 "d": "Your smart video creator for marketing success",
 "c": [
-34
+37
 ],
 "a": "2025-04-11",
 "r": 528
@@ -45162,7 +45155,9 @@
 "u": "https://pitchbob.io/",
 "d": "AI pitch deck generator & Startup Co-pilot",
 "c": [
-34
+29,
+37,
+52
 ],
 "a": "2024-03-14"
 },
@@ -45171,7 +45166,7 @@
 "u": "https://mindpal.space/workflow/pitch-deck-generator-9f13807b",
 "d": "Generate a winning pitch deck in a minute",
 "c": [
-34
+52
 ],
 "a": "2024-05-26"
 },
@@ -45267,7 +45262,7 @@
 "u": "https://www.pixelbin.io/",
 "d": "Unleash the full potential of your digital assets",
 "c": [
-34
+17
 ],
 "a": "2022-12-02",
 "r": 66652
@@ -45297,7 +45292,7 @@
 "u": "https://pixelease.net/",
 "d": "Designs, without the hassle",
 "c": [
-34
+14
 ],
 "a": "2023-07-08"
 },
@@ -45650,7 +45645,7 @@
 "u": "https://marketplace.atlassian.com/apps/1221297/jira-roadmap-capacity-calendar-time-tracking-timesheets?hosting=cloud&tab=overview",
 "d": "Roadmap, Capacity, Calendar, Time Tracking & Reports",
 "c": [
-34
+20
 ],
 "a": "2024-11-29",
 "r": 547
@@ -45680,7 +45675,7 @@
 "u": "https://www.playbook.com/ai/",
 "d": "Creative storage for AI art - organize prompts/iterations",
 "c": [
-34
+37
 ],
 "a": "2023-06-17",
 "r": 138619
@@ -45700,7 +45695,7 @@
 "u": "https://www.playbook.com/gpt",
 "d": "Search your images and videos with GPT",
 "c": [
-34
+37
 ],
 "a": "2024-05-04",
 "r": 138619
@@ -45740,7 +45735,7 @@
 "u": "https://player.style/",
 "d": "Video & audio player themes for every web player & framework",
 "c": [
-34
+36
 ],
 "a": "2024-10-08"
 },
@@ -45759,7 +45754,7 @@
 "u": "https://playgroundai.com/",
 "d": "Stable diffusion level generation with 1000 free pics a day",
 "c": [
-34
+37
 ],
 "a": "2023-01-01",
 "r": 53815
@@ -45864,7 +45859,8 @@
 "u": "https://www.plusdocs.com/use-cases/weekly-google-analytics-report",
 "d": "AI-powered presentations with your Google Analytics data",
 "c": [
-34
+37,
+52
 ],
 "a": "2023-12-04",
 "r": 266766
@@ -45949,7 +45945,8 @@
 "u": "https://app.pocus.com/strategy-demo",
 "d": "Custom sales strategies for your target accounts in seconds",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-09-27"
 },
@@ -46024,7 +46021,7 @@
 "u": "https://podsqueeze.com/",
 "d": "Re-purpose your podcast content using AI",
 "c": [
-34
+37
 ],
 "a": "2023-03-31",
 "r": 932235
@@ -46034,7 +46031,7 @@
 "u": "https://podwise.ai/",
 "d": "Unleash the power of podcasts",
 "c": [
-34
+37
 ],
 "a": "2024-03-22",
 "r": 116999
@@ -46053,7 +46050,7 @@
 "u": "https://www.getpointer.ai/",
 "d": "AI editing co-pilot for Google Docs",
 "c": [
-34
+37
 ],
 "a": "2024-12-06"
 },
@@ -46121,7 +46118,7 @@
 "u": "https://poly.cam/",
 "d": "Share your 3D scans and collaborate with anyone, everywhere",
 "c": [
-34
+30
 ],
 "a": "2023-01-13",
 "r": 155297
@@ -46238,7 +46235,7 @@
 "u": "https://poptranslate.app/",
 "d": "A better way to translate text with AI on Mac",
 "c": [
-34
+37
 ],
 "a": "2025-03-20"
 },
@@ -46266,7 +46263,7 @@
 "u": "https://ply.io/customer-features",
 "d": "Forms powered by AI and your data",
 "c": [
-34
+37
 ],
 "a": "2024-12-24"
 },
@@ -46294,7 +46291,7 @@
 "u": "https://contra.com/portfolios",
 "d": "AI-powered portfolios for freelancers w/ payments+analytics",
 "c": [
-34
+37
 ],
 "a": "2023-09-15",
 "r": 42197
@@ -46333,7 +46330,7 @@
 "u": "https://portfolio2.me/",
 "d": "A gamified portfolio builder",
 "c": [
-34
+12
 ],
 "a": "2024-06-25"
 },
@@ -46371,7 +46368,7 @@
 "u": "https://designmodo.com/postcards/",
 "d": "Refresh your email game with an intuitive email builder + AI",
 "c": [
-34
+37
 ],
 "a": "2023-05-19",
 "r": 38205
@@ -46381,7 +46378,7 @@
 "u": "https://postgres.new/",
 "d": "The in-browser Postgres sandbox with AI assistance",
 "c": [
-34
+37
 ],
 "a": "2024-08-16"
 },
@@ -46447,7 +46444,7 @@
 "u": "https://potion.bestregards.me/",
 "d": "Notion-style email builder with AI powered autocompletion",
 "c": [
-34
+37
 ],
 "a": "2024-04-04"
 },
@@ -46589,7 +46586,7 @@
 "u": "https://chromewebstore.google.com/detail/pre-ai-search-filter-goog/claajpcgaehlepegbiibddifpnlokckb?hl=en&authuser=0",
 "d": "Filter AI out of Google",
 "c": [
-34
+37
 ],
 "a": "2025-01-15",
 "r": 1
@@ -46638,7 +46635,7 @@
 "u": "https://www.getcube.one/",
 "d": "Cursor for presentations; Build Your Deck in 1 Min.",
 "c": [
-34
+52
 ],
 "a": "2025-02-06"
 },
@@ -46657,7 +46654,7 @@
 "u": "https://presenting.app/",
 "d": "Animate your screen recordings",
 "c": [
-34
+15
 ],
 "a": "2022-10-28"
 },
@@ -46666,7 +46663,7 @@
 "u": "https://presenton.ai/",
 "d": "Generate presentation from data reports and dashboard images",
 "c": [
-34
+52
 ],
 "a": "2025-01-16"
 },
@@ -46815,7 +46812,7 @@
 "u": "https://www.spoke.ai/",
 "d": "Priority Inbox & AI-powered Workflows for Product Teams",
 "c": [
-34
+37
 ],
 "a": "2023-10-27"
 },
@@ -46983,7 +46980,7 @@
 "u": "https://www.producthunt.com/posts/product-lab-ai",
 "d": "Copilot for product designers",
 "c": [
-34
+37
 ],
 "a": "2023-11-19",
 "r": 4319
@@ -47003,7 +47000,7 @@
 "u": "https://productlatest.com/en",
 "d": "Product hunt card generator",
 "c": [
-34
+29
 ],
 "a": "2025-07-05"
 },
@@ -47163,7 +47160,7 @@
 "u": "https://projectambience.com/",
 "d": "Get deep work done with AI-tailored ambience mixes",
 "c": [
-34
+37
 ],
 "a": "2025-01-07"
 },
@@ -47182,7 +47179,7 @@
 "u": "https://projectneo.adobe.com/",
 "d": "Take your designs to new dimensions",
 "c": [
-34
+46
 ],
 "a": "2024-12-04",
 "r": 65
@@ -47211,7 +47208,7 @@
 "u": "https://code.lucids.top/",
 "d": "Cursor, Windsurf, Claude, Prompt, Code Generation",
 "c": [
-34
+53
 ],
 "a": "2025-07-07"
 },
@@ -47230,7 +47227,8 @@
 "u": "https://prompthackers.substack.com/",
 "d": "Newsletter sharing high quality ai art prompts.",
 "c": [
-34
+33,
+37
 ],
 "a": "2023-02-27",
 "r": 433
@@ -47250,7 +47248,7 @@
 "u": "https://www.prompthunt.com/",
 "d": "The easiest way to create art with AI",
 "c": [
-34
+37
 ],
 "a": "2023-02-16",
 "r": 405425
@@ -47269,7 +47267,7 @@
 "u": "https://www.promptlocker.com/",
 "d": "Get & give feedback on your AI-gen art, easily save faves",
 "c": [
-34
+37
 ],
 "a": "2022-10-22"
 },
@@ -47278,7 +47276,7 @@
 "u": "https://chromewebstore.google.com/detail/prompt-navigator/fhjhecdbkkcfaapnpnomdopedafeniee",
 "d": "Say goodbye to endless scrolling on ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2025-05-30",
 "r": 1
@@ -47288,7 +47286,7 @@
 "u": "https://promptwhisperer.site/",
 "d": "Prompt Perfection: Simplifying Your Path to AI Interaction",
 "c": [
-34
+37
 ],
 "a": "2024-01-13"
 },
@@ -47316,7 +47314,7 @@
 "u": "https://promptaa.com/",
 "d": "AI enhance and organize prompts. Big ideas in little time.",
 "c": [
-34
+37
 ],
 "a": "2025-05-14"
 },
@@ -47335,7 +47333,7 @@
 "u": "https://mindpal.space/tool/chain-of-prompt-builder",
 "d": "Free & fast chain of prompts generator",
 "c": [
-34
+29
 ],
 "a": "2024-09-11"
 },
@@ -47344,7 +47342,7 @@
 "u": "https://www.promptcraft.live/",
 "d": "AI Prompt in Minutes for v0, Lovable & More",
 "c": [
-34
+37
 ],
 "a": "2025-06-19"
 },
@@ -47362,7 +47360,7 @@
 "u": "https://promptify.run/",
 "d": "Optimize your AI art prompts with just one click",
 "c": [
-34
+37
 ],
 "a": "2023-07-07"
 },
@@ -47371,7 +47369,7 @@
 "u": "https://www.promptly.cc/",
 "d": "Save & discover your favorite AI prompts",
 "c": [
-34
+37
 ],
 "a": "2023-01-12"
 },
@@ -47390,7 +47388,7 @@
 "u": "https://promptshake.com/",
 "d": "The visual prompt engineering tool",
 "c": [
-34
+50
 ],
 "a": "2022-12-04"
 },
@@ -47468,7 +47466,7 @@
 "u": "https://github.com/vorniches/prototype",
 "d": "Build your next project in a single prompt",
 "c": [
-34
+24
 ],
 "a": "2025-02-13",
 "r": 30
@@ -47676,7 +47674,7 @@
 "u": "https://flightrecorder.pulselabs.ai/",
 "d": "User-driven session replay for product and UX feedback",
 "c": [
-34
+18
 ],
 "a": "2023-10-04",
 "r": 877895
@@ -47745,7 +47743,7 @@
 "u": "https://www.purplethumb.design/",
 "d": "Unlimited design and Webflow subscription service",
 "c": [
-34
+14
 ],
 "a": "2023-03-02"
 },
@@ -47869,7 +47867,7 @@
 "u": "https://yourgpt.ai/qa-master",
 "d": "AI that answers all your questions from your knowledge base",
 "c": [
-34
+37
 ],
 "a": "2023-06-10",
 "r": 233836
@@ -48023,7 +48021,7 @@
 "u": "https://www.producthunt.com/posts/quickfill-a-figma-plugin",
 "d": "Design faster with ready-to-use placeholders in Figma",
 "c": [
-34
+3
 ],
 "a": "2025-01-19",
 "r": 4319
@@ -48156,7 +48154,7 @@
 "u": "https://radicalmotion.com/",
 "d": "AI motion capture meets 3D storytelling",
 "c": [
-34
+37
 ],
 "a": "2025-05-13"
 },
@@ -48232,7 +48230,7 @@
 "u": "https://ragna.app/en",
 "d": "100% private AI chatbot for desktop",
 "c": [
-34
+37
 ],
 "a": "2024-07-19"
 },
@@ -48250,7 +48248,7 @@
 "u": "https://www.raijin.ai/",
 "d": "Write reports and synthesize data rapidly with AI",
 "c": [
-34
+37
 ],
 "a": "2024-07-27"
 },
@@ -48268,7 +48266,7 @@
 "u": "https://rally.space/",
 "d": "Recording studio for product presentations",
 "c": [
-34
+52
 ],
 "a": "2025-01-17"
 },
@@ -48277,7 +48275,8 @@
 "u": "https://ramblefix.com/",
 "d": "AI Voice Note-taking & Writing Tool",
 "c": [
-34
+20,
+37
 ],
 "a": "2024-05-23"
 },
@@ -48363,7 +48362,7 @@
 "u": "https://www.rask.ai/",
 "d": "AI video localization & dubbing app",
 "c": [
-34
+37
 ],
 "a": "2023-04-07",
 "r": 134788
@@ -48384,7 +48383,7 @@
 "u": "https://raster.app/",
 "d": "Next-gen, AI-powered digital asset manager for modern teams",
 "c": [
-34
+37
 ],
 "a": "2023-07-12"
 },
@@ -48402,7 +48401,7 @@
 "u": "https://ratemyjd.com/",
 "d": "Improve your job description with AI powered tips",
 "c": [
-34
+37
 ],
 "a": "2024-05-14"
 },
@@ -48434,16 +48433,6 @@
 ],
 "a": "",
 "r": 31963
-},
-{
-"n": "raw.githubusercontent.com",
-"u": "https://raw.githubusercontent.com/Nahuel61920/portafolio-Nahuel/main/src/img/portfolio.png",
-"d": "Portfolio",
-"c": [
-4
-],
-"a": "",
-"r": 397
 },
 {
 "n": "RawTherapee",
@@ -48538,7 +48527,8 @@
 "u": "https://www.raynaui.com/",
 "d": "500+ Component library system & UI kit for modern UI design",
 "c": [
-34
+8,
+51
 ],
 "a": "2023-09-12"
 },
@@ -48586,7 +48576,7 @@
 "u": "https://salesstream.ai/",
 "d": "World's simplest free-forever email & SMS campaign builder",
 "c": [
-34
+37
 ],
 "a": "2024-12-17"
 },
@@ -49018,7 +49008,8 @@
 "u": "https://www.producthunt.com/posts/reactai",
 "d": "Open source free AI react components builder",
 "c": [
-34
+36,
+37
 ],
 "a": "2024-12-29",
 "r": 4319
@@ -49049,7 +49040,7 @@
 "u": "https://www.read.ai/extension",
 "d": "Inbox AI",
 "c": [
-34
+37
 ],
 "a": "2024-11-21",
 "r": 14416
@@ -49146,7 +49137,7 @@
 "u": "https://readsss.com/",
 "d": "Listen to your X feed like an audio newsletter",
 "c": [
-34
+33
 ],
 "a": "2024-07-10"
 },
@@ -49316,7 +49307,8 @@
 "u": "https://fabric.so/product/recap",
 "d": "An AI generated newsletter of your recent notes & bookmarks",
 "c": [
-34
+33,
+37
 ],
 "a": "2024-08-12",
 "r": 91884
@@ -49326,7 +49318,7 @@
 "u": "https://recapit.xyz/",
 "d": "AI-curated daily audio news, personalized & delivered to you",
 "c": [
-34
+37
 ],
 "a": "2023-04-13"
 },
@@ -49335,7 +49327,7 @@
 "u": "https://www.letsrecast.ai/",
 "d": "Turn your read-later list into bite-size audio convos w/AI ✨",
 "c": [
-34
+37
 ],
 "a": "2023-08-10"
 },
@@ -49390,7 +49382,7 @@
 "u": "https://recordonce.com/",
 "d": "Create video demos and tutorials in minutes",
 "c": [
-34
+33
 ],
 "a": "2024-01-04"
 },
@@ -49458,7 +49450,7 @@
 "u": "https://www.redesignwithai.com/",
 "d": "Redesign makes design easier and more creative with AI",
 "c": [
-34
+37
 ],
 "a": "2024-03-29"
 },
@@ -49525,7 +49517,7 @@
 "u": "https://www.reelunlimited.com/",
 "d": "Awesome designs for startups, on demand",
 "c": [
-34
+14
 ],
 "a": "2022-10-10"
 },
@@ -49771,7 +49763,7 @@
 "u": "https://www.remention.ai/",
 "d": "Place your product in billions of online discussions with AI",
 "c": [
-34
+37
 ],
 "a": "2024-12-13"
 },
@@ -49906,7 +49898,7 @@
 "u": "https://replyguy.com/",
 "d": "AI that mentions your product in online convos naturally",
 "c": [
-34
+37
 ],
 "a": "2024-01-25"
 },
@@ -49965,7 +49957,7 @@
 "u": "https://requirementsai.com/",
 "d": "From Meeting Transcript to Product Requirements in Seconds.",
 "c": [
-34
+37
 ],
 "a": "2025-06-03"
 },
@@ -49985,7 +49977,7 @@
 "u": "https://www.researchgpt.com/",
 "d": "A conversation AI for researchers, only on ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-11-19"
 },
@@ -50168,7 +50160,7 @@
 "u": "https://resumestudio.careers/",
 "d": "A GPT-3 Mobile-friendly resume builder",
 "c": [
-34
+37
 ],
 "a": "2023-01-06"
 },
@@ -50204,7 +50196,7 @@
 "u": "https://resumeup.ai/",
 "d": "Smart resumes, more interviews",
 "c": [
-34
+37
 ],
 "a": "2024-12-10"
 },
@@ -50241,7 +50233,7 @@
 "u": "https://retool.com/products/ai",
 "d": "Build AI apps and workflows 10x faster",
 "c": [
-34
+37
 ],
 "a": "2023-09-08",
 "r": 32524
@@ -50337,7 +50329,7 @@
 "u": "https://iconscout.com/reverse-image-search",
 "d": "Find design assets that are similar-looking to your images",
 "c": [
-34
+17
 ],
 "a": "2023-10-05",
 "r": 21046
@@ -50357,7 +50349,7 @@
 "u": "https://www.reviewmy.design/",
 "d": "Increase your conversions with simple and free design review",
 "c": [
-34
+18
 ],
 "a": "2023-08-10"
 },
@@ -50402,7 +50394,7 @@
 "u": "https://revvinvest.com/",
 "d": "A magical way to invest in AI, space & other frontier stocks",
 "c": [
-34
+37
 ],
 "a": "2024-12-20"
 },
@@ -50562,7 +50554,7 @@
 "u": "https://www.ripple-ui.com/",
 "d": "Cleanest, modern and beatifull Tailwind CSS components.",
 "c": [
-34
+36
 ],
 "a": "2022-12-23"
 },
@@ -50598,7 +50590,7 @@
 "u": "https://www.rithmm.io/",
 "d": "Unlimited design for AI & tech start-ups",
 "c": [
-34
+37
 ],
 "a": "2023-04-16"
 },
@@ -50617,7 +50609,7 @@
 "u": "https://rivalsense.co/",
 "d": "Monitor any company with AI & receive weekly curated updates",
 "c": [
-34
+37
 ],
 "a": "2024-11-08"
 },
@@ -50646,7 +50638,7 @@
 "u": "https://www.riveterhq.com/",
 "d": "AI for spreadsheets - replace hours of manual work.",
 "c": [
-34
+37
 ],
 "a": "2025-02-16"
 },
@@ -50655,7 +50647,7 @@
 "u": "https://rizzai.com/",
 "d": "The world's most powerful AI, built into your keyboard",
 "c": [
-34
+37
 ],
 "a": "2023-01-03"
 },
@@ -50702,7 +50694,7 @@
 "u": "https://roastme.prosepilot.com/",
 "d": "Upload your selfie and get roasted by AI in real-time!",
 "c": [
-34
+37
 ],
 "a": "2023-10-05"
 },
@@ -50711,7 +50703,7 @@
 "u": "https://roastmydesign.co/",
 "d": "Get a free design audit powered by AI",
 "c": [
-34
+37
 ],
 "a": "2024-06-05"
 },
@@ -50720,7 +50712,7 @@
 "u": "https://www.roastmyweb.com/",
 "d": "Boost your site with smart AI feedback",
 "c": [
-34
+37
 ],
 "a": "2023-12-18"
 },
@@ -50803,7 +50795,7 @@
 "u": "https://www.roleshq.com/",
 "d": "Find jobs at startups backed by top VCs",
 "c": [
-34
+31
 ],
 "a": "2023-12-25"
 },
@@ -50886,7 +50878,7 @@
 "u": "https://www.rosebud.app/",
 "d": "Fast-track your personal growth with AI",
 "c": [
-34
+37
 ],
 "a": "2023-07-27",
 "r": 678498
@@ -50914,7 +50906,8 @@
 "u": "https://www.joinroster.co/",
 "d": "Hiring platform for creators with AI-powered matchmaking",
 "c": [
-34
+31,
+37
 ],
 "a": "2024-12-08"
 },
@@ -51286,7 +51279,7 @@
 "u": "https://www.saaslibrary.dev/",
 "d": "Discover 100+ unique SaaS ideas that can be built with AI.",
 "c": [
-34
+37
 ],
 "a": "2023-01-14"
 },
@@ -51397,7 +51390,7 @@
 "u": "https://www.landingpage.wtf/",
 "d": "Get your landing page developed in 24 hours, guaranteed",
 "c": [
-34
+42
 ],
 "a": "2023-11-14"
 },
@@ -51461,7 +51454,7 @@
 "u": "https://sanswriter.app/",
 "d": "A joyful typing experience for the AI era",
 "c": [
-34
+37
 ],
 "a": "2025-05-02"
 },
@@ -51699,7 +51692,7 @@
 "u": "https://scaloom.com/",
 "d": "AI tool for high-conversion cold emails",
 "c": [
-34
+37
 ],
 "a": "2025-03-09"
 },
@@ -51871,7 +51864,7 @@
 "u": "https://scratchboard.io/",
 "d": "Create, simulate, and collaborate on digital circuits",
 "c": [
-34
+30
 ],
 "a": "2025-01-11"
 },
@@ -52044,7 +52037,7 @@
 "u": "https://screenrun.app/",
 "d": "beautiful videos from screenshots or recordings in seconds",
 "c": [
-34
+15
 ],
 "a": "2023-02-20"
 },
@@ -52155,7 +52148,7 @@
 "u": "https://www.screentimeplus.app/",
 "d": "Automatic time tracking menubar Mac app",
 "c": [
-34
+20
 ],
 "a": "2024-02-25"
 },
@@ -52376,7 +52369,7 @@
 "u": "https://searchconsoleaudit.com/",
 "d": "Get more traffic from ChatGPT & Google",
 "c": [
-34
+37
 ],
 "a": "2025-07-06"
 },
@@ -52551,7 +52544,7 @@
 "u": "https://sendbird.com/products/ai-chatbot",
 "d": "Create an AI chatbot for your website in minutes",
 "c": [
-34
+37
 ],
 "a": "2024-02-28",
 "r": 1833
@@ -52589,7 +52582,7 @@
 "u": "https://sensay.io/",
 "d": "Dementia care with lifelike AI replicas",
 "c": [
-34
+37
 ],
 "a": "2024-02-05"
 },
@@ -52617,7 +52610,7 @@
 "u": "https://seocontentlead.com/",
 "d": "SEO-optimized content for ChatGPT and Google in seconds",
 "c": [
-34
+37
 ],
 "a": "2025-07-08"
 },
@@ -52626,7 +52619,7 @@
 "u": "https://www.producthunt.com/posts/seo-keyword-strategist",
 "d": "AI-powered keyword insights for 10x SEO growth!",
 "c": [
-34
+37
 ],
 "a": "2024-10-11",
 "r": 4319
@@ -52636,7 +52629,7 @@
 "u": "https://seospeedtest.com/",
 "d": "Google & ChatGPT ignore slow pages, check if yours is fast!",
 "c": [
-34
+37
 ],
 "a": "2025-08-04"
 },
@@ -52645,7 +52638,7 @@
 "u": "https://seobotai.com/",
 "d": "World's 1st AI agent for blog SEO",
 "c": [
-34
+37
 ],
 "a": "2024-12-29",
 "r": 299246
@@ -52655,7 +52648,7 @@
 "u": "https://seomaker.ai/",
 "d": "Boost your SEO and insights with AI",
 "c": [
-34
+37
 ],
 "a": "2024-04-17"
 },
@@ -52747,7 +52740,7 @@
 "u": "https://www.trysetter.com/lead-generation-chatbot",
 "d": "Turn website visitors into booked calls",
 "c": [
-34
+37
 ],
 "a": "2025-08-01"
 },
@@ -52756,7 +52749,7 @@
 "u": "https://www.seven24.ai/",
 "d": "capture feedback and turn it into tasks.",
 "c": [
-34
+37
 ],
 "a": "2024-08-26"
 },
@@ -53086,7 +53079,7 @@
 "u": "https://shapen.com/",
 "d": "Create 3D models from images",
 "c": [
-34
+46
 ],
 "a": "2025-01-16"
 },
@@ -53171,7 +53164,7 @@
 "u": "https://sharly.ai/",
 "d": "Chat with any document and PDF",
 "c": [
-34
+37
 ],
 "a": "2024-01-20"
 },
@@ -53248,7 +53241,7 @@
 "u": "https://www.sheetai.app/",
 "d": "Unlock the power of AI in your Spreadsheets wth SheetAI.app!",
 "c": [
-34
+37
 ],
 "a": "2022-12-09",
 "r": 674094
@@ -53277,7 +53270,7 @@
 "u": "https://sheetsavvyai.com/",
 "d": "The Power of AI in Spreadsheets",
 "c": [
-34
+37
 ],
 "a": "2024-04-03"
 },
@@ -53304,7 +53297,7 @@
 "u": "https://shiftx.com/ai",
 "d": "Generate your processes and flows with ai",
 "c": [
-34
+37
 ],
 "a": "2024-04-19"
 },
@@ -53313,7 +53306,7 @@
 "u": "https://www.shimmer.care/producthunt",
 "d": "ADHD Coaching, now AI-enhanced",
 "c": [
-34
+37
 ],
 "a": "2025-01-24"
 },
@@ -53644,16 +53637,6 @@
 "r": 556
 },
 {
-"n": "Shubham Gaur Minimalist Engineer",
-"u": "https://i.ibb.co/5hmF1ch/Screenshot-2024-06-27-124604.png",
-"d": "shubhamessier.github.io",
-"c": [
-4
-],
-"a": "",
-"r": 2637
-},
-{
 "n": "shubhamessier/portfolio (GitHub repo)",
 "u": "https://github.com/shubhamessier/portfolio",
 "d": "HTML, CSS and JavaScript",
@@ -53775,7 +53758,7 @@
 "u": "https://sidecade.com/",
 "d": "Instant web games on any website",
 "c": [
-34
+54
 ],
 "a": "2023-10-25"
 },
@@ -53802,7 +53785,7 @@
 "u": "https://chrome.google.com/webstore/detail/sidenote/biooapjkldkofiiogggkneaglpbehjme",
 "d": "AI copilot for meeting follow-up",
 "c": [
-34
+37
 ],
 "a": "2023-07-24",
 "r": 1
@@ -53832,7 +53815,7 @@
 "u": "https://www.siena.cx/",
 "d": "The #1 Empathic AI CX agent that has your back 24.7",
 "c": [
-34
+37
 ],
 "a": "2023-12-17",
 "r": 46796
@@ -53881,7 +53864,7 @@
 "u": "https://signaturegenerator.pro/",
 "d": "Create your professional electronic signature in seconds",
 "c": [
-34
+29
 ],
 "a": "2025-02-28"
 },
@@ -53908,7 +53891,7 @@
 "u": "https://www.producthunt.com/posts/sikea-ai",
 "d": "Let AI decorate your rooms",
 "c": [
-34
+37
 ],
 "a": "2025-01-26",
 "r": 4319
@@ -54024,7 +54007,7 @@
 "u": "https://videobolt.net/simple-video-tools",
 "d": "Free video editing - no registration, no watermarks",
 "c": [
-34
+41
 ],
 "a": "2023-10-24",
 "r": 140299
@@ -54199,7 +54182,7 @@
 "u": "https://siteassist.io/",
 "d": "Build AI Assistants trained only on your own data",
 "c": [
-34
+37
 ],
 "a": "2025-08-07"
 },
@@ -54244,7 +54227,7 @@
 "u": "https://sivi.ai/",
 "d": "A generative AI for visual designs",
 "c": [
-34
+37
 ],
 "a": "2023-06-08"
 },
@@ -54253,7 +54236,7 @@
 "u": "https://sixelf.com/",
 "d": "All your design contributions tracked seamlessly",
 "c": [
-34
+14
 ],
 "a": "2024-05-19"
 },
@@ -54474,7 +54457,7 @@
 "u": "https://www.sketchfly.co/",
 "d": "Design Subscription: Fast, Quality, Total Satisfaction.",
 "c": [
-34
+14
 ],
 "a": "2023-08-30"
 },
@@ -54672,7 +54655,7 @@
 "u": "https://slick.is/",
 "d": "Create Viral Shorts from Videos in Minutes",
 "c": [
-34
+41
 ],
 "a": "2023-11-20"
 },
@@ -54701,7 +54684,7 @@
 "u": "https://slideoo.ai/",
 "d": "Create, share, collaborate and analyze documents in 1 minute",
 "c": [
-34
+30
 ],
 "a": "2024-06-15"
 },
@@ -54729,7 +54712,8 @@
 "u": "https://slides.bot/",
 "d": "Generate high-quality presentations from text in minutes",
 "c": [
-34
+37,
+52
 ],
 "a": "2025-01-26"
 },
@@ -54918,7 +54902,7 @@
 "u": "https://smodin.io/",
 "d": "AI tools that think with you",
 "c": [
-34
+37
 ],
 "a": "2025-04-26",
 "r": 115917
@@ -54984,7 +54968,7 @@
 "u": "https://github.com/gustavscirulis/snapgrid",
 "d": "Collect, organise, and analyize UI screenshots",
 "c": [
-34
+18
 ],
 "a": "2025-04-02",
 "r": 30
@@ -55079,7 +55063,7 @@
 "u": "https://www.snipd.com/ai-podcast-summaries",
 "d": "Listen to AI-generated audio summaries of podcasts",
 "c": [
-34
+37
 ],
 "a": "2022-10-29",
 "r": 142877
@@ -55089,7 +55073,7 @@
 "u": "https://getsnipit.com/",
 "d": "Effortless image to text conversion for Mac",
 "c": [
-34
+17
 ],
 "a": "2024-11-25"
 },
@@ -55117,7 +55101,7 @@
 "u": "https://devtool.site/",
 "d": "Embeddable Code Snippet Generator",
 "c": [
-34
+29
 ],
 "a": "2024-07-09"
 },
@@ -55275,7 +55259,7 @@
 "u": "https://socra.com/",
 "d": "The Human+AI Co-Operating System",
 "c": [
-34
+37
 ],
 "a": "2025-01-08"
 },
@@ -55344,7 +55328,7 @@
 "u": "https://www.softr.io/softr-universe",
 "d": "Discover, share and use templates created by Softr users.",
 "c": [
-34
+36
 ],
 "a": "2023-06-09",
 "r": 53256
@@ -55373,7 +55357,7 @@
 "u": "https://solidapps.co/",
 "d": "5 new indie productivity apps (with AI features)",
 "c": [
-34
+37
 ],
 "a": "2023-08-30"
 },
@@ -55382,7 +55366,7 @@
 "u": "https://solidroad.com/",
 "d": "AI-first training and assessment platform",
 "c": [
-34
+37
 ],
 "a": "2024-09-20"
 },
@@ -55409,7 +55393,7 @@
 "u": "https://sona.wtf/",
 "d": "AI transcription notes",
 "c": [
-34
+37
 ],
 "a": "2024-11-08"
 },
@@ -55418,7 +55402,7 @@
 "u": "https://sonauto.ai/",
 "d": "The new best AI music model is free.",
 "c": [
-34
+37
 ],
 "a": "2025-01-08",
 "r": 515023
@@ -55670,7 +55654,7 @@
 "u": "https://blog.google/technology/google-labs/flow-adds-speech-expands/",
 "d": "Bring your images to life with speech",
 "c": [
-34
+44
 ],
 "a": "2025-07-14",
 "r": 1826
@@ -55680,7 +55664,7 @@
 "u": "https://speechgen.io/",
 "d": "Realistic text-to-speech converter powered by AI",
 "c": [
-34
+37
 ],
 "a": "2023-01-19",
 "r": 235337
@@ -55701,7 +55685,7 @@
 "u": "https://speechy.ai/",
 "d": "AI-powered Speaking CoPilot",
 "c": [
-34
+37
 ],
 "a": "2023-08-31"
 },
@@ -55710,7 +55694,7 @@
 "u": "https://speedrun1000.com/",
 "d": "Race to get +1000 newsletter subscribers in 30 days or less!",
 "c": [
-34
+33
 ],
 "a": "2023-01-18"
 },
@@ -55728,7 +55712,7 @@
 "u": "https://apps.apple.com/us/app/spellar-ai-meeting-note-taker/id6473629578?mt=8",
 "d": "AI Conversation companion and note taker in your pocket",
 "c": [
-34
+37
 ],
 "a": "2025-01-21",
 "r": 9
@@ -55738,7 +55722,7 @@
 "u": "https://spellar.ai/",
 "d": "AI-powered meetings synced with Notion, Craft, Miro & more",
 "c": [
-34
+37
 ],
 "a": "2024-09-05"
 },
@@ -55756,7 +55740,7 @@
 "u": "https://www.spellreach.com/",
 "d": "Optimize your Reddit post using AI + Reddit post performance",
 "c": [
-34
+37
 ],
 "a": "2025-02-17"
 },
@@ -55784,7 +55768,7 @@
 "u": "https://spicy.hr/",
 "d": "A lightweight hiring platform for busy startups",
 "c": [
-34
+31
 ],
 "a": "2023-02-10"
 },
@@ -55812,7 +55796,7 @@
 "u": "https://www.spikalabs.com/",
 "d": "Your voice, your ideas, your podcast—just a prompt away",
 "c": [
-34
+37
 ],
 "a": "2025-02-06"
 },
@@ -55858,7 +55842,7 @@
 "u": "https://www.producthunt.com/posts/spiritme-ai-scriptwriter",
 "d": "Turn your PDF into Explainer Video in just two clicks",
 "c": [
-34
+37
 ],
 "a": "2023-12-25",
 "r": 4319
@@ -55925,7 +55909,7 @@
 "u": "https://splinesoon.framer.website/",
 "d": "Quickly launch your website",
 "c": [
-34
+36
 ],
 "a": "2023-11-26",
 "r": 15455
@@ -56072,7 +56056,7 @@
 "u": "https://www.spur.fit/",
 "d": "The AI OS for the fitness industry",
 "c": [
-34
+37
 ],
 "a": "2024-11-24"
 },
@@ -56081,7 +56065,7 @@
 "u": "https://www.spydr.dev/",
 "d": "Github for LLM Context for fine-grained context management",
 "c": [
-34
+37
 ],
 "a": "2025-06-13"
 },
@@ -56090,7 +56074,7 @@
 "u": "https://meetsquad.ai/",
 "d": "The product strategy tool for everyone",
 "c": [
-34
+37
 ],
 "a": "2024-02-19"
 },
@@ -56175,7 +56159,7 @@
 "u": "https://huggingface.co/spaces/huggingface-projects/stable-diffusion-multiplayer",
 "d": "Play with Stable Diffusion together on a real time canvas",
 "c": [
-34
+14
 ],
 "a": "2022-11-02",
 "r": 913
@@ -56267,7 +56251,8 @@
 "u": "https://stagerai.com/",
 "d": "Home virtual staging and image editor",
 "c": [
-34
+37,
+40
 ],
 "a": "2024-10-06"
 },
@@ -56276,7 +56261,7 @@
 "u": "https://standout.work/",
 "d": "Your personal AI headhunter on WhatsApp to find startup jobs",
 "c": [
-34
+37
 ],
 "a": "2025-08-04"
 },
@@ -56294,7 +56279,7 @@
 "u": "https://www.starcycle.ai/",
 "d": "The AI co-founder for SMBs",
 "c": [
-34
+37
 ],
 "a": "2023-09-23"
 },
@@ -56341,7 +56326,7 @@
 "u": "https://starryai.com/",
 "d": "Create art with AI",
 "c": [
-34
+37
 ],
 "a": "2023-08-22",
 "r": 140427
@@ -56486,7 +56471,7 @@
 "u": "https://static.app/",
 "d": "Host your static HTML website online in just a few clicks.",
 "c": [
-34
+12
 ],
 "a": "2024-10-29",
 "r": 477170
@@ -56580,7 +56565,7 @@
 "u": "https://fasttrackr.ai/",
 "d": "Automate your daily admin tasks with Stella AI agent",
 "c": [
-34
+37
 ],
 "a": "2025-02-01"
 },
@@ -56665,7 +56650,7 @@
 "u": "https://sticky.studio/",
 "d": "A collaborative canvas for untangling complexity",
 "c": [
-34
+30
 ],
 "a": "2023-10-29"
 },
@@ -56674,7 +56659,7 @@
 "u": "https://stickybrand.fun/",
 "d": "Find the perfect name & domain name for your next project",
 "c": [
-34
+39
 ],
 "a": "2023-09-23"
 },
@@ -56753,7 +56738,7 @@
 "u": "https://chromewebstore.google.com/detail/stop-reels/eabffadflifbajggekelbbodhjokbjeg",
 "d": "Remove the reels feature from Facebook, Instagram and Tiktok",
 "c": [
-34
+21
 ],
 "a": "2025-04-26",
 "r": 1
@@ -56763,7 +56748,7 @@
 "u": "https://www.producthunt.com/posts/stori-69db606b-ca59-4790-94bb-e64f3a37c993",
 "d": "AI building your inbound",
 "c": [
-34
+37
 ],
 "a": "2025-03-14",
 "r": 4319
@@ -56829,7 +56814,7 @@
 "u": "https://www.producthunt.com/products/straighty-app",
 "d": "Your AI sloth companion for perfect posture",
 "c": [
-34
+37
 ],
 "a": "2025-07-09",
 "r": 4319
@@ -56839,7 +56824,7 @@
 "u": "https://mindpal.space/workflow/competitive-analysis-c4614754",
 "d": "Your AI powered competitor analyst",
 "c": [
-34
+37
 ],
 "a": "2024-06-18"
 },
@@ -57004,7 +56989,7 @@
 "u": "https://www.studioglobal.ai/",
 "d": "Imagine Zapier met AI Agents for workflows to automate tasks",
 "c": [
-34
+37
 ],
 "a": "2025-02-21",
 "r": 700056
@@ -57033,7 +57018,7 @@
 "u": "https://stupidnotes.com/",
 "d": "Minimalist note taking app",
 "c": [
-34
+20
 ],
 "a": "2025-04-20"
 },
@@ -57428,7 +57413,8 @@
 "u": "https://www.sunebeyond.com/",
 "d": "The collaborative AI operating system",
 "c": [
-34
+30,
+37
 ],
 "a": "2024-01-28"
 },
@@ -57457,7 +57443,7 @@
 "u": "https://suno.com/blog/personas",
 "d": "One style, infinite tracks",
 "c": [
-34
+45
 ],
 "a": "2024-11-04",
 "r": 2760
@@ -57622,7 +57608,7 @@
 "u": "https://superagi.com/",
 "d": "Build, manage & run useful autonomous AI agents on cloud",
 "c": [
-34
+37
 ],
 "a": "2023-08-05",
 "r": 156354
@@ -57632,7 +57618,7 @@
 "u": "https://www.superchat.com/",
 "d": "AI Agents for WhatsApp Business, Instagram & Co",
 "c": [
-34
+37
 ],
 "a": "2024-11-22",
 "r": 306322
@@ -57683,7 +57669,7 @@
 "u": "https://www.superdevpro.com/",
 "d": "All in one browser extension for web designers & developers",
 "c": [
-34
+14
 ],
 "a": "2023-03-17"
 },
@@ -57692,7 +57678,7 @@
 "u": "https://usesuperflow.com/webflow-plugin",
 "d": "Comment & collaborate directly on live webflow sites.",
 "c": [
-34
+30
 ],
 "a": "2023-09-01"
 },
@@ -58035,7 +58021,7 @@
 "u": "https://apps.apple.com/us/app/svg-picker-for-safari/id6470751890?mt=12&at=1000l6eA",
 "d": "View and copy SVGs effortlessly into design tools like Figma",
 "c": [
-34
+17
 ],
 "a": "2024-08-25",
 "r": 9
@@ -58110,7 +58096,7 @@
 "u": "https://webflow.com/apps/detail/svgflow",
 "d": "Edit SVG color and size right on Webflow",
 "c": [
-34
+14
 ],
 "a": "2023-11-18",
 "r": 2657
@@ -58221,7 +58207,7 @@
 "u": "https://www.producthunt.com/posts/swarmstack",
 "d": "AI Agent for product planning and recommendations",
 "c": [
-34
+37
 ],
 "a": "2024-10-29",
 "r": 4319
@@ -58240,7 +58226,7 @@
 "u": "https://www.swatle.ai/",
 "d": "Modern project management for fast paced teams",
 "c": [
-34
+20
 ],
 "a": "2025-02-05"
 },
@@ -58287,7 +58273,7 @@
 "u": "https://www.swiftgpt.app/",
 "d": "The native macOS app for ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-03-15"
 },
@@ -58296,7 +58282,7 @@
 "u": "https://swiftnotes.ai/",
 "d": "Turn YouTube videos into AI-generated notes in seconds",
 "c": [
-34
+37
 ],
 "a": "2025-01-22"
 },
@@ -58309,16 +58295,6 @@
 ],
 "a": "",
 "r": 587228
-},
-{
-"n": "Swiperjs",
-"u": "https://swiperjs.com/",
-"d": "Free, Open Source, Modern Slider without jQuery. Available for Vanilla JS and all modern frameworks like React, Vue, Angular etc.",
-"c": [
-15
-],
-"a": "",
-"r": 151045
 },
 {
 "n": "Swiss Design System",
@@ -58411,7 +58387,7 @@
 "u": "https://symphon.co/",
 "d": "An OS where AI controls keyboard and mouse",
 "c": [
-34
+37
 ],
 "a": "2025-01-05"
 },
@@ -58429,7 +58405,7 @@
 "u": "https://www.symvol.io/",
 "d": "Clear, memorable video from your written content in a minute",
 "c": [
-34
+41
 ],
 "a": "2025-03-11"
 },
@@ -58456,7 +58432,7 @@
 "u": "https://www.synikaa.com/",
 "d": "AI with a face. That listens. Reacts. Cares. Grows.",
 "c": [
-34
+37
 ],
 "a": "2025-05-29"
 },
@@ -58643,7 +58619,7 @@
 "u": "https://www.usetable.ai/",
 "d": "Think personal CRM but AI first",
 "c": [
-34
+37
 ],
 "a": "2024-07-31"
 },
@@ -58682,7 +58658,7 @@
 "u": "https://tablize.com/",
 "d": "Tablize your data, AI-easy dashboards",
 "c": [
-34
+37
 ],
 "a": "2024-01-09"
 },
@@ -58761,7 +58737,7 @@
 "u": "https://www.tabtype.co/",
 "d": "Turn browser tabs into attractive inline slides",
 "c": [
-34
+52
 ],
 "a": "2025-03-05"
 },
@@ -58877,7 +58853,7 @@
 "u": "https://tailconverter.com/",
 "d": "The easiest way to convert CSS to Tailwind CSS",
 "c": [
-34
+36
 ],
 "a": "2024-09-29"
 },
@@ -58895,7 +58871,7 @@
 "u": "https://tailor.news/",
 "d": "Supercharge your news with AI",
 "c": [
-34
+37
 ],
 "a": "2024-03-19"
 },
@@ -58904,7 +58880,7 @@
 "u": "https://www.tailwindanimations.co/",
 "d": "Beautiful copy + paste Tailwind CSS animations in seconds",
 "c": [
-34
+36
 ],
 "a": "2023-07-12"
 },
@@ -59068,7 +59044,7 @@
 "u": "https://taimapp.io/",
 "d": "Automated time tracking for accurate billing",
 "c": [
-34
+20
 ],
 "a": "2025-01-19"
 },
@@ -59096,7 +59072,7 @@
 "u": "https://interview.talently.ai/",
 "d": "AI Interviewer that screens candidates for any role",
 "c": [
-34
+37
 ],
 "a": "2023-10-25"
 },
@@ -59198,7 +59174,7 @@
 "u": "https://tallyrus.com/",
 "d": "Save 5-10 hours weekly grading & with personalized feedback",
 "c": [
-34
+37
 ],
 "a": "2024-09-17"
 },
@@ -59310,7 +59286,7 @@
 "u": "https://www.tapesearch.com/",
 "d": "Find what was said in a podcast using AI powered search",
 "c": [
-34
+37
 ],
 "a": "2023-10-23",
 "r": 205178
@@ -59457,7 +59433,7 @@
 "u": "https://taurin.io/",
 "d": "AI email client for entrepreneurs",
 "c": [
-34
+37
 ],
 "a": "2024-11-24"
 },
@@ -59664,7 +59640,7 @@
 "u": "https://templated.io/",
 "d": "A Canva-like editor + API for image automation",
 "c": [
-34
+14
 ],
 "a": "2024-01-21"
 },
@@ -59693,7 +59669,7 @@
 "u": "https://www.gettempo.app/",
 "d": "Stop speaking too fast during presentations",
 "c": [
-34
+52
 ],
 "a": "2024-04-18"
 },
@@ -59702,7 +59678,7 @@
 "u": "https://www.tempolabs.ai/",
 "d": "Visual Editor for React, powered by AI",
 "c": [
-34
+37
 ],
 "a": "2024-12-19"
 },
@@ -59711,7 +59687,8 @@
 "u": "https://www.tempolor.com/?referrer=producthunt",
 "d": "AI-Powered Royalty-Free Music Platform",
 "c": [
-34
+27,
+37
 ],
 "a": "2024-12-21",
 "r": 747345
@@ -59833,7 +59810,7 @@
 "u": "https://www.testsprite.com/",
 "d": "First AI agent automating entire software testing process",
 "c": [
-34
+37
 ],
 "a": "2025-01-15",
 "r": 855735
@@ -59926,7 +59903,7 @@
 "u": "https://www.text.ai/",
 "d": "AI in your SMS, WhatsApp, & Telegram",
 "c": [
-34
+37
 ],
 "a": "2025-04-25"
 },
@@ -59953,7 +59930,7 @@
 "u": "https://textfx.withgoogle.com/",
 "d": "AI -powered tools for rappers, writers and wordsmiths",
 "c": [
-34
+37
 ],
 "a": "2023-08-11",
 "r": 277
@@ -60020,7 +59997,7 @@
 "u": "https://www.vellum.ai/state-of-ai-2025",
 "d": "Learn how companies build with AI: Emerging patterns & plans",
 "c": [
-34
+37
 ],
 "a": "2025-01-24",
 "r": 154332
@@ -60040,7 +60017,7 @@
 "u": "https://accept.fine.dev/",
 "d": "A single key to unlock AI productivity.",
 "c": [
-34
+37
 ],
 "a": "2025-04-09"
 },
@@ -60079,7 +60056,8 @@
 "u": "https://thebrink.ai/",
 "d": "The daily 3-minute AI newsletter",
 "c": [
-34
+33,
+37
 ],
 "a": "2023-02-15"
 },
@@ -60160,7 +60138,7 @@
 "u": "https://www.nanduashok.xyz/visualsuite",
 "d": "Irresistible visuals for your digital products in <90 mins.",
 "c": [
-34
+11
 ],
 "a": "2023-07-31"
 },
@@ -60178,7 +60156,7 @@
 "u": "https://thedrive.ai/",
 "d": "Team projects made easy",
 "c": [
-34
+37
 ],
 "a": "2024-07-17",
 "r": 697988
@@ -60217,7 +60195,7 @@
 "u": "https://www.thegenerativepress.com/",
 "d": "The first newspaper that is entirely run by AI",
 "c": [
-34
+37
 ],
 "a": "2023-01-26"
 },
@@ -60283,7 +60261,7 @@
 "u": "https://www.theneurondaily.com/",
 "d": "Get smarter about AI",
 "c": [
-34
+37
 ],
 "a": "2023-03-11",
 "r": 480033
@@ -60552,7 +60530,7 @@
 "u": "https://www.thegist.ai/",
 "d": "Summarize Slack with generative AI",
 "c": [
-34
+37
 ],
 "a": "2022-12-01"
 },
@@ -60667,7 +60645,7 @@
 "u": "https://thenews.im/",
 "d": "A clean, fast newsfeed that aggregates content from X, Reddit, newsletters, and curated news - personalized by your interests, with built-in paid promotion for tools and products.",
 "c": [
-34
+33
 ],
 "a": "2026-05-06"
 },
@@ -60744,7 +60722,7 @@
 "u": "https://www.theysaid.io/",
 "d": "Conversational AI surveys, interviews, user tests, polls",
 "c": [
-34
+37
 ],
 "a": "2025-03-11"
 },
@@ -60771,7 +60749,7 @@
 "u": "https://www.thind.dev/",
 "d": "We build you apps & MVP on a subscription",
 "c": [
-34
+12
 ],
 "a": "2023-07-27"
 },
@@ -60836,7 +60814,8 @@
 "u": "https://www.producthunt.com/posts/thinl-ink",
 "d": "A streamlined URL shortener and QR code generator",
 "c": [
-34
+29,
+53
 ],
 "a": "2024-06-13",
 "r": 4319
@@ -61145,7 +61124,7 @@
 "u": "https://tiiny.host/",
 "d": "The simplest web editor for any HTML template",
 "c": [
-34
+12
 ],
 "a": "2023-09-05",
 "r": 117604
@@ -61184,7 +61163,7 @@
 "u": "https://tilda.cc/lp/course-builder/",
 "d": "Create and launch courses seamlessly with Tilda",
 "c": [
-34
+33
 ],
 "a": "2024-03-30",
 "r": 9070
@@ -61392,7 +61371,7 @@
 "u": "https://chromewebstore.google.com/detail/tiny-podcasts/mleolcoofjackgkblpolibcdbcdbpohf",
 "d": "A simple podcast player for Google Chrome",
 "c": [
-34
+19
 ],
 "a": "2025-04-02",
 "r": 1
@@ -61530,7 +61509,7 @@
 "u": "https://tivazo.com/",
 "d": "Streamline time tracking for remote and on-site teams",
 "c": [
-34
+20
 ],
 "a": "2024-07-12"
 },
@@ -61729,7 +61708,7 @@
 "u": "https://tometoai.com/",
 "d": "AI engineering manager for startups",
 "c": [
-34
+37
 ],
 "a": "2025-03-11"
 },
@@ -61802,7 +61781,7 @@
 "u": "https://usetool.bar/",
 "d": "Comment & track issues directly on your website",
 "c": [
-34
+30
 ],
 "a": "2025-03-01"
 },
@@ -61970,7 +61949,7 @@
 "u": "https://www.topview.ai/ai-product-avatar?via=topview_ph",
 "d": "Holding and showcasing your products perfectly",
 "c": [
-34
+47
 ],
 "a": "2025-01-12",
 "r": 61878
@@ -62038,7 +62017,7 @@
 "u": "https://www.toughtongueai.com/",
 "d": "A multimodal agent to create, share and rehearse scenarios",
 "c": [
-34
+37
 ],
 "a": "2025-02-09"
 },
@@ -62219,7 +62198,7 @@
 "u": "https://www.translized.com/",
 "d": "Translation management made simple",
 "c": [
-34
+37
 ],
 "a": "2024-07-12"
 },
@@ -62286,7 +62265,7 @@
 "u": "https://www.readtrellis.com/",
 "d": "ChatGPT and GPT-3-powered textbook companion and tutor",
 "c": [
-34
+37
 ],
 "a": "2023-03-12"
 },
@@ -62295,7 +62274,8 @@
 "u": "https://trellis3d.co/",
 "d": "Transform images to 3d assets free",
 "c": [
-34
+37,
+46
 ],
 "a": "2024-12-31"
 },
@@ -62304,7 +62284,7 @@
 "u": "https://runtrellis.com/",
 "d": "Let swarm of agents automate your most manual PDF tasks",
 "c": [
-34
+37
 ],
 "a": "2025-01-10"
 },
@@ -62323,7 +62303,7 @@
 "u": "https://www.tremendo.studio/",
 "d": "Web Design & Art Direction Subscription",
 "c": [
-34
+14
 ],
 "a": "2025-05-01"
 },
@@ -62546,7 +62526,7 @@
 "u": "https://mylens.ai/apps/youtube",
 "d": "Go Deeper into Youtube Videos with AI",
 "c": [
-34
+37
 ],
 "a": "2024-09-23"
 },
@@ -62593,7 +62573,7 @@
 "u": "https://www.turbolens.io/",
 "d": "Fast, accurate OCR & insights from any images.",
 "c": [
-34
+17
 ],
 "a": "2024-11-21"
 },
@@ -63016,7 +62996,7 @@
 "u": "https://typedd.com/",
 "d": "Turn your social posts into blogs, newsletter & lead magnets",
 "c": [
-34
+33
 ],
 "a": "2024-09-04"
 },
@@ -63064,7 +63044,7 @@
 "u": "https://www.typeframes.com/",
 "d": "Video Creation for Makers",
 "c": [
-34
+41
 ],
 "a": "2024-02-06"
 },
@@ -63073,7 +63053,7 @@
 "u": "https://typefully.com/",
 "d": "Effortlessly publish on Twitter and LinkedIn, now with AI",
 "c": [
-34
+37
 ],
 "a": "2023-06-21",
 "r": 130504
@@ -63102,19 +63082,9 @@
 "u": "https://www.typelets.com/",
 "d": "Cloud-based file editing with generative AI",
 "c": [
-34
+37
 ],
 "a": "2024-07-05"
-},
-{
-"n": "Typescale",
-"u": "https://typescale.com/",
-"d": "Create stunning typography, generate CSS, find inspiration.",
-"c": [
-7
-],
-"a": "2023-11-16",
-"r": 483534
 },
 {
 "n": "Typeset.js (GitHub repo)",
@@ -63170,18 +63140,9 @@
 "u": "https://ask.typewriting.ai/",
 "d": "Chatbot that replaces forms",
 "c": [
-34
+37
 ],
 "a": "2025-05-22"
-},
-{
-"n": "Typicons",
-"u": "https://www.s-ings.com/typicons/",
-"d": "Typicons are free-to-use vector icons embedded in a webfont for easy use in any UI, whether it be on the web or in a native app.",
-"c": [
-5
-],
-"a": ""
 },
 {
 "n": "Typing Words GIF",
@@ -63424,7 +63385,7 @@
 "u": "https://chromewebstore.google.com/detail/ui-inspector/dadpnbadaicglhbgoboopllcbemfipoo",
 "d": "Edit web pages like Figma",
 "c": [
-34
+14
 ],
 "a": "2024-11-20",
 "r": 1
@@ -63472,7 +63433,7 @@
 "u": "https://www.uiplayground.app/",
 "d": "Play with native iOS user interface components on iPhone.",
 "c": [
-34
+36
 ],
 "a": "2025-05-03"
 },
@@ -63563,7 +63524,8 @@
 "u": "https://uidesign.ai/shopify/",
 "d": "AI Gen Shopify Sections, Landing Pages and Themes",
 "c": [
-34
+37,
+42
 ],
 "a": "2025-04-18"
 },
@@ -63676,7 +63638,7 @@
 "u": "https://www.uisnapper.xyz/",
 "d": "Turn any UI screenshot into AI prompts to clone with Cursor!",
 "c": [
-34
+37
 ],
 "a": "2025-06-06"
 },
@@ -63899,7 +63861,7 @@
 "u": "https://chromewebstore.google.com/detail/undash/aamagglgpiodjibjocdpophehmgmkpda",
 "d": "Makes AI text feel more human by removing em—dashes",
 "c": [
-34
+37
 ],
 "a": "2025-06-13",
 "r": 1
@@ -63909,7 +63871,7 @@
 "u": "https://www.underlayx.com/",
 "d": "Place shapes, text, and glowing effects behind your images",
 "c": [
-34
+17
 ],
 "a": "2024-12-29"
 },
@@ -64158,7 +64120,7 @@
 "u": "https://unschooler.me/",
 "d": "Personal AI mentor",
 "c": [
-34
+37
 ],
 "a": "2022-12-15"
 },
@@ -64208,16 +64170,6 @@
 4
 ],
 "a": "2024-03-11"
-},
-{
-"n": "Unsplash.it",
-"u": "https://picsum.photos/",
-"d": "Placeholders using a beautiful image gallery.",
-"c": [
-14
-],
-"a": "",
-"r": 390278
 },
 {
 "n": "unstated (GitHub repo)",
@@ -64290,7 +64242,7 @@
 "u": "https://ai.updf.com/",
 "d": "Chat with Any PDF and Ask AI Anything, Summarize, Translate.",
 "c": [
-34
+37
 ],
 "a": "2025-01-22",
 "r": 98762
@@ -64581,7 +64533,7 @@
 "u": "https://www.userevaluation.com/ai-curated-interviews",
 "d": "AI agent that conducts your user interviews",
 "c": [
-34
+37
 ],
 "a": "2024-12-24"
 },
@@ -64619,7 +64571,7 @@
 "u": "https://premast.com/",
 "d": "Cloud Storage for Your Presentations by Premast",
 "c": [
-34
+52
 ],
 "a": "2023-07-20"
 },
@@ -64666,7 +64618,7 @@
 "u": "https://www.usercall.co/",
 "d": "AI Voice User Interviews",
 "c": [
-34
+37
 ],
 "a": "2024-05-17"
 },
@@ -64714,7 +64666,7 @@
 "u": "https://pages.userpilot.com/surveys/",
 "d": "AI-powered in-app surveys with 30+ templates by Userpilot",
 "c": [
-34
+37
 ],
 "a": "2023-06-20",
 "r": 124409
@@ -65259,7 +65211,7 @@
 "u": "https://visualcovermaker.com/",
 "d": "Turn plain images into music covers",
 "c": [
-34
+45
 ],
 "a": "2024-12-26"
 },
@@ -65422,7 +65374,7 @@
 "u": "https://apps.apple.com/us/app/veed-captions-for-videos/id1634439688?pt=125296927&ct=product+hunt+launch+2023&mt=8",
 "d": "The simplest way to create engaging short-form videos.",
 "c": [
-34
+41
 ],
 "a": "2023-12-09",
 "r": 9
@@ -65469,7 +65421,7 @@
 "u": "https://www.vela.partners/",
 "d": "Invest in startups 10x more accurately with AI agents",
 "c": [
-34
+37
 ],
 "a": "2024-12-03"
 },
@@ -65637,7 +65589,7 @@
 "u": "https://www.verticalstudio.ai/stream",
 "d": "All your AI needs in one place.",
 "c": [
-34
+37
 ],
 "a": "2025-06-10"
 },
@@ -65761,7 +65713,7 @@
 "u": "https://www.videofast.gg/",
 "d": "Super easy online video editor",
 "c": [
-34
+41
 ],
 "a": "2024-07-10"
 },
@@ -65770,7 +65722,7 @@
 "u": "https://www.producthunt.com/posts/videogpt-by-veed",
 "d": "Generate amazing videos directly in ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-11-17",
 "r": 4319
@@ -65946,7 +65898,7 @@
 "u": "https://virtuall.pro/",
 "d": "Bring your 3D projects to life, faster than ever",
 "c": [
-34
+46
 ],
 "a": "2025-06-14"
 },
@@ -65975,7 +65927,7 @@
 "u": "https://visie.io/",
 "d": "A directory of photo, film and video professionals",
 "c": [
-34
+33
 ],
 "a": "2024-06-09",
 "r": 306284
@@ -66063,7 +66015,7 @@
 "u": "https://visualdebug.com/",
 "d": "A visual feedback tool for better client-dev communication",
 "c": [
-34
+30
 ],
 "a": "2023-04-13"
 },
@@ -66176,7 +66128,7 @@
 "u": "https://www.visus.ai/",
 "d": "Train your own ChatGPT AI on your knowledge base",
 "c": [
-34
+37
 ],
 "a": "2023-04-07"
 },
@@ -66339,7 +66291,7 @@
 "u": "https://voicezap.ai/",
 "d": "Trigger Zapier automations using your voice",
 "c": [
-34
+37
 ],
 "a": "2025-01-16"
 },
@@ -66376,7 +66328,7 @@
 "u": "https://voquill.com/",
 "d": "AI-powered dictation for Chrome",
 "c": [
-34
+37
 ],
 "a": "2025-08-05"
 },
@@ -66596,7 +66548,7 @@
 "u": "https://vercept.com/",
 "d": "AI agent that does tasks on your Mac",
 "c": [
-34
+37
 ],
 "a": "2025-05-06"
 },
@@ -66710,7 +66662,8 @@
 "u": "https://www.walksmart.ai/",
 "d": "Free walking tour generator",
 "c": [
-34
+29,
+37
 ],
 "a": "2024-11-04"
 },
@@ -66719,7 +66672,7 @@
 "u": "https://walling.app/",
 "d": "Turn your idea into a complete project in seconds with AI",
 "c": [
-34
+37
 ],
 "a": "2023-11-29",
 "r": 307393
@@ -66796,7 +66749,7 @@
 "u": "https://drinkwater.ai/",
 "d": "Build custom ChatGPTs that run automations",
 "c": [
-34
+37
 ],
 "a": "2023-02-03"
 },
@@ -66880,7 +66833,7 @@
 "u": "https://aaardvarkaccessibility.com/wcag-plain-english/",
 "d": "by AAArdvark",
 "c": [
-34
+35
 ],
 "a": "2025-05-12"
 },
@@ -66918,7 +66871,7 @@
 "u": "https://deepmind.google/technologies/weathernext/",
 "d": "Google's most advanced weather forecasting AI technology",
 "c": [
-34
+37
 ],
 "a": "2025-02-02",
 "r": 5303
@@ -66937,7 +66890,7 @@
 "u": "https://www.weavy.ai/",
 "d": "AI-powered design workflows, professional-grade control",
 "c": [
-34
+37
 ],
 "a": "2025-07-10",
 "r": 53376
@@ -67013,7 +66966,7 @@
 "u": "https://super.work/web-companion",
 "d": "Context-aware AI assistants in any web app",
 "c": [
-34
+37
 ],
 "a": "2025-07-17"
 },
@@ -67201,7 +67154,7 @@
 "u": "https://webdraw.com/",
 "d": "Explore, remix, and build AI apps with 50+ models",
 "c": [
-34
+37
 ],
 "a": "2025-02-20"
 },
@@ -67454,7 +67407,7 @@
 "u": "https://webstudio.is/",
 "d": "Webstudio is an Open Source Webflow alternative",
 "c": [
-34
+14
 ],
 "a": "2023-06-15",
 "r": 451737
@@ -67613,7 +67566,7 @@
 "u": "https://welma.org/",
 "d": "Understand and retain complex text with the help of AI",
 "c": [
-34
+37
 ],
 "a": "2023-01-30"
 },
@@ -67622,7 +67575,7 @@
 "u": "https://wevo.ai/takeapulse/",
 "d": "Instant UX analysis for websites and apps",
 "c": [
-34
+18
 ],
 "a": "2024-01-16",
 "r": 923685
@@ -67757,7 +67710,7 @@
 "u": "https://www.whatplugin.ai/",
 "d": "Easily find plugins for ChatGPT",
 "c": [
-34
+37
 ],
 "a": "2023-06-02"
 },
@@ -67863,7 +67816,7 @@
 "u": "https://whisperai.co/",
 "d": "Immediately start working with an AI professional",
 "c": [
-34
+37
 ],
 "a": "2024-01-16"
 },
@@ -67872,7 +67825,7 @@
 "u": "https://thisiswhitespace.com/",
 "d": "Design relief on your terms",
 "c": [
-34
+14
 ],
 "a": "2023-05-06"
 },
@@ -67918,7 +67871,8 @@
 "u": "https://whowhatwhyai.com/",
 "d": "The goldilocks of AI newsletters",
 "c": [
-34
+33,
+37
 ],
 "a": "2023-02-18"
 },
@@ -68082,7 +68036,7 @@
 "u": "https://windstatic.com/",
 "d": "Free Tailwind & Alpine elements/layouts ready to copy-paste",
 "c": [
-34
+36
 ],
 "a": "2023-02-26"
 },
@@ -68267,7 +68221,7 @@
 "u": "https://www.womp.com/",
 "d": "New way to 3D- Easy, fun, professional and goopy 3D.",
 "c": [
-34
+46
 ],
 "a": "2022-11-03"
 },
@@ -68304,7 +68258,7 @@
 "u": "https://wonderish.ai/",
 "d": "Canva of Vibe Coding",
 "c": [
-34
+14
 ],
 "a": "2025-06-18"
 },
@@ -68342,7 +68296,7 @@
 "u": "https://www.wordin.ai/",
 "d": "Write long content with AI without losing context",
 "c": [
-34
+37
 ],
 "a": "2025-08-09"
 },
@@ -68401,7 +68355,7 @@
 "u": "https://www.wordware.ai/",
 "d": "Your tool for building AI agents with natural language",
 "c": [
-34
+37
 ],
 "a": "2024-08-04",
 "r": 505083
@@ -68611,7 +68565,7 @@
 "u": "https://writee.in/",
 "d": "AI assisted writing platform for all your writing needs",
 "c": [
-34
+37
 ],
 "a": "2023-04-30"
 },
@@ -68648,7 +68602,7 @@
 "u": "https://writingmate.ai/",
 "d": "Free ChatGPT alternative that works as a Chrome extension",
 "c": [
-34
+37
 ],
 "a": "2023-02-10",
 "r": 545517
@@ -68679,7 +68633,7 @@
 "u": "https://www.xtovoice.com/",
 "d": "Analyze your X profile to generate a unique voice and avatar",
 "c": [
-34
+47
 ],
 "a": "2024-11-03"
 },
@@ -68716,7 +68670,8 @@
 "u": "https://xmind.ai/",
 "d": "Collaborative mind mapping tool enhanced with AI",
 "c": [
-34
+30,
+37
 ],
 "a": "2023-12-18",
 "r": 377845
@@ -68829,7 +68784,7 @@
 "u": "https://xsync.webflow.io/",
 "d": "Prevent class and variable duplication on Webflow projects",
 "c": [
-34
+14
 ],
 "a": "2024-03-22",
 "r": 3212
@@ -68923,7 +68878,7 @@
 "u": "https://www.ycode.com/ai",
 "d": "Start your website with AI",
 "c": [
-34
+37
 ],
 "a": "2025-06-19"
 },
@@ -69082,7 +69037,7 @@
 "u": "https://apps.apple.com/us/app/your-daily-minute/id6738890503?uo=2&partnerId=11&at=1000l6eA",
 "d": "AI-powered self journaling app",
 "c": [
-34
+37
 ],
 "a": "2025-01-31",
 "r": 9
@@ -69101,7 +69056,7 @@
 "u": "https://www.youraiscroll.com/",
 "d": "Effortlessly export chat history from 10 AI platforms",
 "c": [
-34
+37
 ],
 "a": "2025-07-21"
 },
@@ -69254,7 +69209,7 @@
 "u": "https://zapier.com/mcp",
 "d": "Connect your AI any app instantly.",
 "c": [
-34
+37
 ],
 "a": "2025-05-07",
 "r": 2848
@@ -69283,7 +69238,7 @@
 "u": "https://www.meetzario.com/",
 "d": "Get roasted from distraction to action by AI",
 "c": [
-34
+37
 ],
 "a": "2025-03-01"
 },
@@ -69331,7 +69286,7 @@
 "u": "https://zed.dev/ai",
 "d": "Code with LLMs",
 "c": [
-34
+37
 ],
 "a": "2024-08-24",
 "r": 16293
@@ -69350,7 +69305,7 @@
 "u": "https://fotographer.ai/zenctrl",
 "d": "Framework to generate multi-view images",
 "c": [
-34
+40
 ],
 "a": "2025-06-14"
 },
@@ -69465,7 +69420,7 @@
 "u": "https://zigma.io/",
 "d": "Connect your design files to production code in minutes",
 "c": [
-34
+32
 ],
 "a": "2024-09-13"
 },
@@ -69600,7 +69555,7 @@
 "u": "https://www.zozoapp.co/",
 "d": "Access ChatGPT and share content right from your keyboard",
 "c": [
-34
+37
 ],
 "a": "2023-05-20"
 },
@@ -69689,16 +69644,6 @@
 20
 ],
 "a": "2025-03-26"
-},
-{
-"n": "🌌 Night Owl",
-"u": "https://marketplace.visualstudio.com/items",
-"d": "A VS Code dark theme for contrast for nighttime coding",
-"c": [
-2
-],
-"a": "",
-"r": 30
 },
 {
 "n": "Are.na",
@@ -78751,14 +78696,6 @@
 "n": "Majesticons",
 "d": "Premium SVG icon library with multiple styles.",
 "u": "https://majesticons.com",
-"c": [
-5
-]
-},
-{
-"n": "Mono Icons",
-"d": "Mono Icons, a simple open source icon set.",
-"u": "https://icons.mono.company",
 "c": [
 5
 ]
