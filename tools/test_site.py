@@ -306,8 +306,8 @@ def main():
     # way. Each page's own depth decides how many ../ its asset paths need.
     print('\n-- asset paths match each page\'s depth')
     def depth_of(path):
-        parts = [p for p in path.split('/') if p]
-        return max(0, len(parts) - 1)
+        # /alternatives/ is served by alternatives/index.html: one level down
+        return len([p for p in path.split('/') if p])
     for label, path in (('the alternatives hub', 'alternatives/'),
                         ('an alternative page', 'alternatives/figma/'),
                         ('the news page', 'news/'),

@@ -1111,7 +1111,7 @@ SAVED_PAGE = """<!doctype html>
 def build_saved_page(cssver, favver, savedver, total_sites):
     page = (SAVED_PAGE.replace('__BASE__', BASE).replace('__CSS__', cssver)
             .replace('__FAV__', favver).replace('__SAVED__', savedver)
-            .replace('__COUNT_LINE__', 'Kept in this browser only. The index holds %s sites to save from.' % f"{total_sites:,}"))
+            .replace('__COUNT_LINE__', 'Saved in this browser. Sign in and the same list follows your account. The index holds %s sites to save from.' % f"{total_sites:,}"))
     d = ROOT / 'saved'
     d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(page, encoding='utf-8')
