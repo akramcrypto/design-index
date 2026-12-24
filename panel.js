@@ -138,7 +138,7 @@ export function start() {
       window.__PANEL_FB__ = { cfg: data.fb, up };
       const t = document.createElement('script');
       t.id = 'pnl-auth-s';
-      t.src = up + 'panel-auth.js';
+      t.src = up + 'panel-auth.js' + (data.pv ? '?v=' + data.pv : '');
       document.head.appendChild(t);
     }
   }

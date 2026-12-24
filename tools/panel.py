@@ -86,6 +86,9 @@ def write_json(data):
     fb = _firebase()
     if fb:
         payload['fb'] = fb
+        # the card's script gets a version, so a browser that cached an earlier
+        # build of it cannot keep running that one
+        payload['pv'] = _hash(os.path.join(ROOT, 'panel-auth.js'))
     path = os.path.join(ROOT, 'panel.json')
     body = json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n'
     if not os.path.exists(path) or open(path, encoding='utf-8').read() != body:
