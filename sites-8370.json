@@ -33,7 +33,7 @@
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 171
+"n": 172
 },
 {
 "id": "typography",
@@ -88,7 +88,7 @@
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 301
+"n": 302
 },
 {
 "id": "ux-research",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 486
+"n": 488
 },
 {
 "id": "instagram-tools",
@@ -153,7 +153,7 @@
 {
 "id": "collaboration-tools",
 "name": "Collaboration Tools",
-"n": 105
+"n": 106
 },
 {
 "id": "job-boards",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 781
+"n": 783
 },
 {
 "id": "most-searched",
@@ -252,7 +252,7 @@
 {
 "id": "ai-upscaling",
 "name": "AI Upscaling",
-"n": 9,
+"n": 10,
 "parent": 37
 },
 {
@@ -270,7 +270,7 @@
 {
 "id": "ai-design",
 "name": "AI Design & UI",
-"n": 29,
+"n": 30,
 "parent": 37
 },
 {
@@ -282,7 +282,7 @@
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 29,
+"n": 30,
 "parent": 37
 },
 {
@@ -79520,6 +79520,56 @@
 "d": "Gallery of dark mode websites",
 "c": [
 4
+],
+"a": "2026-12-24"
+},
+{
+"n": "Replicate",
+"u": "https://replicate.com",
+"d": "Run and fine-tune open source AI models through an API",
+"c": [
+37,
+53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Synthesys X",
+"u": "https://phedra.ai",
+"d": "Upscales and enhances images with AI",
+"c": [
+48,
+17
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kosy",
+"u": "https://kumospace.com",
+"d": "Always-on virtual office for remote teams",
+"c": [
+30,
+20
+],
+"a": "2026-12-24"
+},
+{
+"n": "Hyprnote",
+"u": "https://anarlog.so",
+"d": "Local AI notepad for meetings",
+"c": [
+20,
+37
+],
+"a": "2026-12-24"
+},
+{
+"n": "Designstripe",
+"u": "https://visual.app",
+"d": "Generates on-brand illustrations and designs",
+"c": [
+6,
+51
 ],
 "a": "2026-12-24"
 }
