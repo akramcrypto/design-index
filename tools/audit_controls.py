@@ -455,10 +455,15 @@ def main():
               dp.get('open') == '1' and dp.get('mainX', 0) > 200, json.dumps(dp)[:140])
         check('the desktop panel does not widen the page', (dp.get('scrollW') or 0) <= 1441,
               'scrollW %s' % dp.get('scrollW'))
+        mode_before = tab.js("document.getElementById('pnl').dataset.mode")
         tab.js("(function(){var b=document.querySelector('.pnl-rail-t');if(b)b.click();return 1})()")
         time.sleep(0.7)
+        rmode = tab.js("document.getElementById('pnl').dataset.mode")
         rw = tab.js("Math.round(document.getElementById('pnl').getBoundingClientRect().width)")
-        check('the rail state is the narrow icon column', 0 < (rw or 0) <= 90, '%spx wide' % rw)
+        check('the rail control flips between the icon column and the full panel',
+              rmode != mode_before and
+              ((rmode == 'rail' and 0 < (rw or 0) <= 90) or (rmode == 'full' and (rw or 0) > 200)),
+              '%s -> %s at %spx' % (mode_before, rmode, rw))
         shot(tab, os.path.join(a.shots, 'ctrl-15-panel-rail-1440.png'))
         tab.js("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));1")
         time.sleep(0.5)

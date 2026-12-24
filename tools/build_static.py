@@ -166,6 +166,10 @@ def root_rows(cats, sites, members, seq):
 def write_404(root_html, ncats):
     """A real page, not a dead end: same head, same header, a search that works."""
     head = root_html[:root_html.index('</head>') + 7]
+    # GitHub Pages serves this file from whatever path was asked for, so a
+    # relative stylesheet path resolves one level too deep and the page renders
+    # as bare HTML. A base tag pins every relative asset to the site root.
+    head = head.replace('<head>', '<head>\n<base href="%s">' % BASE, 1)
     head = head.replace('<title>Index \u00b7 design resources</title>',
                         '<title>Page not found | AKRAM / INDEX</title>')
     head = re.sub(r'<meta name="description" content="[^"]*">',
