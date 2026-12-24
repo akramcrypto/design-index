@@ -13,7 +13,7 @@
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 175
+"n": 176
 },
 {
 "id": "for-figma",
@@ -23,12 +23,12 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 637
+"n": 638
 },
 {
 "id": "icon-sets",
 "name": "Icon Sets",
-"n": 248
+"n": 249
 },
 {
 "id": "illustrations",
@@ -58,7 +58,7 @@
 {
 "id": "mockup-tools",
 "name": "Mockup Tools",
-"n": 108
+"n": 109
 },
 {
 "id": "builders",
@@ -73,7 +73,7 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 623
+"n": 625
 },
 {
 "id": "animation-tools",
@@ -83,12 +83,12 @@
 {
 "id": "for-notion",
 "name": "For Notion",
-"n": 73
+"n": 74
 },
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 308
+"n": 309
 },
 {
 "id": "ux-research",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 497
+"n": 498
 },
 {
 "id": "instagram-tools",
@@ -133,7 +133,7 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 114
+"n": 115
 },
 {
 "id": "sound-audio",
@@ -173,7 +173,7 @@
 {
 "id": "other",
 "name": "Other",
-"n": 938
+"n": 940
 },
 {
 "id": "accessibility",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 808
+"n": 809
 },
 {
 "id": "most-searched",
@@ -288,7 +288,7 @@
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 61
+"n": 62
 }
 ],
 "sites": [
@@ -80593,6 +80593,132 @@
 "n": "Slope",
 "u": "https://slopegame.io",
 "d": "The endless downhill runner that schools blocked and everyone kept playing.",
+"c": [
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Colorffy 2.0",
+"u": "https://colorffy.com/",
+"d": "Find or create harmonious color combinations",
+"c": [
+2
+],
+"a": "2021-10-09"
+},
+{
+"n": "Generatebg",
+"u": "https://www.generatebg.com/",
+"d": "AI Background Generator",
+"c": [
+17
+],
+"a": "2024-02-17"
+},
+{
+"n": "Helpedby AI",
+"u": "https://chat.helpedby.ai/",
+"d": "Revolutionize LLMs chat platform with pay-as-you-go pricing",
+"c": [
+37
+],
+"a": "2025-04-13"
+},
+{
+"n": "Kaiboard",
+"u": "https://kaiboard.com/",
+"d": "Supercharge your clipboard with LLMs",
+"c": [
+20
+],
+"a": "2025-03-27"
+},
+{
+"n": "MagiMaker",
+"u": "https://magimaker.com/",
+"d": "Harness Magic Design with Ease",
+"c": [
+14
+],
+"a": "2023-10-01"
+},
+{
+"n": "MoreDraw",
+"u": "https://moredraw.com/",
+"d": "Infinite canvas, AI integration, everything connected",
+"c": [
+14
+],
+"a": "2025-01-20"
+},
+{
+"n": "Mr Mockup",
+"u": "https://mrmockup.com/freebies",
+"d": "We build unique and professional mockups.",
+"c": [
+11
+],
+"a": "2022-03-14",
+"r": 388819
+},
+{
+"n": "Productive Compass",
+"u": "https://www.logisparks.com/productive-compass",
+"d": "The game-changing second brain & productivity Notion system",
+"c": [
+16
+],
+"a": "2023-09-11"
+},
+{
+"n": "ReferLink",
+"u": "https://referlink.xyz/home",
+"d": "Calendly for job referrals.",
+"c": [
+34
+],
+"a": "2023-11-20"
+},
+{
+"n": "RevMyWork.com",
+"u": "https://www.revmywork.com/",
+"d": "Get your work reviewed by experts. Review works get paid.",
+"c": [
+34
+],
+"a": "2023-08-28"
+},
+{
+"n": "Sesov",
+"u": "https://sesov.com/",
+"d": "Anonymous design feedback. Get a free evaluation of your work.",
+"c": [
+4
+],
+"a": ""
+},
+{
+"n": "Twitdget",
+"u": "https://twitdget.com/",
+"d": "Master X and AI Tools",
+"c": [
+26
+],
+"a": "2024-06-24"
+},
+{
+"n": "SVGmix",
+"d": "Search over 300,000 free SVG icons and illustrations.",
+"u": "https://svgmix.com",
+"c": [
+5
+]
+},
+{
+"n": "QuakeJS",
+"u": "https://quakejs.com",
+"d": "Quake III compiled to run in a browser tab, with bots and servers.",
 "c": [
 54
 ],
