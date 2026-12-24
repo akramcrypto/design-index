@@ -23,7 +23,7 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 638
+"n": 639
 },
 {
 "id": "icon-sets",
@@ -53,7 +53,7 @@
 {
 "id": "gradient-tools",
 "name": "Gradient Tools",
-"n": 42
+"n": 43
 },
 {
 "id": "mockup-tools",
@@ -103,12 +103,12 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 498
+"n": 499
 },
 {
 "id": "instagram-tools",
 "name": "Instagram Tools",
-"n": 7
+"n": 8
 },
 {
 "id": "logo-tools",
@@ -143,12 +143,12 @@
 {
 "id": "user-flow",
 "name": "User Flow",
-"n": 26
+"n": 27
 },
 {
 "id": "generators",
 "name": "Generators",
-"n": 320
+"n": 321
 },
 {
 "id": "collaboration-tools",
@@ -234,7 +234,7 @@
 {
 "id": "ai-music",
 "name": "AI Music",
-"n": 11,
+"n": 12,
 "parent": 37
 },
 {
@@ -80721,6 +80721,53 @@
 "d": "Quake III compiled to run in a browser tab, with bots and servers.",
 "c": [
 54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Boomy",
+"u": "https://boomy.com",
+"d": "Creates songs and distributes them to streaming",
+"c": [
+45
+],
+"a": "2026-12-24"
+},
+{
+"n": "Userflow",
+"u": "https://userflow.com",
+"d": "In-app product tours and onboarding flows",
+"c": [
+28,
+20
+],
+"a": "2026-12-24"
+},
+{
+"n": "Iconosquare",
+"u": "https://iconosquare.com",
+"d": "Instagram analytics and scheduling",
+"c": [
+21
+],
+"a": "2026-12-24"
+},
+{
+"n": "ShapeFactory",
+"u": "https://shapefactory.co",
+"d": "Logo, gradient and pattern generators",
+"c": [
+29,
+10
+],
+"a": "2026-12-24"
+},
+{
+"n": "Dark Design",
+"u": "https://dark.design",
+"d": "Gallery of dark mode websites",
+"c": [
+4
 ],
 "a": "2026-12-24"
 }
