@@ -964,6 +964,14 @@
 
   /* header home button: lands on the site root, never on a hash route */
   var HOME_SEL = '.ctl .home-btn:not(.news-btn):not(.saved-btn)';
+  (function fixHomeHref(){
+    /* a relative href on a nested page can resolve back to the page you are on;
+       if it does, point it at the index instead of reloading the same place */
+    var a = document.querySelector(HOME_SEL);
+    if (!a) return;
+    var here = location.href.split('#')[0];
+    if (a.href.split('#')[0] === here) a.href = DATA_BASE || './';
+  })();
   (function homeButton(){
     var ctl = document.querySelector('.ctl');
     if (!ctl || document.querySelector(HOME_SEL)) return;

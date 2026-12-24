@@ -1232,6 +1232,8 @@ def main():
                   'bricolage-latin-ext.woff2', 'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
                   'plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'og.png']:
             page = page.replace('href="%s' % a, 'href="../../%s' % a).replace('src="%s' % a, 'src="../../%s' % a)
+        # the header's home control has to leave the category, not reload it
+        page = page.replace('<a class="home-btn" href="./"', '<a class="home-btn" href="../../"')
         page = re.sub(r'<nav class="rail"[^>]*>.*?</nav>',
                       '<nav class="rail" id="rail" aria-label="Categories">\n' + sidebar(c['id'], '../../') + '\n</nav>',
                       page, flags=re.S)
