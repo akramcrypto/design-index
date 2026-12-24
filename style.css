@@ -967,7 +967,7 @@ html[lang="ar"] .alt-lead .ar,html[lang="ar"] .alt-best .ar{display:block}
 .pnl-t:active{transform:translateY(1px)}
 .pnl-t[aria-expanded="true"]{color:var(--ink); border-color:rgba(255,74,28,.5); background:rgba(255,74,28,.08)}
 
-.pnl-scrim{position:fixed; inset:0; z-index:67; background:rgba(6,6,8,.34)}
+.pnl-scrim{position:fixed; inset:0; z-index:67; background:rgba(6,6,8,.46)}
 @media (max-width:760px){
   .pnl-scrim{background:rgba(6,6,8,.58); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
   html.pnl-open,html.pnl-open body{overflow:hidden}
@@ -977,8 +977,8 @@ html[lang="ar"] .alt-lead .ar,html[lang="ar"] .alt-best .ar{display:block}
   position:fixed; z-index:68; top:calc(var(--top) + 12px); inset-inline-start:14px; bottom:14px;
   width:266px; display:flex; flex-direction:column; overflow:hidden;
   border-radius:20px; border:1px solid rgba(255,255,255,.12);
-  background:rgba(12,13,18,.74);
-  -webkit-backdrop-filter:blur(22px) saturate(150%); backdrop-filter:blur(22px) saturate(150%);
+  background:rgba(12,13,18,.9);
+  -webkit-backdrop-filter:blur(26px) saturate(150%); backdrop-filter:blur(26px) saturate(150%);
   box-shadow:0 34px 74px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.15);
   opacity:0; visibility:hidden; transform:translateY(-8px) scale(.985);
   transition:opacity .2s var(--ease), transform .26s var(--ease), width .26s var(--ease), visibility 0s linear .26s;
