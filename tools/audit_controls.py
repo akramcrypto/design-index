@@ -217,6 +217,27 @@ def main():
                   'lists %s, says %s, %s active' % (vis, want, on))
         tab.click('.seg-b[data-price="all"]', 0.6)
 
+        # --- the header home control has to leave the page it is on ---
+        home_path = base.replace('https://akramcrypto.github.io', '').rstrip('/')
+        for name, path in (('category', 'c/most-searched/'), ('news', 'news/'), ('saved', 'saved/'),
+                           ('404', '404.html')):
+            tab.go(base + path + cb, 1.8)
+            box = tab.js("""(function(){var a=document.querySelector('.ctl .home-btn:not(.news-btn):not(.saved-btn)');
+                if(!a) return 'none'; var b=a.getBoundingClientRect();
+                if(b.width<4||b.height<4) return 'invisible';
+                return JSON.stringify({href:a.getAttribute('href'), x:Math.round(b.x+b.width/2), y:Math.round(b.y+b.height/2)})})()""")
+            if not box or not box.startswith('{'):
+                check('the home control works on %s' % name, False, 'no usable control (%s)' % box)
+                continue
+            b = json.loads(box)
+            tab.cmd('Input.dispatchMouseEvent', type='mousePressed', x=b['x'], y=b['y'], button='left', clickCount=1)
+            tab.cmd('Input.dispatchMouseEvent', type='mouseReleased', x=b['x'], y=b['y'], button='left', clickCount=1)
+            time.sleep(1.6)
+            landed = (tab.js('location.pathname') or '').rstrip('/')
+            check('the home control leaves the %s page' % name, landed == home_path,
+                  'href %s landed on %s, wanted %s' % (b['href'], landed, home_path))
+        tab.go(base + 'c/most-searched/' + cb, 1.8)  # back where the sort checks start
+
         # --- sort ---
         orders = {}
         for b in json.loads(tab.js("JSON.stringify(Array.from(document.querySelectorAll('.seg-b[data-sort]')).map(function(x){return x.getAttribute('data-sort')}))")):
