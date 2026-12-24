@@ -128,9 +128,9 @@ def main():
         n_home = tab.js(VIS)
         printed = tab.js("document.getElementById('num').textContent")
         cats_listed = tab.js("document.querySelectorAll('#list .crow').length")
-        cats_nav = tab.js("document.querySelectorAll('.rail a.cat').length")
+        cats_nav = tab.js("document.querySelectorAll('.rail a.cat[href*=\"/c/\"]').length")
         check('home lists the category directory', cats_listed > 0, '%s rows' % cats_listed)
-        check('the directory and the rail agree on the category count', cats_listed == cats_nav,
+        check('the directory and the rail agree on the category count', cats_listed == cats_nav == 55,
               '%s listed, %s in the rail' % (cats_listed, cats_nav))
         check('home count is a real number', bool(re.match(r'^[\d,]+$', printed or '')), repr(printed))
         shot(tab, os.path.join(a.shots, 'ctrl-01-home-390.png'))
@@ -185,8 +185,11 @@ def main():
         bad = json.loads(tab.js(TAP) or '[]')
         check('every control is at least 28px', not bad, '; '.join(bad))
         f = json.loads(tab.js(FOCUS) or '{}')
-        check('search field shows a focus ring', f.get('outline', '').find('none') != 0 or f.get('shadow') not in ('', 'none'),
+        fb, fa = f.get('before', {}), f.get('after', {})
+        check('focusing the field changes its wrapper', fb.get('b') != fa.get('b') or fb.get('s') != fa.get('s'),
               json.dumps(f))
+        check('the search field itself fills the field height', (f.get('q') or {}).get('h', 0) >= 30,
+              'input is %spx tall' % (f.get('q') or {}).get('h'))
 
         # --- a category page: the price filter's own numbers ---
         tab.go(base + 'c/most-searched/' + cb, 2.0)
@@ -212,7 +215,7 @@ def main():
         orders = {}
         for b in json.loads(tab.js("JSON.stringify(Array.from(document.querySelectorAll('.seg-b[data-sort]')).map(function(x){return x.getAttribute('data-sort')}))")):
             tab.click('.seg-b[data-sort="%s"]' % b, 2.4)
-            first = tab.js("(document.querySelector('#list .row .row-n')||{}).textContent")
+            first = tab.js("(function(){var r=document.querySelector('#list .row');return r?(r.innerText||'').trim().slice(0,30):''})()")
             listed = tab.js(VIS)
             check('sort "%s" still lists rows' % b, listed > 0, '%s rows' % listed)
             on = tab.js("document.querySelectorAll('.seg-b.is-on[data-sort]').length")
@@ -221,9 +224,8 @@ def main():
         check('sorting changes the order', len(set(orders.values())) > 1, json.dumps(orders))
 
         # --- saved: star a row, then the saved page ---
-        tab.go(base + cb, 2.2)
         tab.js("localStorage.removeItem('idx-saved');1")
-        tab.go(base + cb, 2.2)
+        tab.go(base + 'c/most-searched/' + cb, 2.2)
         starred = tab.js("(document.querySelector('#list .row .row-n')||{}).textContent")
         tab.click('#list .row .row-fav', 0.8)
         saved = tab.js("localStorage.getItem('idx-saved')")

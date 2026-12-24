@@ -37,7 +37,7 @@ a{color:inherit}
   -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%);
   border-bottom:1px solid var(--line);
 }
-.mark{display:flex; align-items:center; justify-self:start; gap:0; text-decoration:none; padding:7px 2px; margin:-7px -2px;
+.mark{display:flex; align-items:center; justify-self:start; gap:0; text-decoration:none; padding:9px 3px; margin:-9px -3px;
   font-family:"JBM",ui-monospace,monospace; font-size:12.5px; letter-spacing:.18em; font-weight:600;
   line-height:1; white-space:nowrap}
 .mark-a{color:var(--ink)}
