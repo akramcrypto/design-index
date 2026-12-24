@@ -59,6 +59,42 @@ BAD_HOST = re.compile(r'^(github\.com|gist\.github\.com|raw\.githubusercontent\.
 BAD_PATH = re.compile(r'\.(png|jpe?g|gif|svg|webp|css|js|json|yml|yaml|md)$', re.I)
 
 
+DISCOVER = ['awesome design', 'awesome ui', 'awesome fonts', 'awesome icons',
+            'awesome illustration', 'awesome css', 'awesome accessibility',
+            'awesome figma', 'awesome mockup', 'awesome color', 'awesome 3d',
+            'awesome animation', 'awesome design system', 'awesome web design',
+            'awesome frontend', 'awesome creative']
+
+
+def discover():
+    """Find more curated lists through GitHub's own search, so the miner is not
+    limited to the repos I happen to remember."""
+    out = []
+    seen = set()
+    for q in DISCOVER:
+        url = ('https://api.github.com/search/repositories?q=' + q.replace(' ', '+') +
+               '+in:name&sort=stars&order=desc&per_page=4')
+        r = subprocess.run(['curl', '-sSL', '--max-time', '30', url], capture_output=True, text=True)
+        try:
+            items = json.loads(r.stdout or '{}').get('items', [])
+        except Exception:
+            continue
+        for it in items:
+            full = it.get('full_name')
+            if not full or full in seen or it.get('stargazers_count', 0) < 300:
+                continue
+            seen.add(full)
+            for br in ('main', 'master'):
+                raw = 'https://raw.githubusercontent.com/%s/%s/README.md' % (full, br)
+                head = subprocess.run(['curl', '-sSL', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '20', raw],
+                                      capture_output=True, text=True).stdout.strip()
+                if head == '200':
+                    out.append((full.replace('/', '-').lower(), raw))
+                    break
+    return out
+
+
+
 def norm(u):
     u = u.strip().rstrip('.,);')
     if not u.lower().startswith(('http://', 'https://')):
@@ -82,6 +118,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='/tmp/candidates.json')
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--discover', action='store_true')
     a = ap.parse_args()
 
     data = json.load(open(os.path.join(ROOT, open(os.path.join(ROOT, 'data-current.txt')).read().strip()),
@@ -91,6 +128,11 @@ def main():
         h = (urlsplit(s['u']).hostname or '').lower()
         have.add(h[4:] if h.startswith('www.') else h)
 
+    global SOURCES
+    if a.discover:
+        extra = discover()
+        print('discovered %d extra lists' % len(extra))
+        SOURCES = SOURCES + extra
     LINK = re.compile(r'\[([^\]\n]{2,90})\]\((https?://[^)\s]+)\)')
     seen, out, per_source = set(), [], {}
     for name, url in SOURCES:

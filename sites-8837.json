@@ -33,7 +33,7 @@
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 176
+"n": 177
 },
 {
 "id": "typography",
@@ -43,7 +43,7 @@
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 256
+"n": 257
 },
 {
 "id": "icon-finders",
@@ -68,7 +68,7 @@
 {
 "id": "font-tools",
 "name": "Font Tools",
-"n": 30
+"n": 31
 },
 {
 "id": "design-tools",
@@ -88,7 +88,7 @@
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 300
+"n": 303
 },
 {
 "id": "ux-research",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 671
+"n": 680
 },
 {
 "id": "other",
@@ -178,7 +178,7 @@
 {
 "id": "accessibility",
 "name": "Accessibility",
-"n": 168
+"n": 170
 },
 {
 "id": "uikits",
@@ -288,7 +288,7 @@
 {
 "id": "browser-games",
 "name": "Browser Games",
-"n": 36
+"n": 37
 }
 ],
 "sites": [
@@ -83838,6 +83838,128 @@
 "c": [
 33,
 54
+],
+"a": "2026-12-24"
+},
+{
+"n": "Sara Soueidan",
+"u": "https://sarasoueidan.com",
+"d": "Inclusive design and SVG writing from one of the clearest teachers in the field.",
+"c": [
+33,
+35
+],
+"a": "2026-12-24"
+},
+{
+"n": "Adam Silver",
+"u": "https://adamsilver.io",
+"d": "Form design and design system writing, practical and opinionated.",
+"c": [
+33,
+8
+],
+"a": "2026-12-24"
+},
+{
+"n": "Alastair Campbell",
+"u": "https://alastairc.uk",
+"d": "Accessibility and inclusive design notes from a long-time practitioner.",
+"c": [
+35,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "TextureKing",
+"u": "https://textureking.com",
+"d": "Free high-resolution textures for backgrounds, materials and mockups.",
+"c": [
+33,
+6
+],
+"a": "2026-12-24"
+},
+{
+"n": "Filter Forge",
+"u": "https://filterforge.com",
+"d": "Node-based texture and photo effect generator with a huge filter library.",
+"c": [
+17
+],
+"a": "2026-12-24"
+},
+{
+"n": "PNGGauntlet",
+"u": "https://pnggauntlet.com",
+"d": "Windows PNG compressor that runs several optimisers at once.",
+"c": [
+17
+],
+"a": "2026-12-24"
+},
+{
+"n": "Pngyu",
+"u": "https://nukesaq88.github.io/Pngyu",
+"d": "Drag-and-drop PNG compression with a live preview of the result.",
+"c": [
+17
+],
+"a": "2026-12-24"
+},
+{
+"n": "LinkedIn Learning",
+"u": "https://linkedin.com/learning",
+"d": "Course library that absorbed Lynda.com, heavy on design and software training.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Xelu Controller Prompts",
+"u": "https://thoseawesomeguys.com/prompts",
+"d": "Free keyboard and controller prompt packs used in most indie game UI.",
+"c": [
+33,
+54
+],
+"a": "2026-12-24"
+},
+{
+"n": "ShoeBox",
+"u": "https://renderhjs.net/shoebox",
+"d": "Small desktop tool for sprite sheets, texture packing and bitmap fonts.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "SnowB",
+"u": "https://snowb.org",
+"d": "Browser bitmap font generator that exports the font plus the descriptor file.",
+"c": [
+13
+],
+"a": "2026-12-24"
+},
+{
+"n": "LDtk",
+"u": "https://ldtk.io",
+"d": "Modern 2D level editor with an auto-layer system, used widely in indie games.",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Sprite Fusion",
+"u": "https://spritefusion.com",
+"d": "Free browser tilemap editor that exports straight to Unity and Godot.",
+"c": [
+33
 ],
 "a": "2026-12-24"
 }
