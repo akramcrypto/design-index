@@ -112,7 +112,7 @@ __ITEMS__
 ITEM = """    <li class="alt-item">
       <a class="alt-name" href="../../s/__SLUG__/">__NAME__</a>
       <p class="alt-why"><span class="en">__WHY_EN__</span><span class="ar">__WHY_AR__</span></p>
-      <p class="alt-meta"><span>__PRICE__</span><span dir="ltr">__DOMAIN__</span><a href="__URL__" target="_blank" rel="noopener noreferrer">Visit</a></p>
+      <p class="alt-meta">__PRICE_SPAN__<span dir="ltr">__DOMAIN__</span><a href="__URL__" target="_blank" rel="noopener noreferrer">Visit</a></p>
     </li>"""
 
 HUB = HEAD
@@ -126,9 +126,25 @@ def main():
     name = open(os.path.join(ROOT, 'data-current.txt')).read().strip()
     data = json.load(open(os.path.join(ROOT, name), encoding='utf-8'))
     sites = data['sites']
+    # some names exist twice in the index (an old domain and the current one, or a
+    # product page and a help page); the alternatives page has to point at the real one
+    PREFER = {
+        'sketch': 'sketch.com',
+        'framer': 'framer.com',
+        'adobe xd': 'products/xd.html',
+        'figma': 'figma.com/',
+        'notion': 'notion.so',
+        'suno': 'suno.com/',
+    }
     by_name = {}
     for s in sites:
-        by_name.setdefault(s['n'].strip().lower(), s)
+        k = s['n'].strip().lower()
+        want = PREFER.get(k)
+        if k in by_name:
+            if want and want in s['u'] and want not in by_name[k]['u']:
+                by_name[k] = s
+            continue
+        by_name[k] = s
     price = bs.load_pricing()
     cssver, favver = bs.css_version(), bs.fav_version()
 
@@ -144,7 +160,9 @@ def main():
             if not a or a['u'] == t['u']:
                 continue
             pv = price.get(norm_url(a['u']))
-            rows.append((a, why_en, why_ar, PRICE_WORD.get(pv, 'Not confirmed')))
+            # a known bucket is printed; an unknown one is left out rather than
+            # repeated on every card as a disclaimer
+            rows.append((a, why_en, why_ar, PRICE_WORD.get(pv, '')))
         if len(rows) < 4:
             print('  skip %s: only %d alternatives resolve' % (tool, len(rows)))
             continue
@@ -160,9 +178,9 @@ def main():
         items = '\n'.join(ITEM
                           .replace('__SLUG__', site_slug(a['u'], a['n']))
                           .replace('__NAME__', esc(a['n']))
-                          .replace('__WHY_EN__', esc(w_en))
+                          .replace('__WHY_EN__', esc(w_en[:1].upper() + w_en[1:]))
                           .replace('__WHY_AR__', esc(w_ar))
-                          .replace('__PRICE__', esc(pw))
+                          .replace('__PRICE_SPAN__', ('<span>%s</span>' % esc(pw)) if pw else '')
                           .replace('__DOMAIN__', esc(domain_of(a['u'])))
                           .replace('__URL__', esc(a['u']))
                           for a, w_en, w_ar, pw in rows)

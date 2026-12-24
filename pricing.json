@@ -1,11 +1,11 @@
 {
 "generated": "2026-12-20",
 "scope": "most-searched",
-"total": 353,
+"total": 356,
 "counts": {
 "free": 149,
 "paid": 50,
-"freemium": 61,
+"freemium": 64,
 "unconfirmed": 93
 },
 "sites": {
@@ -361,6 +361,9 @@
 "https://open-props.style": "free",
 "https://www.adobe.com/express/": "freemium",
 "https://placeit.net/": "paid",
-"https://www.apple.com/final-cut-pro/": "paid"
+"https://www.apple.com/final-cut-pro/": "paid",
+"https://create.vista.com": "freemium",
+"https://framerjs.com/": "freemium",
+"https://kapwing.com": "freemium"
 }
 }
