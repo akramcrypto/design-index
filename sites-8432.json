@@ -23,7 +23,7 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 635
+"n": 641
 },
 {
 "id": "icon-sets",
@@ -38,7 +38,7 @@
 {
 "id": "typography",
 "name": "Typography",
-"n": 323
+"n": 327
 },
 {
 "id": "design-systems",
@@ -68,7 +68,7 @@
 {
 "id": "font-tools",
 "name": "Font Tools",
-"n": 31
+"n": 33
 },
 {
 "id": "design-tools",
@@ -113,7 +113,7 @@
 {
 "id": "logo-tools",
 "name": "Logo Tools",
-"n": 67
+"n": 69
 },
 {
 "id": "placeholder-texts",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 666
+"n": 672
 },
 {
 "id": "other",
@@ -178,7 +178,7 @@
 {
 "id": "accessibility",
 "name": "Accessibility",
-"n": 171
+"n": 172
 },
 {
 "id": "uikits",
@@ -80040,6 +80040,123 @@
 "d": "Palette generator from Muzli",
 "c": [
 2
+],
+"a": "2026-12-24"
+},
+{
+"n": "29LT",
+"u": "https://29lt.com",
+"d": "Arabic and Latin type foundry from Beirut",
+"c": [
+7,
+13
+],
+"a": "2026-12-24"
+},
+{
+"n": "Alif Type",
+"u": "https://aliftype.com",
+"d": "Arabic typefaces designed for screens",
+"c": [
+7,
+13
+],
+"a": "2026-12-24"
+},
+{
+"n": "Tarek Atrissi Design",
+"u": "https://atrissi.com",
+"d": "Arabic typography and brand design studio",
+"c": [
+7,
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "RTL Styling 101",
+"u": "https://rtlstyling.com",
+"d": "Practical guide to building right-to-left interfaces",
+"c": [
+33,
+35
+],
+"a": "2026-12-24"
+},
+{
+"n": "Arabic Typography",
+"u": "https://arabictypography.com",
+"d": "Reference on Arabic letterforms and layout",
+"c": [
+7
+],
+"a": "2026-12-24"
+},
+{
+"n": "Design Observer",
+"u": "https://designobserver.com",
+"d": "Writing on design, culture and criticism",
+"c": [
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "It's Nice That",
+"u": "https://itsnicethat.com",
+"d": "Daily creative work from around the world",
+"c": [
+4,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Dezeen",
+"u": "https://dezeen.com",
+"d": "Architecture and design magazine",
+"c": [
+4,
+33
+],
+"a": "2026-12-24"
+},
+{
+"n": "Creative Review",
+"u": "https://creativereview.co.uk",
+"d": "Advertising and design industry magazine",
+"c": [
+33,
+4
+],
+"a": "2026-12-24"
+},
+{
+"n": "BP&O",
+"u": "https://bpando.org",
+"d": "Reviews of brand identity and packaging",
+"c": [
+4,
+22
+],
+"a": "2026-12-24"
+},
+{
+"n": "Identity Designed",
+"u": "https://identitydesigned.com",
+"d": "Identity work with the thinking behind it",
+"c": [
+4,
+22
+],
+"a": "2026-12-24"
+},
+{
+"n": "Design Week",
+"u": "https://designweek.co.uk",
+"d": "UK design industry news",
+"c": [
+33
 ],
 "a": "2026-12-24"
 }
