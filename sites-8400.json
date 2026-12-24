@@ -108,12 +108,12 @@
 {
 "id": "instagram-tools",
 "name": "Instagram Tools",
-"n": 8
+"n": 12
 },
 {
 "id": "logo-tools",
 "name": "Logo Tools",
-"n": 64
+"n": 65
 },
 {
 "id": "placeholder-texts",
@@ -133,12 +133,12 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 108
+"n": 111
 },
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 127
+"n": 128
 },
 {
 "id": "user-flow",
@@ -163,7 +163,7 @@
 {
 "id": "handoff",
 "name": "Handoff",
-"n": 23
+"n": 24
 },
 {
 "id": "resources",
@@ -198,7 +198,7 @@
 {
 "id": "ai-logo",
 "name": "AI Logo",
-"n": 11,
+"n": 12,
 "parent": 37
 },
 {
@@ -222,25 +222,25 @@
 {
 "id": "ai-games",
 "name": "AI Games",
-"n": 10,
+"n": 11,
 "parent": 37
 },
 {
 "id": "ai-voice",
 "name": "AI Voice & Audio",
-"n": 27,
+"n": 28,
 "parent": 37
 },
 {
 "id": "ai-music",
 "name": "AI Music",
-"n": 12,
+"n": 13,
 "parent": 37
 },
 {
 "id": "ai-3d",
 "name": "AI 3D",
-"n": 24,
+"n": 25,
 "parent": 37
 },
 {
@@ -258,7 +258,7 @@
 {
 "id": "ai-background-removal",
 "name": "AI Background Removal",
-"n": 10,
+"n": 11,
 "parent": 37
 },
 {
@@ -79758,6 +79758,102 @@
 "d": "Visual automation between apps",
 "c": [
 20
+],
+"a": "2026-12-24"
+},
+{
+"n": "Pixian",
+"u": "https://pixian.ai",
+"d": "Background removal API and web app",
+"c": [
+49
+],
+"a": "2026-12-24"
+},
+{
+"n": "Logomaster",
+"u": "https://logomaster.ai",
+"d": "Generates logos from a name and industry",
+"c": [
+39,
+22
+],
+"a": "2026-12-24"
+},
+{
+"n": "Lovo",
+"u": "https://lovo.ai",
+"d": "AI voice generator and video dubbing",
+"c": [
+44
+],
+"a": "2026-12-24"
+},
+{
+"n": "WavTool",
+"u": "https://wavtool.com",
+"d": "Browser music studio with an AI assistant",
+"c": [
+45,
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Preview",
+"u": "https://preview.app",
+"d": "Plan and schedule Instagram feeds",
+"c": [
+21,
+26
+],
+"a": "2026-12-24"
+},
+{
+"n": "Plann",
+"u": "https://plannthat.com",
+"d": "Instagram grid planning and scheduling",
+"c": [
+21
+],
+"a": "2026-12-24"
+},
+{
+"n": "SocialPilot",
+"u": "https://socialpilot.co",
+"d": "Social scheduling for teams and agencies",
+"c": [
+21,
+26
+],
+"a": "2026-12-24"
+},
+{
+"n": "ContentStudio",
+"u": "https://contentstudio.io",
+"d": "Content discovery and social scheduling",
+"c": [
+21,
+26
+],
+"a": "2026-12-24"
+},
+{
+"n": "Skybox",
+"u": "https://skybox.blockadelabs.com",
+"d": "Generates 360 degree worlds for games",
+"c": [
+43,
+46
+],
+"a": "2026-12-24"
+},
+{
+"n": "Measure",
+"u": "https://measure.com",
+"d": "Design handoff with specs and versions",
+"c": [
+32
 ],
 "a": "2026-12-24"
 }
