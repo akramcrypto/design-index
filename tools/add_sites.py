@@ -16,9 +16,12 @@ under two domains.
 On success the data file is rewritten as sites-<count>.json and data-current.txt
 points at it, which is what the builder reads.
 """
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, urlunsplit
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_urls import check  # same two-pass check the batch runner uses
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
@@ -51,22 +54,6 @@ def norm_url(u):
 
 def name_key(n):
     return re.sub(r'[^a-z0-9]', '', (n or '').lower())
-
-
-def check(url):
-    """Return (ok, final_url, status). A browser-like GET, following redirects."""
-    args = ['curl', '-sSL', '--max-time', '25', '--compressed',
-            '-A', UA, '-H', 'Accept: text/html,application/xhtml+xml',
-            '-H', 'Accept-Language: en-US,en;q=0.9',
-            '-o', '/dev/null', '-w', '%{http_code} %{url_effective}', url]
-    try:
-        out = subprocess.run(args, capture_output=True, text=True, timeout=40).stdout.strip()
-    except subprocess.TimeoutExpired:
-        return False, url, 'timeout'
-    parts = out.split(' ', 1)
-    code = parts[0] if parts else '000'
-    final = parts[1] if len(parts) > 1 else url
-    return code.startswith('2'), final, code
 
 
 def main():
@@ -121,17 +108,19 @@ def main():
         results = list(ex.map(lambda c: (c, check(c['u'])), cands))
 
     accepted = []
-    for c, (ok, final, code) in results:
+    for c, r in results:
+        ok, final, code = r['ok'], r.get('final') or c['u'], r.get('code')
         if not ok:
             dropped.append({'u': c['u'], 'why': 'HTTP %s' % code})
             continue
         fh = norm_host(final)
         if fh and fh != norm_host(c['u']):
-            if fh in seen_host:
-                dropped.append({'u': c['u'], 'why': 'redirects to an existing entry %s' % seen_host[fh]['u']})
-                continue
-            c['u'] = norm_url(final)
-            c['redirect'] = final
+            # a moved domain is either a duplicate of something already in the
+            # index or a lapsed domain pointed somewhere else; neither ships
+            why = ('redirects to an existing entry %s' % seen_host[fh]['u']) if fh in seen_host \
+                else ('redirects to a different host, %s' % final)
+            dropped.append({'u': c['u'], 'why': why})
+            continue
         c['c'] = [idx[i] for i in c['c']]
         accepted.append(c)
 
