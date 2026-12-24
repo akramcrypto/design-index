@@ -80,7 +80,8 @@ def main():
     check('sitemap.xml is served', code == 200, 'status %s' % code)
     locs = re.findall(r'<loc>([^<]+)</loc>', sm)
     alt_urls = [u for u in locs if '/alternatives/' in u]
-    expect = 1 + 1 + n_cats + 1 + n_sites + len(alt_urls)   # root, news, categories, saved, one per site, the alternatives set
+    # root, news, categories, saved, privacy, one per site, the alternatives set
+    expect = 1 + 1 + n_cats + 1 + 1 + n_sites + len(alt_urls)
     check('sitemap lists every page', len(locs) == expect, '%d urls, expected %d' % (len(locs), expect))
     check('sitemap carries the alternatives pages', len(alt_urls) >= 5 and
           any(u.rstrip('/').endswith('/alternatives') for u in alt_urls), '%d alternatives urls' % len(alt_urls))
@@ -267,7 +268,13 @@ def main():
     check('account page has the account block', 'id="acct"' in acct)
     check('account page is not indexed', 'name="robots" content="noindex' in acct)
     check('account page carries the same header', 'class="saved-btn"' in acct)
-    check('account page states its real state', 'data-state="loading"' in acct)
+    # the page must say which state it is in, and with no config it has to say so
+    # in the markup itself, because no script runs on it at all
+    if 'window.__FB__' in acct:
+        check('account page states its real state', 'data-state="loading"' in acct)
+    else:
+        check('account page says sign-in is not set up',
+              'data-state="unconfigured"' in acct and 'Sign-in is not set up' in acct)
     if 'window.__FB__' in acct:
         check('a config present means account.js is loaded', 'account.js?v=' in acct)
         check('the injected config carries no private key',
