@@ -47,12 +47,14 @@ function paint(slot, up, state) {
       : '<span class="pnl-av pnl-av-ph" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.4a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM2.9 13.6c0-2.2 2.3-3.6 5.1-3.6s5.1 1.4 5.1 3.6"/></svg></span>';
     slot.innerHTML = `<a class="pnl-user" href="${esc(up + 'account/')}" title="Your account">${photo}` +
       `<span class="pnl-l"><b>${esc(u.displayName || 'Signed in')}</b>` +
-      `<small dir="ltr">${esc(u.email || '')}</small></span></a>`;
+      `<small dir="ltr">${esc(u.email || '')}</small></span>` +
+      '<span class="pnl-chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a>';
     return;
   }
   slot.innerHTML = `<a class="pnl-signin" href="${esc(up + 'account/')}">` +
     '<span class="pnl-av pnl-av-ph" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.4a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM2.9 13.6c0-2.2 2.3-3.6 5.1-3.6s5.1 1.4 5.1 3.6"/></svg></span>' +
-    '<span class="pnl-l">Sign in with Google</span></a>';
+    '<span class="pnl-l">Sign in with Google</span>' +
+    '<span class="pnl-chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a>';
 }
 
 export async function mount(slot, cfg, up) {

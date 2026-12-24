@@ -62,17 +62,7 @@ export function start() {
 
   function place() {
     if (!panel) return;
-    const rail = document.querySelector('.rail');
-    if (wide() || !rail) {
-      panel.style.insetInlineStart = '';
-      panel.style.width = '';
-      return;
-    }
-    const r = rail.getBoundingClientRect();
-    if (r.width > 0) fullW = Math.round(r.width);
-    const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
-    panel.style.insetInlineStart = Math.round(rtl ? (window.innerWidth - r.right) : r.left) + 'px';
-    panel.style.width = (railMode && fullW ? 70 : fullW || 266) + 'px';
+    panel.style.width = rail ? '74px' : '';
   }
 
   function build(data) {
@@ -91,6 +81,7 @@ export function start() {
 
     scrim = el('<div class="pnl-scrim" hidden></div>');
     panel = el(`<aside class="pnl" id="pnl" aria-label="Menu" data-open="0"${rail ? ' data-mode="rail"' : ' data-mode="full"'}>
+      <div class="pnl-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="pnl-head">
         <span class="pnl-title">Menu</span>
         <button class="pnl-x-t" type="button" aria-label="Close menu" title="Close menu">
@@ -102,6 +93,7 @@ export function start() {
       </div>
       <div class="pnl-scroll">
         <nav class="pnl-nav" aria-label="Sections">${sections}</nav>
+        <div class="pnl-div" role="presentation"></div>
         <p class="pnl-h">Categories</p>
         <nav class="pnl-cats" aria-label="Categories">${cats}</nav>
         ${foot}
@@ -112,6 +104,7 @@ export function start() {
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8.4a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM2.9 13.6c0-2.2 2.3-3.6 5.1-3.6s5.1 1.4 5.1 3.6"/></svg>
           </span>
           <span class="pnl-l">Sign in with Google</span>
+          <span class="pnl-chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
         </a>
       </div>
     </aside>`);
