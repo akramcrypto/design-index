@@ -8,22 +8,22 @@
 {
 "id": "stock-videos",
 "name": "Stock Videos",
-"n": 70
+"n": 73
 },
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 177
+"n": 178
 },
 {
 "id": "for-figma",
 "name": "For Figma",
-"n": 156
+"n": 157
 },
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 641
+"n": 644
 },
 {
 "id": "icon-sets",
@@ -33,7 +33,7 @@
 {
 "id": "illustrations",
 "name": "Illustrations",
-"n": 174
+"n": 175
 },
 {
 "id": "typography",
@@ -43,7 +43,7 @@
 {
 "id": "design-systems",
 "name": "Design Systems",
-"n": 261
+"n": 262
 },
 {
 "id": "icon-finders",
@@ -58,12 +58,12 @@
 {
 "id": "mockup-tools",
 "name": "Mockup Tools",
-"n": 109
+"n": 110
 },
 {
 "id": "builders",
 "name": "Builders",
-"n": 167
+"n": 171
 },
 {
 "id": "font-tools",
@@ -73,27 +73,27 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 616
+"n": 621
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 141
+"n": 142
 },
 {
 "id": "for-notion",
 "name": "For Notion",
-"n": 72
+"n": 73
 },
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 303
+"n": 306
 },
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 121
+"n": 122
 },
 {
 "id": "designer-podcasts",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 493
+"n": 499
 },
 {
 "id": "instagram-tools",
@@ -123,7 +123,7 @@
 {
 "id": "prototyping",
 "name": "Prototyping",
-"n": 49
+"n": 50
 },
 {
 "id": "wireframe-tools",
@@ -133,7 +133,7 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 111
+"n": 113
 },
 {
 "id": "sound-audio",
@@ -158,12 +158,12 @@
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 50
+"n": 51
 },
 {
 "id": "handoff",
 "name": "Handoff",
-"n": 24
+"n": 26
 },
 {
 "id": "resources",
@@ -183,12 +183,12 @@
 {
 "id": "uikits",
 "name": "UI Kits & CSS",
-"n": 627
+"n": 629
 },
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 785
+"n": 789
 },
 {
 "id": "most-searched",
@@ -204,13 +204,13 @@
 {
 "id": "ai-photo",
 "name": "AI Photo",
-"n": 42,
+"n": 45,
 "parent": 37
 },
 {
 "id": "ai-video",
 "name": "AI Video",
-"n": 41,
+"n": 42,
 "parent": 37
 },
 {
@@ -228,13 +228,13 @@
 {
 "id": "ai-voice",
 "name": "AI Voice & Audio",
-"n": 28,
+"n": 31,
 "parent": 37
 },
 {
 "id": "ai-music",
 "name": "AI Music",
-"n": 13,
+"n": 16,
 "parent": 37
 },
 {
@@ -258,7 +258,7 @@
 {
 "id": "ai-background-removal",
 "name": "AI Background Removal",
-"n": 11,
+"n": 13,
 "parent": 37
 },
 {
@@ -270,19 +270,19 @@
 {
 "id": "ai-design",
 "name": "AI Design & UI",
-"n": 32,
+"n": 34,
 "parent": 37
 },
 {
 "id": "ai-presentations",
 "name": "AI Presentations",
-"n": 22,
+"n": 24,
 "parent": 37
 },
 {
 "id": "ai-code",
 "name": "AI Code",
-"n": 46,
+"n": 48,
 "parent": 37
 },
 {
@@ -80383,6 +80383,376 @@
 33
 ],
 "a": "2026-12-24"
+},
+{
+"n": "Webflow",
+"u": "https://webflow.com/",
+"d": "Visual web development that outputs clean HTML and CSS",
+"c": [
+12
+]
+},
+{
+"n": "Framer",
+"u": "https://www.framer.com/",
+"d": "Design and publish a site without a developer",
+"c": [
+12,
+14
+]
+},
+{
+"n": "Sketch",
+"u": "https://www.sketch.com/",
+"d": "Mac design app for interfaces",
+"c": [
+14
+]
+},
+{
+"n": "Tailwind CSS",
+"u": "https://tailwindcss.com/",
+"d": "Utility-first CSS framework",
+"c": [
+36,
+53
+]
+},
+{
+"n": "ElevenLabs",
+"u": "https://elevenlabs.io/",
+"d": "Text to speech and voice cloning",
+"c": [
+44
+]
+},
+{
+"n": "Obsidian",
+"u": "https://obsidian.md/",
+"d": "Local-first notes in Markdown",
+"c": [
+20
+]
+},
+{
+"n": "Mistral",
+"u": "https://mistral.ai/",
+"d": "Open and commercial language models",
+"c": [
+37
+]
+},
+{
+"n": "Hugging Face",
+"u": "https://huggingface.co/",
+"d": "Models, datasets and demos",
+"c": [
+37,
+53
+]
+},
+{
+"n": "Affinity Photo",
+"u": "https://affinity.serif.com/photo/",
+"d": "Professional photo editing, one payment",
+"c": [
+17
+]
+},
+{
+"n": "Placeit",
+"u": "https://placeit.net/",
+"d": "Mockups and design templates",
+"c": [
+11
+]
+},
+{
+"n": "Evernote",
+"u": "https://evernote.com/",
+"d": "Notes and web clipping across devices",
+"c": [
+20
+]
+},
+{
+"n": "Final Cut Pro",
+"u": "https://www.apple.com/final-cut-pro/",
+"d": "Professional video editing on Mac",
+"c": [
+1
+]
+},
+{
+"n": "CapCut",
+"u": "https://www.capcut.com/",
+"d": "Video editor for short-form content",
+"c": [
+26,
+1
+]
+},
+{
+"n": "Adobe Color",
+"u": "https://color.adobe.com/",
+"d": "Colour wheel and palette explorer",
+"c": [
+2
+]
+},
+{
+"n": "Riffusion",
+"u": "https://www.riffusion.com/",
+"d": "Generates music and stems from prompts",
+"c": [
+45
+]
+},
+{
+"n": "Beautiful.ai",
+"u": "https://www.beautiful.ai/",
+"d": "Slides that lay themselves out",
+"c": [
+52
+]
+},
+{
+"n": "Tilda",
+"u": "https://tilda.cc/",
+"d": "Block-based website builder",
+"c": [
+12
+]
+},
+{
+"n": "Framer Motion",
+"u": "https://www.framer.com/motion/",
+"d": "Animation library for React",
+"c": [
+15
+]
+},
+{
+"n": "Figma",
+"u": "https://www.figma.com/",
+"d": "Collaborative interface design in the browser",
+"c": [
+14,
+24
+]
+},
+{
+"n": "Notion",
+"u": "https://www.notion.so/",
+"d": "Docs, wikis and project pages in one workspace",
+"c": [
+20,
+16
+]
+},
+{
+"n": "Suno",
+"u": "https://suno.com/",
+"d": "Full songs from a text prompt",
+"c": [
+45
+]
+},
+{
+"n": "Adobe Photoshop",
+"u": "https://www.adobe.com/products/photoshop.html",
+"d": "Photo editing and compositing",
+"c": [
+17,
+14
+]
+},
+{
+"n": "Adobe Illustrator",
+"u": "https://www.adobe.com/products/illustrator.html",
+"d": "Vector drawing and illustration",
+"c": [
+14,
+6
+]
+},
+{
+"n": "Adobe Premiere Pro",
+"u": "https://www.adobe.com/products/premiere.html",
+"d": "Video editing for film and social",
+"c": [
+1
+]
+},
+{
+"n": "Krea",
+"u": "https://www.krea.ai/",
+"d": "Real-time image and video generation canvas",
+"c": [
+40,
+51
+]
+},
+{
+"n": "Craft",
+"u": "https://www.craft.do/",
+"d": "Documents and notes with a design eye",
+"c": [
+20
+]
+},
+{
+"n": "Dorik",
+"u": "https://dorik.com/",
+"d": "No-code website builder with AI text",
+"c": [
+12
+]
+},
+{
+"n": "Clipdrop",
+"u": "https://clipdrop.co/",
+"d": "Background removal, upscaling and cleanup tools",
+"c": [
+49,
+17
+]
+},
+{
+"n": "Slazzer",
+"u": "https://www.slazzer.com/",
+"d": "Background removal for photos and cars",
+"c": [
+49
+]
+},
+{
+"n": "Supernova",
+"u": "https://www.supernova.io/",
+"d": "Design system platform with docs and code",
+"c": [
+8,
+32
+]
+},
+{
+"n": "Flowbite",
+"u": "https://flowbite.com/",
+"d": "Tailwind components and blocks",
+"c": [
+36
+]
+},
+{
+"n": "Recraft",
+"u": "https://www.recraft.ai/",
+"d": "Generates vector art and brand images",
+"c": [
+40,
+51
+]
+},
+{
+"n": "Adobe Firefly",
+"u": "https://firefly.adobe.com/",
+"d": "Adobe's generative image and video tools",
+"c": [
+40,
+41
+]
+},
+{
+"n": "Murf",
+"u": "https://murf.ai/",
+"d": "Text to speech for narration",
+"c": [
+44
+]
+},
+{
+"n": "Speechify",
+"u": "https://speechify.com/",
+"d": "Turns text into speech you can listen to",
+"c": [
+44,
+20
+]
+},
+{
+"n": "Beatoven",
+"u": "https://www.beatoven.ai/",
+"d": "Background music generated for video",
+"c": [
+45
+]
+},
+{
+"n": "Decktopus",
+"u": "https://www.decktopus.com/",
+"d": "Deck generator with a built-in form",
+"c": [
+52
+]
+},
+{
+"n": "Perplexity",
+"u": "https://www.perplexity.ai/",
+"d": "Search with cited answers",
+"c": [
+37,
+20
+]
+},
+{
+"n": "Claude",
+"u": "https://claude.ai/",
+"d": "AI assistant for writing and code",
+"c": [
+37
+]
+},
+{
+"n": "Adobe Express",
+"u": "https://www.adobe.com/express/",
+"d": "Quick graphics and social posts",
+"c": [
+26
+]
+},
+{
+"n": "Coroflot",
+"u": "https://www.coroflot.com/",
+"d": "Creative portfolios and jobs",
+"c": [
+31,
+4
+]
+},
+{
+"n": "Nicely Done",
+"u": "https://nicelydone.club/",
+"d": "Product design patterns library",
+"c": [
+4,
+18
+]
+},
+{
+"n": "Screenlane",
+"u": "https://pageflows.com/",
+"d": "Recorded user flows from real products",
+"c": [
+4
+]
+},
+{
+"n": "Figma Tokens",
+"u": "https://tokens.studio/",
+"d": "Design tokens inside Figma",
+"c": [
+32,
+3
+]
 }
 ]
 }

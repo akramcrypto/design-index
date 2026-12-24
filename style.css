@@ -905,3 +905,27 @@ body, .nm, .ds, .crow-t, .crow-s, .title, .site-title, .site-desc, .rel-n, .rel-
   box-shadow:0 34px 74px rgba(0,0,0,.55), 0 8px 22px rgba(0,0,0,.4),
              inset 0 1px 0 rgba(255,255,255,.15);
 }
+
+/* ---------- alternatives pages ----------
+   both languages are in the markup; the language switch shows one of them */
+.alt-lead{margin:14px 0 4px;max-width:62ch;line-height:1.65;color:var(--mute)}
+.alt-best{margin:0 0 18px;max-width:62ch;line-height:1.7;color:var(--ink)}
+.alt-h{margin:26px 0 12px;font-family:"JBM",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute)}
+.alt-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alt-item{border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.045);
+  padding:14px 16px}
+.alt-item a.alt-name{color:var(--ink);font-weight:600;text-decoration:none;font-size:1.02rem}
+.alt-item a.alt-name:hover{color:var(--acc)}
+.alt-why{margin:6px 0 8px;line-height:1.6;color:var(--mute);font-size:.94rem}
+.alt-meta{font-family:"JBM",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
+.alt-meta a{color:var(--dim);text-decoration:none}
+.alt-meta a:hover{color:var(--acc)}
+html[lang="ar"] .alt-lead,html[lang="ar"] .alt-best,html[lang="ar"] .alt-why{line-height:1.9}
+html[lang="ar"] .alt-item a.alt-name{font-family:"PlexArabic","Bricolage",sans-serif}
+.ar{display:none}
+html[lang="ar"] .en{display:none}
+html[lang="ar"] .ar{display:inline}
+html[lang="ar"] .alt-lead .ar,html[lang="ar"] .alt-best .ar{display:block}
+.en,html[lang="ar"] .ar{unicode-bidi:isolate}
