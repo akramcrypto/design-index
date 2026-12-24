@@ -119,6 +119,18 @@
     } catch (e) { return []; }
   }
 
+  /* replace the whole list: an account sync needs to write what the server has,
+     not merge into what the tab already holds */
+  function replace(list) {
+    var clean = (Array.isArray(list) ? list : []).filter(function (x) {
+      return x && typeof x.u === 'string' && x.u;
+    }).map(function (x) {
+      return { u: x.u, n: x.n || '', d: x.d || '', c: x.c || '', s: x.s || '' };
+    });
+    write(clean);
+    return clean;
+  }
+
   var onChange = null, onToggle = null;
 
   /* pages without app.js (site pages, /saved/) still get a working search box */
@@ -139,7 +151,7 @@
   }
 
   window.FAV = {
-    list: read, has: has, find: find, add: add, remove: remove, toggle: toggle,
+    list: read, has: has, find: find, add: add, remove: remove, toggle: toggle, replace: replace,
     sync: sync, shareToken: shareToken, readToken: readToken, key: key,
     onChange: function (fn) { onChange = fn; },
     onToggle: function (fn) { onToggle = fn; }

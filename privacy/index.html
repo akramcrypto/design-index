@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy | AKRAM / INDEX</title>
+<meta name="description" content="What the index stores, where, why, and how to delete it.">
+
+<link rel="canonical" href="https://akramcrypto.github.io/design-index/privacy/">
+<meta property="og:title" content="Privacy | AKRAM / INDEX">
+<meta property="og:description" content="What the index stores, where, why, and how to delete it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akramcrypto.github.io/design-index/privacy/">
+<meta property="og:image" content="https://akramcrypto.github.io/design-index/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css?v=6cc80b9a">
+</head>
+<body data-page="privacy" data-base="../">
+<header class="top">
+  <a class="mark" href="../" aria-label="AKRAM / INDEX, home" dir="ltr"><span class="mark-a" aria-hidden="true">αƙɾαɱ ʅɱ</span></a>
+  <div class="find">
+    <svg class="find-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4L14 14"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search every site" aria-label="Search every site">
+  </div>
+  <div class="ctl">
+    <a class="home-btn" href="../" aria-label="Home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 7.6 8 2.6l5.4 5M4.2 6.6V13.2h7.6V6.6"/></svg><span>Home</span></a>
+    <a class="saved-btn" href="../saved/" aria-label="Saved sites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9L2.4 6.3l3.9-.5z"/></svg><span>Saved</span><span class="saved-n" hidden></span></a>
+    <a class="home-btn news-btn" href="../news/" aria-label="News"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 3.6h8.2v8.8H2.2z"/><path d="M10.4 6.2h3.4v6.2h-3.4"/><path d="M4.4 6.2h3.8M4.4 8.6h3.8M4.4 11h2.4"/></svg><span>News</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
+  </div>
+</header>
+<main class="site-main">
+  <p class="site-crumb"><a href="../">Index</a> <span aria-hidden="true">/</span> <span>Privacy</span></p>
+  <h1 class="site-title">Privacy</h1>
+  <p class="alt-lead">Plain version: the index is a static site. Nothing is tracked, there are no analytics, and if you never sign in, nothing you do here leaves your browser.</p>
+
+  <h2 class="alt-h">If you do not sign in</h2>
+  <p class="alt-best">Your saved sites are kept in this browser's own storage, on this device. No request carries them anywhere. Clearing site data deletes them.</p>
+
+  <h2 class="alt-h">If you sign in with Google</h2>
+  <p class="alt-best">Google tells this site your name, email address and profile photo, and a stable account id. That is all that is asked for, and it is used for one thing: to show you your own list and to know which list is yours.</p>
+  <p class="alt-best">Your saved sites are stored in Google Cloud Firestore, in a document that only your account can read or write. The rules on the database refuse every other request, including listing the collection or reading anyone else's document.</p>
+  <p class="alt-best">No analytics, no advertising, no sharing with anyone else. There is no server of mine in the middle: the browser talks to Google directly.</p>
+
+  <h2 class="alt-h">Deleting it</h2>
+  <p class="alt-best">Sign in, open the account page and press "Delete what is stored". That removes the document from Firestore. Your browser copy stays until you clear it on the saved page. You can also revoke this site's access from your Google account's security page at any time.</p>
+
+  <h2 class="alt-h">What is public</h2>
+  <p class="alt-best">The Firebase web configuration in the page source is public by design; it identifies the project, it does not grant access. The database rules are what protect the data.</p>
+
+  <p class="alt-best"><a href="../account/">Back to the account page</a></p>
+  <footer class="foot">
+    <p class="foot-a">By akram</p>
+    <p class="foot-m"><a href="../privacy/">Privacy</a></p>
+  </footer>
+</main>
+<script src="../fav.js?v=b5cf69e6"></script>
+
+</body>
+</html>

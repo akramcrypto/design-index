@@ -260,6 +260,29 @@ def main():
     check('saved page can take a shared list', 'id="import"' in saved)
     check('saved page canonical', ('<link rel="canonical" href="%ssaved/">' % BASE) in saved)
 
+    # ---------------------------------------------------------------- account and privacy
+    print('\n-- account and privacy')
+    code, acct = text('account/')
+    check('account page is served', code == 200, 'status %s' % code)
+    check('account page has the account block', 'id="acct"' in acct)
+    check('account page is not indexed', 'name="robots" content="noindex' in acct)
+    check('account page carries the same header', 'class="saved-btn"' in acct)
+    check('account page states its real state', 'data-state="loading"' in acct)
+    if 'window.__FB__' in acct:
+        check('a config present means account.js is loaded', 'account.js?v=' in acct)
+        check('the injected config carries no private key',
+              'private_key' not in acct and 'serviceAccount' not in acct)
+    else:
+        check('no config means no Firebase script on the page', 'account.js' not in acct)
+
+    code, priv = text('privacy/')
+    check('privacy page is served', code == 200, 'status %s' % code)
+    check('privacy page says what is stored', 'Firestore' in priv)
+    check('privacy page says how to delete it', 'Delete what is stored' in priv)
+    sm = text('sitemap.xml')[1] or ''
+    check('privacy page is in the sitemap', (BASE + 'privacy/') in sm)
+    check('the account page is kept out of the sitemap', (BASE + 'account/') not in sm)
+
     # ---------------------------------------------------------------- the rest of the site
     print('\n-- news and 404')
     code, news = text('news/')

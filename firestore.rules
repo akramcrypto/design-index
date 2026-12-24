@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// One document per person, at users/{uid}. A signed-in user may read and write
+// that document and nothing else: no listing the collection, no reading anyone
+// else's list, no writing to another path.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{uid} {
+      allow get:    if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['saved', 'updated'])
+                    && request.resource.data.saved is list
+                    && request.resource.data.saved.size() <= 2000;
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.keys().hasOnly(['saved', 'updated'])
+                    && request.resource.data.saved is list
+                    && request.resource.data.saved.size() <= 2000;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+
+      // no list operation on the collection: you cannot enumerate users
+      allow list: if false;
+    }
+
+    // nothing else in the database is readable or writable by a client
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

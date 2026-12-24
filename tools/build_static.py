@@ -84,6 +84,32 @@ def saved_version():
         return ''
     return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
 
+def account_version():
+    p = ROOT / 'account.js'
+    if not p.exists():
+        return ''
+    return hashlib.sha1(p.read_bytes()).hexdigest()[:8]
+
+
+def firebase_config():
+    """The public web config, if the owner has created a Firebase project.
+
+    Absent means the site ships exactly as before: no sign-in button anywhere,
+    favourites in the browser. The file holds only the public web keys - never a
+    service account."""
+    p = ROOT / 'tools' / 'firebase_config.json'
+    if not p.exists():
+        return None
+    try:
+        d = json.loads(p.read_text(encoding='utf-8'))
+    except Exception:
+        return None
+    need = ('apiKey', 'authDomain', 'projectId', 'appId')
+    if not all(d.get(k) for k in need):
+        return None
+    return {k: d[k] for k in need + ('storageBucket', 'messagingSenderId') if d.get(k)}
+
+
 def share_tags(page):
     """One stable share card for every page, absolute so a crawler can fetch it."""
     img = BASE + 'og.png'
@@ -1287,6 +1313,7 @@ def main():
         sm.append('  <url><loc>%snews/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>' % (BASE, today))
     for c in cats:
         sm.append('  <url><loc>%sc/%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % (BASE, c['id'], today))
+    sm.append('  <url><loc>%sprivacy/</loc><lastmod>%s</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>' % (BASE, today))
     sm.append('  <url><loc>%ssaved/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>' % (BASE, today))
     for site in sites:
         sm.append('  <url><loc>%ss/%s/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>'
@@ -1310,6 +1337,18 @@ def main():
         _mod.main()
     except Exception as exc:
         print('  alternatives pages skipped: %s' % exc)
+    # the account and privacy pages: part of the build, so the hourly action
+    # regenerates them instead of dropping them
+    try:
+        import importlib.util as _ilu2
+        _sp2 = _ilu2.spec_from_file_location('account_pages',
+                                             os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                          'account_pages.py'))
+        _mod2 = _ilu2.module_from_spec(_sp2)
+        _sp2.loader.exec_module(_mod2)
+        _mod2.build(cssver, favver, account_version(), firebase_config(), BASE)
+    except Exception as exc:
+        print('  account page skipped: %s' % exc)
     print('built in %.1fs; site pages %.1f MB of the repo' % (time.time() - started, page_bytes / 1048576.0))
 
 if __name__ == '__main__':
