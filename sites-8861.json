@@ -379,7 +379,7 @@
 },
 {
 "n": "modern-css-reset",
-"u": "https://github.com/hankchizljaw/modern-css-reset",
+"u": "https://piccalil.li/blog/a-more-modern-css-reset",
 "d": "Tiny little reset that you can use as the basis of your CSS projects.",
 "c": [
 36
@@ -437,7 +437,7 @@
 },
 {
 "n": "ress",
-"u": "https://github.com/filipelinhares/ress",
+"u": "https://ress.page",
 "d": "Modern CSS reset.",
 "c": [
 36
@@ -1238,7 +1238,7 @@
 },
 {
 "n": "@use-gesture",
-"u": "https://github.com/pmndrs/use-gesture",
+"u": "https://use-gesture.netlify.app",
 "d": "Bread n butter utility for component-tied mouse/touch gestures in React.",
 "c": [
 36
@@ -1258,7 +1258,7 @@
 },
 {
 "n": "@nuxtjs/tailwindcss",
-"u": "https://github.com/nuxt-community/tailwindcss-module",
+"u": "https://tailwindcss.nuxtjs.org",
 "d": "Tailwind CSS module for Nuxt.js with PurgeCSS and modern CSS (preset env 1).",
 "c": [
 14
@@ -1377,7 +1377,7 @@
 },
 {
 "n": "A11Y Dialog",
-"u": "https://github.com/edenspiekermann/a11y-dialog",
+"u": "https://a11y-dialog.netlify.app",
 "d": "",
 "c": [
 35
@@ -1482,7 +1482,7 @@
 },
 {
 "n": "A11Y.css",
-"u": "https://github.com/ffoodd/a11y.css",
+"u": "https://ffoodd.codeberg.page/a11y.css",
 "d": "",
 "c": [
 14
@@ -1606,7 +1606,7 @@
 },
 {
 "n": "Aarav2709/AarusPortfolio",
-"u": "https://github.com/Aarav2709/AarusPortfolio",
+"u": "https://aarav2709.github.io",
 "d": "HTML, CSS, JavaScript, GSAP",
 "c": [
 4
@@ -1820,7 +1820,7 @@
 },
 {
 "n": "Accessibility DevKit",
-"u": "https://github.com/lukeslp/accessibility-devkit",
+"u": "https://lukesteuber.com",
 "d": "",
 "c": [
 14
@@ -2024,7 +2024,7 @@
 },
 {
 "n": "Acessibilidade for Devs",
-"u": "https://github.com/acessibilidade-for-devs/acessibilidade-for-devs.github.io",
+"u": "https://acessibilidade-for-devs.github.io",
 "d": "",
 "c": [
 35
@@ -2162,7 +2162,7 @@
 },
 {
 "n": "actual",
-"u": "https://github.com/ryanve/actual",
+"u": "https://ryanve.dev/actual",
 "d": "Determine actual CSS media query breakpoints via JavaScript",
 "c": [
 36
@@ -2251,7 +2251,7 @@
 },
 {
 "n": "adex-hub/ade-folio",
-"u": "https://github.com/adex-hub/ade-folio",
+"u": "https://adeolabadero.com",
 "d": "Nextjs, Tailwind CSS, TypeScript, Framer Motion, Vercel",
 "c": [
 4
@@ -2327,7 +2327,7 @@
 },
 {
 "n": "Admin One React",
-"u": "https://github.com/justboil/admin-one-react-tailwind",
+"u": "https://justboil.github.io/admin-one-react-tailwind",
 "d": "Free React.js Tailwind CSS admin template with Next.js & TypeScript.",
 "c": [
 36
@@ -2552,7 +2552,7 @@
 },
 {
 "n": "agave",
-"u": "https://github.com/blobject/agave",
+"u": "https://b.agaric.net/page/agave",
 "d": "Fixed-width outline typeface, designed and produced by type agaric",
 "c": [
 7
@@ -2582,7 +2582,7 @@
 },
 {
 "n": "AgencyOS (Powered by Directus)",
-"u": "https://github.com/directus-community/agency-os",
+"u": "https://agencyos.dev",
 "d": "The all-in-one operating system to run your digital agency.",
 "c": [
 34
@@ -2612,7 +2612,7 @@
 },
 {
 "n": "agenta",
-"u": "https://github.com/agenta-ai/agenta",
+"u": "https://agenta.ai",
 "d": "An open-source end-to-end LLMOps platform for prompt engineering, evaluation, and deployment. #opensource",
 "c": [
 14
@@ -2802,7 +2802,7 @@
 },
 {
 "n": "AI Canvas Tauri",
-"u": "https://github.com/Tenney95/AI-Canvas-tauri",
+"u": "https://tenney95.github.io/AI-Canvas-tauri",
 "d": "Free, lightweight, source-available AI canvas for storyboarding, image and video creation, editing, and asset management with ComfyUI workflows.",
 "c": [
 14
@@ -3828,7 +3828,7 @@
 },
 {
 "n": "akshaykumar",
-"u": "https://github.com/akshaytalanki19/portfolio-ideas/assets/110332292/4598f249-9847-4f7e-87ca-05f8f864dce1",
+"u": "https://portfolio-ideas.vercel.app",
 "d": "akshaytalanki19.com",
 "c": [
 4
@@ -5520,7 +5520,7 @@
 },
 {
 "n": "ArchitAgrawal25/Portfolio",
-"u": "https://github.com/ArchitAgrawal25/Portfolio",
+"u": "https://architagrawal25.github.io/Portfolio",
 "d": "HTML, CSS and JavaScript",
 "c": [
 4
@@ -5934,7 +5934,7 @@
 },
 {
 "n": "AsharibAli/cv",
-"u": "https://github.com/AsharibAli/cv",
+"u": "https://asharib.xyz",
 "d": "Next.js, React, Typescript, Shadcn/ui, Tailwind CSS, Vercel",
 "c": [
 4
@@ -6038,7 +6038,7 @@
 },
 {
 "n": "asrvd/asrvd.me",
-"u": "https://github.com/asrvd/asrvd.me",
+"u": "https://asrvd.dev",
 "d": "Next.js, tRPC, Tailwind CSS, TypeScript, NextAuth.js, Prisma",
 "c": [
 4
@@ -6132,7 +6132,7 @@
 },
 {
 "n": "Astro Template Dante",
-"u": "https://github.com/JustGoodUI/dante-astro-theme",
+"u": "https://dante-astro-theme.netlify.app",
 "d": "Tailwind CSS & Astro blog/portfolio template.",
 "c": [
 36
@@ -6142,7 +6142,7 @@
 },
 {
 "n": "Astro Template Ovidius",
-"u": "https://github.com/JustGoodUI/ovidius-astro-theme",
+"u": "https://ovidius-astro-theme.netlify.app",
 "d": "Tailwind CSS & Astro blog template.",
 "c": [
 36
@@ -6171,7 +6171,7 @@
 },
 {
 "n": "AsyncGraphics",
-"u": "https://github.com/heestand-xyz/AsyncGraphics",
+"u": "https://heestand-xyz.github.io/AsyncGraphics-Docs/documentation/asyncgraphics",
 "d": "Open source, live graphics, async / await, Swift package, powered by Metal.",
 "c": [
 36
@@ -6643,7 +6643,7 @@
 },
 {
 "n": "Avatar Studio",
-"u": "https://github.com/keellab-dev/avatar-studio",
+"u": "https://x.com/keellab_dev",
 "d": "Open-source, 100% local Apple Silicon screen recorder and editor with 60Hz auto-zoom, 3D VRM/Live2D avatars, invisible teleprompter, offline speech editing, and AI CLI.",
 "c": [
 17
@@ -6759,7 +6759,7 @@
 },
 {
 "n": "Awesome Assistive Technology",
-"u": "https://github.com/openassistive/awesome-assistivetech",
+"u": "https://openassistive.org/awesome-assistivetech",
 "d": "",
 "c": [
 14
@@ -6789,7 +6789,7 @@
 },
 {
 "n": "Awesome ChatGPT Prompts",
-"u": "https://github.com/f/awesome-chatgpt-prompts",
+"u": "https://prompts.chat",
 "d": "Game genie for ChatGPT",
 "c": [
 33
@@ -7037,7 +7037,7 @@
 },
 {
 "n": "axios",
-"u": "https://github.com/axios/axios",
+"u": "https://axios.rest",
 "d": "Promise based HTTP client for the browser and node.js",
 "c": [
 36
@@ -7142,7 +7142,7 @@
 },
 {
 "n": "BA II Plus Accessible Calculator",
-"u": "https://github.com/shankar1593/accessible_tools",
+"u": "https://ba-ii-plus-accessible.onrender.com",
 "d": "",
 "c": [
 14
@@ -7171,7 +7171,7 @@
 },
 {
 "n": "Babylon.js",
-"u": "https://github.com/BabylonJS/Babylon.js",
+"u": "https://babylonjs.com",
 "d": "complete JavaScript framework for building 3D games with HTML 5 and WebGL.",
 "c": [
 14
@@ -7388,7 +7388,7 @@
 },
 {
 "n": "Barlow",
-"u": "https://github.com/jpt/barlow",
+"u": "https://tribby.com/fonts/barlow",
 "d": "A grotesk variable font superfamily",
 "c": [
 7
@@ -7743,7 +7743,7 @@
 },
 {
 "n": "beautiful-react-hooks",
-"u": "https://github.com/beautifulinteractions/beautiful-react-hooks",
+"u": "https://antonioru.github.io/beautiful-react-hooks",
 "d": "🔥A collection of beautiful and (hopefully) useful React hooks to speed-up your components and hooks development 🔥",
 "c": [
 36
@@ -8227,7 +8227,7 @@
 },
 {
 "n": "Bifrost",
-"u": "https://github.com/maximhq/bifrost",
+"u": "https://getmaxim.ai/bifrost",
 "d": "An open-source LLM gateway with routing, load balancing, guardrails, and observability for 1000+ models. #opensource",
 "c": [
 14
@@ -8246,7 +8246,7 @@
 },
 {
 "n": "Big Heads",
-"u": "https://github.com/RobertBroersma/bigheads",
+"u": "https://beanheads.robertbroersma.com",
 "d": "Easily generate avatars for your projects with Big Heads by Robert Broersma.",
 "c": [
 14
@@ -8274,7 +8274,7 @@
 },
 {
 "n": "big.js",
-"u": "https://github.com/MikeMcl/big.js",
+"u": "https://mikemcl.github.io/big.js",
 "d": "A small, fast JavaScript library for arbitrary-precision decimal arithmetic",
 "c": [
 36
@@ -8369,7 +8369,7 @@
 },
 {
 "n": "Bitcoin-Icons",
-"u": "https://github.com/BitcoinDesign/Bitcoin-Icons",
+"u": "https://bitcoinicons.com",
 "d": "Bitcoin Icons is an open-source/open-design set of icons made for Bitcoin centric applications.",
 "c": [
 5
@@ -9112,7 +9112,7 @@
 },
 {
 "n": "Bootstrap grid",
-"u": "https://github.com/karolis-sh/tailwind-bootstrap-grid",
+"u": "https://tailwind-bootstrap-grid.netlify.app",
 "d": "Generates Bootstrap's style flexbox grid system.",
 "c": [
 36
@@ -10251,7 +10251,7 @@
 },
 {
 "n": "C4Labs/C4iOS",
-"u": "https://github.com/C4Labs/C4iOS",
+"u": "https://c4ios.com",
 "d": "Open-source creative coding framework for iOS.",
 "c": [
 36
@@ -10288,7 +10288,7 @@
 },
 {
 "n": "cabin",
-"u": "https://github.com/cabinjs/cabin",
+"u": "https://forwardemail.net/en/blog/docs/node-js-logging-service",
 "d": "Cabin is the best JavaScript and Node.js logging service and logging npm package",
 "c": [
 36
@@ -10308,7 +10308,7 @@
 },
 {
 "n": "caglarturali/caglarturali.github.io",
-"u": "https://github.com/caglarturali/caglarturali.github.io",
+"u": "https://turali.ng",
 "d": "React, TypeScript",
 "c": [
 4
@@ -10611,7 +10611,7 @@
 },
 {
 "n": "Caplo",
-"u": "https://github.com/icloudza/caplo",
+"u": "https://caplo.app",
 "d": "Screen recorder and editor with automatic camera moves, cursor effects, canvas, and captions.",
 "c": [
 17
@@ -10641,7 +10641,7 @@
 },
 {
 "n": "Capso",
-"u": "https://github.com/lzhgus/Capso",
+"u": "https://lzhgus.com/app/capso",
 "d": "Open-source screenshot and screen recording tool with annotations, OCR, and webcam overlays.",
 "c": [
 17
@@ -10739,7 +10739,7 @@
 },
 {
 "n": "carsonSgit/carsonsgit.github.io",
-"u": "https://github.com/carsonSgit/carsonsgit.github.io",
+"u": "https://carsonspriggs.com",
 "d": "React, TypeScript, SCSS",
 "c": [
 4
@@ -11542,7 +11542,7 @@
 },
 {
 "n": "chrismwilliams/astro-theme-cactus",
-"u": "https://github.com/chrismwilliams/astro-theme-cactus",
+"u": "https://astro-cactus.chriswilliams.dev",
 "d": "Astro, Typescript, Tailwind CSS, MDX",
 "c": [
 4
@@ -11683,7 +11683,7 @@
 },
 {
 "n": "CIPHERTron/portfolio-v2",
-"u": "https://github.com/CIPHERTron/portfolio-v2",
+"u": "https://pritishsamal.xyz",
 "d": "Next.js, TypeScript, Emotion, Chakra UI",
 "c": [
 4
@@ -11788,7 +11788,7 @@
 },
 {
 "n": "Classy",
-"u": "https://github.com/inturn/classy",
+"u": "https://inturn.github.io/classy",
 "d": "",
 "c": [
 36
@@ -11887,7 +11887,7 @@
 },
 {
 "n": "clay.css",
-"u": "https://github.com/codeAdrian/clay.css",
+"u": "https://codeadrian.github.io/clay.css",
 "d": "Extensible and configurable micro CSS util class and SASS mixin for adding claymorphism styles to your components.",
 "c": [
 36
@@ -12386,7 +12386,7 @@
 },
 {
 "n": "CMC Cryptocurrency Icons",
-"u": "https://github.com/ErikThiart/cryptocurrency-icons",
+"u": "https://erikthiart.com/tools/crypto-icon-finder.php",
 "d": "all the cryptocurrency icons available on coinmarketcap.",
 "c": [
 5
@@ -13531,7 +13531,7 @@
 },
 {
 "n": "ComfyUI",
-"u": "https://github.com/comfyanonymous/ComfyUI",
+"u": "https://comfy.org",
 "d": "A node-based interface for building and running Stable Diffusion workflows. #opensource",
 "c": [
 33
@@ -13739,7 +13739,7 @@
 },
 {
 "n": "CompressO",
-"u": "https://github.com/codeforreal1/compressO",
+"u": "https://compresso.codeforreal.com",
 "d": "Open-source tool for compressing videos and images to smaller sizes.",
 "c": [
 14
@@ -13768,7 +13768,7 @@
 },
 {
 "n": "compute-scroll-into-view",
-"u": "https://github.com/stipsan/compute-scroll-into-view",
+"u": "https://scroll-into-view.dev",
 "d": "Utility for calculating what should be scrolled, how it's scrolled is up to you",
 "c": [
 36
@@ -14658,7 +14658,7 @@
 },
 {
 "n": "create-react-app",
-"u": "https://github.com/facebook/create-react-app",
+"u": "https://create-react-app.dev",
 "d": "Create React apps with no build configuration",
 "c": [
 36
@@ -14968,7 +14968,7 @@
 },
 {
 "n": "Cryptocoins",
-"u": "https://github.com/AllienWorks/cryptocoins",
+"u": "https://allienworks.github.io/cryptocoins/icons-demo",
 "d": "Complete vector/webfont icon pack of your favourite cryptocurrencies.",
 "c": [
 22
@@ -15046,7 +15046,7 @@
 },
 {
 "n": "CSS Checker",
-"u": "https://github.com/ruilisi/css-checker",
+"u": "https://xiemala.com/s/gaSXqA",
 "d": "Find and Reduce Similar & Duplicated CSS Scripts.",
 "c": [
 33
@@ -15199,7 +15199,7 @@
 },
 {
 "n": "CSS in JS techniques comparison",
-"u": "https://github.com/MicheleBertoli/css-in-js",
+"u": "https://michelebertoli.github.io/css-in-js",
 "d": "",
 "c": [
 36
@@ -15425,7 +15425,7 @@
 },
 {
 "n": "CSSOM",
-"u": "https://github.com/NV/CSSOM",
+"u": "https://nv.github.io/CSSOM/docs/parse.html",
 "d": "CSS Object Model implemented in pure JavaScript.",
 "c": [
 36
@@ -15445,7 +15445,7 @@
 },
 {
 "n": "CSSTree",
-"u": "https://github.com/csstree/csstree",
+"u": "https://csstree.github.io/docs",
 "d": "Detailed CSS parser with syntax validator.",
 "c": [
 36
@@ -15970,7 +15970,7 @@
 },
 {
 "n": "Daniel-Ezekiel/Portfolio-Website",
-"u": "https://github.com/Daniel-Ezekiel/Portfolio-Website",
+"u": "https://danielbezekiel.vercel.app",
 "d": "HTML, CSS, JavaScript",
 "c": [
 4
@@ -16463,7 +16463,7 @@
 },
 {
 "n": "Debug screens",
-"u": "https://github.com/jorenvanhee/tailwindcss-debug-screens",
+"u": "https://joren.co/tailwindcss-debug-screens-demo",
 "d": "Adds a component that shows the currently active screen (responsive breakpoint).",
 "c": [
 36
@@ -16744,7 +16744,7 @@
 },
 {
 "n": "deno",
-"u": "https://github.com/denoland/deno",
+"u": "https://deno.com",
 "d": "A secure JavaScript and TypeScript runtime",
 "c": [
 36
@@ -17372,7 +17372,7 @@
 },
 {
 "n": "Dev icons",
-"u": "https://github.com/vorillaz/devicons",
+"u": "https://devicons.io",
 "d": "An iconic font made for developers. (Website)",
 "c": [
 22
@@ -18478,7 +18478,7 @@
 },
 {
 "n": "dont-go",
-"u": "https://github.com/tiaanduplessis/dont-go",
+"u": "https://tiaanduplessis.github.io/dont-go",
 "d": "A small client-side library with zero dependencies to change the title and/or favicon of the page when it is inactive",
 "c": [
 36
@@ -18657,7 +18657,7 @@
 },
 {
 "n": "downshift",
-"u": "https://github.com/paypal/downshift",
+"u": "https://downshift-js.com",
 "d": "",
 "c": [
 36
@@ -18751,7 +18751,7 @@
 },
 {
 "n": "Draw.io",
-"u": "https://github.com/jgraph/drawio-desktop",
+"u": "https://drawio.com",
 "d": "Drawio is a diagramming and whiteboarding desktop app",
 "c": [
 14
@@ -19522,7 +19522,7 @@
 },
 {
 "n": "effector",
-"u": "https://github.com/zerobias/effector",
+"u": "https://effector.dev",
 "d": "The state manager ☄️",
 "c": [
 36
@@ -19769,7 +19769,7 @@
 },
 {
 "n": "Ember A11y",
-"u": "https://github.com/ember-a11y/ember-a11y",
+"u": "https://ember-a11y.github.io/ember-a11y",
 "d": "",
 "c": [
 33
@@ -19863,7 +19863,7 @@
 },
 {
 "n": "emoji",
-"u": "https://github.com/muan/emoji",
+"u": "https://emoji.muan.co",
 "d": "Find the emoji that echoes your mind",
 "c": [
 29
@@ -19931,7 +19931,7 @@
 },
 {
 "n": "emoji-minesweeper",
-"u": "https://github.com/muan/emoji-minesweeper",
+"u": "https://muan.co/emoji-minesweeper",
 "d": "Minesweeper game made with emojis",
 "c": [
 29
@@ -19971,7 +19971,7 @@
 },
 {
 "n": "emojidex",
-"u": "https://github.com/emojidex/emojidex",
+"u": "https://developer.emojidex.com",
 "d": "Emoji-as-a-service provider and set of tools and assets",
 "c": [
 29
@@ -20001,7 +20001,7 @@
 },
 {
 "n": "emojilib",
-"u": "https://github.com/muan/emojilib",
+"u": "https://unpkg.com/emojilib@4.0.3/dist/emoji-en-US.json",
 "d": "Emoji keyword library",
 "c": [
 29
@@ -20042,7 +20042,7 @@
 },
 {
 "n": "emojistatic",
-"u": "https://github.com/mroth/emojistatic",
+"u": "https://emojistatic.github.io",
 "d": "CDN static asset generation for emoji",
 "c": [
 29
@@ -20061,7 +20061,7 @@
 },
 {
 "n": "emojitracker",
-"u": "https://github.com/mroth/emojitracker",
+"u": "https://emojitracker.com",
 "d": "Track ALL the emoji",
 "c": [
 29
@@ -20137,7 +20137,7 @@
 },
 {
 "n": "enderh3art/Ramen-Shop",
-"u": "https://github.com/enderh3art/Ramen-Shop",
+"u": "https://ramen-shop-pro-jesse-s-pro-team-595da84f.vercel.app",
 "d": "HTML5, CSS, JavaScript, GLSL, Howler.js, GSAP, Three.js, Node.js, Vercel",
 "c": [
 4
@@ -20165,7 +20165,7 @@
 },
 {
 "n": "Energy Icons",
-"u": "https://github.com/Sam-r-passmore/energy-icons",
+"u": "https://energyicons.com",
 "d": "Open source icons for the energy transition and everyday UI, with 1,279 icons in two optical sizes and two weights. (Website)",
 "c": [
 33
@@ -20384,7 +20384,7 @@
 },
 {
 "n": "eternal",
-"u": "https://github.com/kousun12/eternal",
+"u": "https://eternal.rob.computer",
 "d": "Programs as graphs and graphs as compositional tools for creation.",
 "c": [
 14
@@ -20492,7 +20492,7 @@
 },
 {
 "n": "evadecker/evadecker.com",
-"u": "https://github.com/evadecker/evadecker.com",
+"u": "https://ky.fyi",
 "d": "Astro, React, TypeScript, Framer Motion",
 "c": [
 4
@@ -20568,7 +20568,7 @@
 },
 {
 "n": "Evil icons",
-"u": "https://github.com/evil-icons/evil-icons",
+"u": "https://juego-bet.cl",
 "d": "Simple and clean SVG icon pack with the code to support Rails, Sprockets, Node.js, Gulp, Grunt and CDN. (Website)",
 "c": [
 33
@@ -20934,7 +20934,7 @@
 },
 {
 "n": "Fantasque Sans Mono",
-"u": "https://github.com/belluzj/fantasque-sans",
+"u": "https://fontlibrary.org/font/fantasque-sans-mono",
 "d": "",
 "c": [
 7
@@ -21590,7 +21590,7 @@
 },
 {
 "n": "Figma Console MCP",
-"u": "https://github.com/southleft/figma-console-mcp",
+"u": "https://southleft.com",
 "d": "MCP server that connects AI assistants to Figma for design system extraction, creation and debugging.",
 "c": [
 8
@@ -22123,7 +22123,7 @@
 },
 {
 "n": "fitty",
-"u": "https://github.com/rikschennink/fitty",
+"u": "https://rikschennink.github.io/fitty",
 "d": "Makes text fit perfectly",
 "c": [
 7
@@ -22229,7 +22229,7 @@
 },
 {
 "n": "Flameshot",
-"u": "https://github.com/flameshot-org/flameshot",
+"u": "https://flameshot.org",
 "d": "Powerful yet simple to use screenshot software.",
 "c": [
 17
@@ -22327,7 +22327,7 @@
 },
 {
 "n": "Flatron",
-"u": "https://github.com/noahbuscher/Flatron",
+"u": "https://packagecontrol.io/packages/Flatron",
 "d": "It's flat, purple, and hella sexy.",
 "c": [
 14
@@ -22481,7 +22481,7 @@
 },
 {
 "n": "Flipic",
-"u": "https://github.com/xmasdong/flipic",
+"u": "https://flipic.app",
 "d": "Photo culling viewer: arrow-key paging through a folder, 100% focus check, XMP ratings that Lightroom and Capture One read, on-device cleanup mode.",
 "c": [
 14
@@ -22772,7 +22772,7 @@
 },
 {
 "n": "Fluent System Icons",
-"u": "https://github.com/microsoft/fluentui-system-icons",
+"u": "https://storybooks.fluentui.dev/react",
 "d": "A collection of familiar, friendly and modern icons from Microsoft.",
 "c": [
 33
@@ -22792,7 +22792,7 @@
 },
 {
 "n": "Fluid",
-"u": "https://github.com/barvian/fluid-tailwind",
+"u": "https://fluid.tw",
 "d": "Adds fluid clamp() versions of every built-in utility.",
 "c": [
 36
@@ -22914,7 +22914,7 @@
 },
 {
 "n": "focus-trap",
-"u": "https://github.com/davidtheclark/focus-trap",
+"u": "https://focus-trap.github.io/focus-trap",
 "d": "Trap focus within a DOM node",
 "c": [
 36
@@ -23104,7 +23104,7 @@
 },
 {
 "n": "Font Face Observer",
-"u": "https://github.com/bramstein/fontfaceobserver",
+"u": "https://fontfaceobserver.com",
 "d": "",
 "c": [
 7
@@ -23259,7 +23259,7 @@
 },
 {
 "n": "font-contrast",
-"u": "https://github.com/ayaanahad/font-contrast",
+"u": "https://imgcolorpicker.org/font-contrast",
 "d": "Measured x-height, cap height and real advance width for 54 open-source families, read from the font binaries. CC0 dataset.",
 "c": [
 33
@@ -23437,7 +23437,7 @@
 },
 {
 "n": "fontmin",
-"u": "https://github.com/ecomfe/fontmin",
+"u": "https://ecomfe.github.io/fontmin",
 "d": "Font minifier",
 "c": [
 7
@@ -23718,7 +23718,7 @@
 },
 {
 "n": "formik",
-"u": "https://github.com/jaredpalmer/formik",
+"u": "https://formik.org",
 "d": "Build forms in React, without the tears 😭",
 "c": [
 36
@@ -23756,7 +23756,7 @@
 },
 {
 "n": "Forms",
-"u": "https://github.com/tailwindlabs/tailwindcss-forms",
+"u": "https://tailwindcss-forms.vercel.app",
 "d": "Adds better default styles to form elements.",
 "c": [
 36
@@ -23821,7 +23821,7 @@
 },
 {
 "n": "Fotohaus",
-"u": "https://github.com/aelnagish/Fotohaus",
+"u": "https://aelnagish.github.io/Fotohaus",
 "d": "Open-source photo organizer that works on your existing folders, with on-device face recognition, search and non-destructive editing.",
 "c": [
 14
@@ -23872,7 +23872,7 @@
 },
 {
 "n": "foundation/foundation-sites",
-"u": "https://github.com/foundation/foundation-sites",
+"u": "https://foundationcss.com",
 "d": "",
 "c": [
 33
@@ -23930,7 +23930,7 @@
 },
 {
 "n": "Fragment.tools",
-"u": "https://github.com/raphaelameaume/fragment",
+"u": "https://fragment.tools",
 "d": "A web development environment for creative coding.",
 "c": [
 36
@@ -24111,7 +24111,7 @@
 },
 {
 "n": "frankiefab100/frankiefab.tech",
-"u": "https://github.com/frankiefab100/frankiefab.tech",
+"u": "https://frankiefab.netlify.app",
 "d": "HTML, CSS, JavaScript",
 "c": [
 4
@@ -25457,7 +25457,7 @@
 },
 {
 "n": "gh-emoji",
-"u": "https://github.com/zzarcon/gh-emoji",
+"u": "https://zzarcon.github.io/gh-emoji",
 "d": "Github emoji parsing done right",
 "c": [
 29
@@ -25764,7 +25764,7 @@
 },
 {
 "n": "Glim",
-"u": "https://github.com/NeoPanic/Glim",
+"u": "https://glimapp.github.io",
 "d": "Free, open-source macOS viewer for SVGs, images, Markdown, JSON, CSV and source code in one workspace.",
 "c": [
 33
@@ -25971,7 +25971,7 @@
 },
 {
 "n": "gndx/gndx.io",
-"u": "https://github.com/gndx/gndx.io",
+"u": "https://links.gndx.dev",
 "d": "HTML, TailwindCSS",
 "c": [
 4
@@ -26048,7 +26048,7 @@
 },
 {
 "n": "Goketech/next-p",
-"u": "https://github.com/Goketech/next-p",
+"u": "https://next-p-seven.vercel.app",
 "d": "React, Next.js, Styled Components, Vercel",
 "c": [
 4
@@ -26209,7 +26209,7 @@
 },
 {
 "n": "GoodyBoy301/goodie.work",
-"u": "https://github.com/GoodyBoy301/goodie.work",
+"u": "https://folio-one-inky.vercel.app",
 "d": "Pug, SCSS, Javascript ThreeJS, GSAP, Vercel",
 "c": [
 4
@@ -26648,7 +26648,7 @@
 },
 {
 "n": "gpt4all",
-"u": "https://github.com/nomic-ai/gpt4all",
+"u": "https://nomic.ai/gpt4all",
 "d": "A chatbot trained on a massive collection of clean assistant data including code, stories and dialogue.",
 "c": [
 14
@@ -26695,7 +26695,7 @@
 },
 {
 "n": "Grace",
-"u": "https://github.com/Trendyol/grace",
+"u": "https://baklava.design",
 "d": "Design System For Vue Applications.",
 "c": [
 36
@@ -27392,7 +27392,7 @@
 },
 {
 "n": "Guidepup",
-"u": "https://github.com/guidepup/guidepup",
+"u": "https://guidepup.dev",
 "d": "",
 "c": [
 14
@@ -27477,7 +27477,7 @@
 },
 {
 "n": "Hack",
-"u": "https://github.com/source-foundry/Hack",
+"u": "https://sourcefoundry.org/hack",
 "d": "",
 "c": [
 7
@@ -27516,7 +27516,7 @@
 },
 {
 "n": "Hacky Loom",
-"u": "https://github.com/JayNakrani/hacky-loom/tree/main?tab=readme-ov-file",
+"u": "https://jaynakrani.com/hacky-loom",
 "d": "Lightweight Loom alternative to show your face on videos",
 "c": [
 34
@@ -27841,7 +27841,7 @@
 },
 {
 "n": "harshhhdev/harshhhdev.github.io",
-"u": "https://github.com/harshhhdev/harshhhdev.github.io",
+"u": "https://harshsingh.me",
 "d": "NextJS, TailwindCSS, TypeScript, Prisma",
 "c": [
 4
@@ -28083,7 +28083,7 @@
 },
 {
 "n": "helmet",
-"u": "https://github.com/helmetjs/helmet",
+"u": "https://helmet.js.org",
 "d": "Help secure Express apps with various HTTP headers",
 "c": [
 36
@@ -28249,7 +28249,7 @@
 },
 {
 "n": "Heroshot",
-"u": "https://github.com/omachala/heroshot",
+"u": "https://heroshot.dev",
 "d": "Automate documentation screenshots with visual element picker and theme-aware output",
 "c": [
 11
@@ -28553,7 +28553,7 @@
 },
 {
 "n": "Hologram",
-"u": "https://github.com/trulia/hologram",
+"u": "https://trulia.github.io/hologram",
 "d": "",
 "c": [
 8
@@ -28992,7 +28992,7 @@
 },
 {
 "n": "Huetone",
-"u": "https://github.com/ardov/huetone",
+"u": "https://huetone.ardov.me",
 "d": "A tool to create accessible color systems.",
 "c": [
 2
@@ -30571,7 +30571,7 @@
 },
 {
 "n": "immer",
-"u": "https://github.com/mweststrate/immer",
+"u": "https://immerjs.github.io/immer",
 "d": "Create the next immutable state tree by simply modifying the current tree",
 "c": [
 36
@@ -31703,7 +31703,7 @@
 },
 {
 "n": "Iosevka",
-"u": "https://github.com/be5invis/Iosevka",
+"u": "https://typeof.net/Iosevka",
 "d": "Spatially efficient monospace font family for programming. Built from code.",
 "c": [
 7
@@ -31894,7 +31894,7 @@
 },
 {
 "n": "iterare",
-"u": "https://github.com/felixfbecker/iterare",
+"u": "https://iterare.surge.sh",
 "d": "Array methods + ES6 Iterators =",
 "c": [
 36
@@ -31968,7 +31968,7 @@
 },
 {
 "n": "Ivory",
-"u": "https://github.com/IVORY-UI/ivory",
+"u": "https://ivoryui.com",
 "d": "A modern CSS framework for developing powerful web interfaces faster and easier",
 "c": [
 36
@@ -32045,7 +32045,7 @@
 },
 {
 "n": "jahirfiquitiva/jahir.dev",
-"u": "https://github.com/jahirfiquitiva/jahir.dev",
+"u": "https://jahirfiquitiva-os-website.vercel.app",
 "d": "Next.js, Tailwind CSS, MDX, contentlayer, PlanetScale, Vercel, TypeScript",
 "c": [
 4
@@ -32671,7 +32671,7 @@
 },
 {
 "n": "jotai",
-"u": "https://github.com/pmndrs/jotai",
+"u": "https://jotai.org",
 "d": "👻 Primitive and flexible state management for React",
 "c": [
 36
@@ -32816,7 +32816,7 @@
 },
 {
 "n": "js-lingui: 🌍📖",
-"u": "https://github.com/lingui/js-lingui",
+"u": "https://lingui.dev",
 "d": "A readable, automated, and optimized (5 kb) internationalization (Intl / i18n) for JavaScript",
 "c": [
 36
@@ -32845,7 +32845,7 @@
 },
 {
 "n": "jsdo.it-archives",
-"u": "https://github.com/cx20/jsdo.it-archives",
+"u": "https://cx20.github.io/jsdo.it-archives",
 "d": "Compilation of WebGL experiments including comparisons on WebGL frameworks and physics engine (oimo.js, cannon.js, ammo.js).",
 "c": [
 29
@@ -32892,7 +32892,7 @@
 },
 {
 "n": "JSS",
-"u": "https://github.com/cssinjs/jss",
+"u": "https://cssinjs.org",
 "d": "",
 "c": [
 36
@@ -32939,7 +32939,7 @@
 },
 {
 "n": "Just",
-"u": "https://github.com/angus-c/just",
+"u": "https://anguscroll.com/just",
 "d": "A library of dependency-free utilities that do just do one thing (like Lodash but smaller)",
 "c": [
 36
@@ -34301,7 +34301,7 @@
 },
 {
 "n": "Lap",
-"u": "https://github.com/julyx10/lap",
+"u": "https://julyx10.github.io/lap",
 "d": "Local photo manager for browsing and organizing personal media libraries offline.",
 "c": [
 14
@@ -34740,7 +34740,7 @@
 },
 {
 "n": "leerob/leerob.io",
-"u": "https://github.com/leerob/leerob.io",
+"u": "https://next-blog-mdx.vercel.app",
 "d": "Next.js, PlanetScale, Prisma, Vercel, Sanity, Tailwind CSS",
 "c": [
 4
@@ -34826,7 +34826,7 @@
 },
 {
 "n": "Leon Sans",
-"u": "https://github.com/cmiscm/leonsans/",
+"u": "https://leon-kim.com",
 "d": "A geometric sans-serif typeface made with code",
 "c": [
 7
@@ -34836,7 +34836,7 @@
 },
 {
 "n": "leon0399/leon0399.ru",
-"u": "https://github.com/leon0399/leon0399.ru",
+"u": "https://leon0399.me",
 "d": "ReactJS, Tailwind, CSS, Vercel",
 "c": [
 4
@@ -34855,7 +34855,7 @@
 },
 {
 "n": "LESS",
-"u": "https://github.com/less/less.js",
+"u": "https://lesscss.org",
 "d": "Backwards compatible with CSS, and the extra features it adds use existing CSS syntax.",
 "c": [
 36
@@ -34905,7 +34905,7 @@
 },
 {
 "n": "Lettering.js",
-"u": "https://github.com/davatron5000/Lettering.js",
+"u": "https://letteringjs.com",
 "d": "",
 "c": [
 7
@@ -35029,7 +35029,7 @@
 },
 {
 "n": "libphonenumber-js",
-"u": "https://github.com/catamphetamine/libphonenumber-js",
+"u": "https://catamphetamine.gitlab.io/libphonenumber-js",
 "d": "A simpler (and smaller) rewrite of Google Android's libphonenumber library",
 "c": [
 36
@@ -35252,7 +35252,7 @@
 },
 {
 "n": "Lilex",
-"u": "https://github.com/mishamyrt/Lilex",
+"u": "https://lilex.myrt.co",
 "d": "Modern programming font containing a set of ligatures for common programming multi-character combinations",
 "c": [
 7
@@ -35528,7 +35528,7 @@
 },
 {
 "n": "lit",
-"u": "https://github.com/ajusa/lit",
+"u": "https://ajusa.github.io/lit",
 "d": "World's smallest responsive fire css framework (395 bytes).",
 "c": [
 36
@@ -35672,7 +35672,7 @@
 },
 {
 "n": "llama.cpp",
-"u": "https://github.com/ggml-org/llama.cpp",
+"u": "https://llama.app",
 "d": "Inference of Meta's LLaMA model (and others) in pure C/C++. #opensource",
 "c": [
 14
@@ -35834,7 +35834,7 @@
 },
 {
 "n": "localFont",
-"u": "https://github.com/jaicab/localFont",
+"u": "https://jaicab.com/localFont",
 "d": "Save fonts in localStorage",
 "c": [
 7
@@ -36481,7 +36481,7 @@
 },
 {
 "n": "Ludwig",
-"u": "https://github.com/ludwig-ai/ludwig",
+"u": "https://ludwig.ai",
 "d": "A low-code framework for building custom AI models like LLMs and other deep neural networks. #opensource",
 "c": [
 14
@@ -36538,7 +36538,7 @@
 },
 {
 "n": "luma.gl",
-"u": "https://github.com/visgl/luma.gl",
+"u": "https://luma.gl",
 "d": "WebGL2 Components for Data Visualization.",
 "c": [
 14
@@ -36681,7 +36681,7 @@
 },
 {
 "n": "Lygia",
-"u": "https://github.com/patriciogonzalezvivo/lygia",
+"u": "https://lygia.xyz",
 "d": "Granular and multi-language (GLSL, HLSL, WGSL, MSL and CUDA) shader library designed for performance and flexibility.",
 "c": [
 36
@@ -36823,7 +36823,7 @@
 },
 {
 "n": "macshot",
-"u": "https://github.com/sw33tlie/macshot",
+"u": "https://macshot.io",
 "d": "Screenshot and annotation tool with screen recording, scrolling capture, and OCR.",
 "c": [
 17
@@ -37756,7 +37756,7 @@
 },
 {
 "n": "Marx",
-"u": "https://github.com/mblode/marx",
+"u": "https://blode.co/marx",
 "d": "Marx is the classless CSS reset to be used in any projects (namely small ones).",
 "c": [
 36
@@ -37941,7 +37941,7 @@
 },
 {
 "n": "materializecss/materialize",
-"u": "https://github.com/materializecss/materialize",
+"u": "https://materializeweb.com",
 "d": "",
 "c": [
 36
@@ -38106,7 +38106,7 @@
 },
 {
 "n": "max-programming/usman-s.me",
-"u": "https://github.com/max-programming/usman-s.me",
+"u": "https://usmans.me",
 "d": "NextJS, Chakra UI, Framer Motion",
 "c": [
 4
@@ -38154,7 +38154,7 @@
 },
 {
 "n": "MaximeHeckel/blog.maximeheckel.com",
-"u": "https://github.com/MaximeHeckel/blog.maximeheckel.com",
+"u": "https://blog.maximeheckel.com",
 "d": "NextJS, TypeScript, Stiches/CSS, MDX",
 "c": [
 4
@@ -38243,7 +38243,7 @@
 },
 {
 "n": "mdcss",
-"u": "https://github.com/jonathantneal/mdcss",
+"u": "https://jonneal.dev/mdcss-theme-github/demo",
 "d": "",
 "c": [
 8
@@ -38349,7 +38349,7 @@
 },
 {
 "n": "megamoji",
-"u": "https://github.com/muan/megamoji",
+"u": "https://megamoji.muan.co/index-new.html",
 "d": "Making megamojis like a pro",
 "c": [
 29
@@ -38619,7 +38619,7 @@
 },
 {
 "n": "Mermaid",
-"u": "https://github.com/mermaid-js/mermaid",
+"u": "https://mermaid.js.org",
 "d": "renders Markdown-inspired text definitions to create and modify diagrams (like flowchart, sequence diagram, gantt, or user journey) dynamically. (FOSS)",
 "c": [
 14
@@ -38861,7 +38861,7 @@
 },
 {
 "n": "michaelkolesidis/michaelkolesidis.com",
-"u": "https://github.com/michaelkolesidis/michaelkolesidis.com",
+"u": "https://web.michaelkolesidis.com",
 "d": "TypeScript, p5.js, Sass, Vite",
 "c": [
 4
@@ -38871,7 +38871,7 @@
 },
 {
 "n": "Micon",
-"u": "https://github.com/xtoolkit/Micon",
+"u": "https://xtoolkit.github.io/Micon",
 "d": "Iconic Windows 10 font and CSS toolkit",
 "c": [
 5
@@ -39074,7 +39074,7 @@
 },
 {
 "n": "MIHIR2006/mihir-portfolio",
-"u": "https://github.com/MIHIR2006/mihir-portfolio",
+"u": "https://mihir-goswami-portfolio.vercel.app",
 "d": "React, Framer, GSAP, EmailJS",
 "c": [
 4
@@ -39112,7 +39112,7 @@
 },
 {
 "n": "mikeliuu/mikeliuu.com",
-"u": "https://github.com/mikeliuu/mikeliuu.com",
+"u": "https://mikeliuu-com-mike-lius-projects-222b0224.vercel.app",
 "d": "NextJS, TypeScript, Tailwind CSS, HTML, CSS, Vercel",
 "c": [
 4
@@ -39444,7 +39444,7 @@
 },
 {
 "n": "Miracode",
-"u": "https://github.com/IdreesInc/Miracode",
+"u": "https://discord.com/invite/6yxE9prcNc",
 "d": "",
 "c": [
 7
@@ -40062,7 +40062,7 @@
 },
 {
 "n": "Modern OpenGL Series",
-"u": "https://github.com/tomdalling/opengl-series",
+"u": "https://tomdalling.com",
 "d": "Good introduction to some of the OpenGL terms.",
 "c": [
 15
@@ -40110,7 +40110,7 @@
 },
 {
 "n": "moedayraki/moedayraki.github.io",
-"u": "https://github.com/moedayraki/moedayraki.github.io",
+"u": "https://moedayraki.github.io",
 "d": "Vue 3, Vite, Cypress, Tailwindcss, Typescript, Pinia, Primevue, magic.css, VueUse",
 "c": [
 4
@@ -40246,7 +40246,7 @@
 },
 {
 "n": "Monaspace",
-"u": "https://github.com/githubnext/monaspace",
+"u": "https://monaspace.githubnext.com",
 "d": "An innovative superfamily of fonts for code",
 "c": [
 7
@@ -40907,7 +40907,7 @@
 },
 {
 "n": "multikitty/multikitty.github.io",
-"u": "https://github.com/multikitty/multikitty.github.io",
+"u": "https://multikitty.github.io",
 "d": "HTML, CSS, JavaScript",
 "c": [
 4
@@ -41266,7 +41266,7 @@
 },
 {
 "n": "napthedev/portfolio-next",
-"u": "https://github.com/napthedev/portfolio-next",
+"u": "https://phongna07.github.io",
 "d": "Nextjs, Tailwind, Framer-motion, Locomotive-scroll",
 "c": [
 4
@@ -41276,7 +41276,7 @@
 },
 {
 "n": "Naresh-Khatri/3d-portfolio",
-"u": "https://github.com/Naresh-Khatri/3d-portfolio",
+"u": "https://nareshkhatri.dev",
 "d": "Next.js, TypeScript, Tailwind CSS, GSAP, Framer Motion, Spline, Resend",
 "c": [
 4
@@ -41406,7 +41406,7 @@
 },
 {
 "n": "nayeemdev/nayeemdev.github.io",
-"u": "https://github.com/nayeemdev/nayeemdev.github.io",
+"u": "https://nayeemdev.com",
 "d": "HTML, CSS, Bootstrap, Javascript, jQuery",
 "c": [
 4
@@ -41517,7 +41517,7 @@
 },
 {
 "n": "NeMo",
-"u": "https://github.com/NVIDIA-NeMo/Speech",
+"u": "https://docs.nvidia.com/nemo/speech/nightly/index.html",
 "d": "An open-source framework by NVIDIA for building speech AI systems, including automatic speech recognition and text-to-speech. #opensource",
 "c": [
 27
@@ -41574,7 +41574,7 @@
 },
 {
 "n": "Nerd Fonts",
-"u": "https://github.com/ryanoasis/nerd-fonts",
+"u": "https://nerdfonts.com",
 "d": "Collection of over 20 patched fonts for Powerline, Font Awesome, Octicons, Devicons, and Vim Devicons",
 "c": [
 7
@@ -41986,7 +41986,7 @@
 },
 {
 "n": "nixrajput/portfolio-nextjs",
-"u": "https://github.com/nixrajput/portfolio-nextjs",
+"u": "https://nixrajput.com",
 "d": "Next.js, SCSS, Node.js",
 "c": [
 4
@@ -42305,7 +42305,7 @@
 },
 {
 "n": "Normalize",
-"u": "https://github.com/necolas/normalize.css",
+"u": "https://necolas.github.io/normalize.css",
 "d": "A set of CSS rules that provide better cross-browser consistency in the default styling of HTML elements.",
 "c": [
 36
@@ -42315,7 +42315,7 @@
 },
 {
 "n": "Normalize-OpenType",
-"u": "https://github.com/kennethormandy/normalize-opentype.css",
+"u": "https://kennethormandy.com/journal/normalize-opentype-css",
 "d": "Adds OpenType features—ligatures, kerning, and more—to Normalize.css.",
 "c": [
 36
@@ -42905,7 +42905,7 @@
 },
 {
 "n": "Nugget",
-"u": "https://github.com/cartesiancs/nugget-app",
+"u": "https://cartesiancs.com/cartcut",
 "d": "Video editing software designed for motion effects and versatility.",
 "c": [
 14
@@ -42943,7 +42943,7 @@
 },
 {
 "n": "NuroDev/nuro.dev",
-"u": "https://github.com/NuroDev/nuro.dev",
+"u": "https://nuro-dev-git-main-nuro.vercel.app",
 "d": "React, NextJS, TailwindCSS",
 "c": [
 4
@@ -43288,7 +43288,7 @@
 },
 {
 "n": "OGL.js",
-"u": "https://github.com/oframe/ogl",
+"u": "https://oframe.github.io/ogl/examples",
 "d": "JavaScript 3D library (WebGL).",
 "c": [
 14
@@ -43316,7 +43316,7 @@
 },
 {
 "n": "Oimo.js",
-"u": "https://github.com/lo-th/Oimo.js/",
+"u": "https://lo-th.github.io/Oimo.js",
 "d": "Lightweight 3D physics engine for JavaScript.",
 "c": [
 14
@@ -43650,7 +43650,7 @@
 },
 {
 "n": "OneFont",
-"u": "https://github.com/recursive-ai-oss/onefont-csharp",
+"u": "https://recursiveai.org/onefont",
 "d": "Font loading, OpenType shaping, subsetting and WOFF2 output for .NET in pure C#",
 "c": [
 33
@@ -43938,7 +43938,7 @@
 },
 {
 "n": "OpenAI Cookbook",
-"u": "https://github.com/openai/openai-cookbook",
+"u": "https://developers.openai.com/cookbook",
 "d": "Examples and guides for using the OpenAI API",
 "c": [
 34
@@ -44073,7 +44073,7 @@
 },
 {
 "n": "OpenLIT",
-"u": "https://github.com/openlit/openlit",
+"u": "https://openlit.io",
 "d": "Open-source GenAI and LLM observability platform native to OpenTelemetry with traces and metrics. #opensource",
 "c": [
 14
@@ -44129,7 +44129,7 @@
 },
 {
 "n": "OpenScreen",
-"u": "https://github.com/getopenscreen/openscreen",
+"u": "https://getopenscreen.com",
 "d": "Open-source tool for creating polished screen demos and walkthrough videos.",
 "c": [
 17
@@ -44177,7 +44177,7 @@
 },
 {
 "n": "opentype.js",
-"u": "https://github.com/nodebox/opentype.js",
+"u": "https://opentype.js.org",
 "d": "Parser and writer for TrueType and OpenType fonts",
 "c": [
 7
@@ -44267,7 +44267,7 @@
 },
 {
 "n": "Opik",
-"u": "https://github.com/comet-ml/opik",
+"u": "https://comet.com/docs/opik",
 "d": "An open-source platform for tracing, evaluating, and monitoring LLM applications. #opensource",
 "c": [
 14
@@ -44287,7 +44287,7 @@
 },
 {
 "n": "OptiKey",
-"u": "https://github.com/OptiKey/OptiKey/wiki",
+"u": "https://optikey.org",
 "d": "Windows",
 "c": [
 14
@@ -45204,7 +45204,7 @@
 },
 {
 "n": "Paper Shaders",
-"u": "https://github.com/paper-design/shaders",
+"u": "https://shaders.paper.design",
 "d": "Zero-dependency canvas shaders for adding customizable animated backgrounds, textures, and masked effects to websites.",
 "c": [
 14
@@ -45356,7 +45356,7 @@
 },
 {
 "n": "ParserLib",
-"u": "https://github.com/CSSLint/parser-lib",
+"u": "https://humanwhocodes.com/blog",
 "d": "CSSLint/parser-lib.",
 "c": [
 36
@@ -45385,7 +45385,7 @@
 },
 {
 "n": "particles-bg",
-"u": "https://github.com/lindelof/particles-bg",
+"u": "https://stackblitz.com/edit/react-a6pm3w",
 "d": "A React particles animation background component",
 "c": [
 36
@@ -45413,7 +45413,7 @@
 },
 {
 "n": "passport",
-"u": "https://github.com/jaredhanson/passport",
+"u": "https://passportjs.org",
 "d": "Simple, unobtrusive authentication for Node.js",
 "c": [
 36
@@ -45619,7 +45619,7 @@
 },
 {
 "n": "pcabreram1234/portfolio",
-"u": "https://github.com/pcabreram1234/portfolio",
+"u": "https://portfolio.phillipcabrera.com",
 "d": "HTML, CSS, JavaScript, Webpack, ReactJs",
 "c": [
 4
@@ -45675,7 +45675,7 @@
 },
 {
 "n": "Pearcleaner",
-"u": "https://github.com/alienator88/Pearcleaner",
+"u": "https://itsalin.com/appInfo",
 "d": "An open-source mac app cleaner",
 "c": [
 34
@@ -46144,7 +46144,7 @@
 },
 {
 "n": "PhotoFlow",
-"u": "https://github.com/aferrero2707/PhotoFlow",
+"u": "https://aferrero2707.github.io/PhotoFlow",
 "d": "A non-destructive photo retouching program including RAW image development.",
 "c": [
 33
@@ -46262,7 +46262,7 @@
 },
 {
 "n": "PicGo",
-"u": "https://github.com/Molunerfinn/PicGo",
+"u": "https://picgo.app",
 "d": "Support for common cdn image hosting tool.",
 "c": [
 14
@@ -46330,7 +46330,7 @@
 },
 {
 "n": "picogl.js",
-"u": "https://github.com/tsherif/picogl.js",
+"u": "https://tsherif.github.io/picogl.js",
 "d": "A minimal WebGL 2 rendering library.",
 "c": [
 14
@@ -46502,7 +46502,7 @@
 },
 {
 "n": "PIE",
-"u": "https://github.com/lojjic/PIE",
+"u": "https://css3pie.com",
 "d": "Allows Internet Explorer to recognize and render various CSS3 box decoration properties.",
 "c": [
 36
@@ -46606,7 +46606,7 @@
 },
 {
 "n": "Pile Commander",
-"u": "https://github.com/a-matyukh/pile-commander",
+"u": "https://pile-commander.com",
 "d": "Open-source file manager for creative people",
 "c": [
 34
@@ -46700,7 +46700,7 @@
 },
 {
 "n": "pino",
-"u": "https://github.com/pinojs/pino",
+"u": "https://getpino.io",
 "d": "🌲 super fast, all natural json logger 🌲",
 "c": [
 36
@@ -48180,7 +48180,7 @@
 },
 {
 "n": "poysa213/portfolio",
-"u": "https://github.com/poysa213/portfolio",
+"u": "https://poysa213.pages.dev",
 "d": "Typescript, NextJS, TailwindCSS, Framer Motion",
 "c": [
 4
@@ -48276,7 +48276,7 @@
 },
 {
 "n": "Predawn",
-"u": "https://github.com/jamiewilson/predawn",
+"u": "https://jamiewilson.github.io/predawn",
 "d": "Gorgeous dark interface and syntax theme.",
 "c": [
 14
@@ -48295,7 +48295,7 @@
 },
 {
 "n": "Prefixfree",
-"u": "https://github.com/LeaVerou/prefixfree",
+"u": "https://projects.verou.me/prefixfree",
 "d": "Break free from CSS prefix hell.",
 "c": [
 36
@@ -48897,7 +48897,7 @@
 },
 {
 "n": "Prompt Engineering Guide",
-"u": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+"u": "https://promptingguide.ai",
 "d": "Guide and resources for prompt engineering.",
 "c": [
 33
@@ -49237,7 +49237,7 @@
 },
 {
 "n": "PSone",
-"u": "https://github.com/micah5/PSone.css",
+"u": "https://micah5.github.io/PSone.css",
 "d": "PS1 style CSS Framework, inspired by NES.css.",
 "c": [
 36
@@ -50302,7 +50302,7 @@
 },
 {
 "n": "reacheight/home",
-"u": "https://github.com/reacheight/home",
+"u": "https://mendaliev.com",
 "d": "HTML, CSS, JavaScript",
 "c": [
 4
@@ -50449,7 +50449,7 @@
 },
 {
 "n": "React Resizable Panels",
-"u": "https://github.com/bvaughn/react-resizable-panels",
+"u": "https://react-resizable-panels.vercel.app",
 "d": "React components for resizable panel groups/layouts.",
 "c": [
 36
@@ -50506,7 +50506,7 @@
 },
 {
 "n": "React Use Smooth Scroll",
-"u": "https://github.com/saidMounaim/React-Use-Smooth-Scroll",
+"u": "https://react-smooth-scroll-effect.netlify.app",
 "d": "React Provider Component to add a smooth scroll effect",
 "c": [
 36
@@ -50576,7 +50576,7 @@
 },
 {
 "n": "react-dnd",
-"u": "https://github.com/react-dnd/react-dnd",
+"u": "https://react-dnd.github.io/react-dnd",
 "d": "Drag and Drop for React",
 "c": [
 36
@@ -50606,7 +50606,7 @@
 },
 {
 "n": "react-laag",
-"u": "https://github.com/everweij/react-laag",
+"u": "https://react-laag.com",
 "d": "Primitives to build things like tooltips, dropdown menu's and popovers in React",
 "c": [
 36
@@ -50636,7 +50636,7 @@
 },
 {
 "n": "react-mq",
-"u": "https://github.com/u-wave/react-mq",
+"u": "https://u-wave.net/react-mq",
 "d": "Barebones CSS media query component for React, ~560 bytes",
 "c": [
 36
@@ -50666,7 +50666,7 @@
 },
 {
 "n": "react-powerplug",
-"u": "https://github.com/renatorib/react-powerplug",
+"u": "https://renatorib.github.io/react-powerplug",
 "d": "Renderless Containers",
 "c": [
 36
@@ -50676,7 +50676,7 @@
 },
 {
 "n": "react-router",
-"u": "https://github.com/ReactTraining/react-router",
+"u": "https://reactrouter.com",
 "d": "Declarative routing for React",
 "c": [
 36
@@ -50696,7 +50696,7 @@
 },
 {
 "n": "react-tiny-virtual-list",
-"u": "https://github.com/clauderic/react-tiny-virtual-list",
+"u": "https://clauderic.github.io/react-tiny-virtual-list",
 "d": "A tiny but mighty 3kb list virtualization library, with zero dependencies 💪 Supports variable heights/widths, sticky items, scrolling to index, and more!",
 "c": [
 36
@@ -51080,7 +51080,7 @@
 },
 {
 "n": "Recoil",
-"u": "https://github.com/facebookexperimental/Recoil",
+"u": "https://recoiljs.org",
 "d": "Recoil is an experimental state management library for React apps. It provides several capabilities that are difficult to achieve with React alone, while being compatible with the newest features of R",
 "c": [
 36
@@ -51146,7 +51146,7 @@
 },
 {
 "n": "Recursive Sans & Mono",
-"u": "https://github.com/arrowtype/recursive/",
+"u": "https://recursive.design",
 "d": "A variable font family for code & UI",
 "c": [
 7
@@ -51212,7 +51212,7 @@
 },
 {
 "n": "redux",
-"u": "https://github.com/reduxjs/redux",
+"u": "https://redux.js.org",
 "d": "Predictable state container for JavaScript apps",
 "c": [
 36
@@ -51222,7 +51222,7 @@
 },
 {
 "n": "redux-saga",
-"u": "https://github.com/redux-saga/redux-saga",
+"u": "https://redux-saga.js.org",
 "d": "An alternative side effect model for Redux apps",
 "c": [
 36
@@ -51398,7 +51398,7 @@
 },
 {
 "n": "regl",
-"u": "https://github.com/regl-project/regl",
+"u": "https://regl-project.github.io",
 "d": "Functional WebGL.",
 "c": [
 14
@@ -51408,7 +51408,7 @@
 },
 {
 "n": "rehydra",
-"u": "https://github.com/rehydra-ai/rehydra-sdk",
+"u": "https://playground.rehydra.ai",
 "d": "A zero-trust SDK for anonymizing PII locally before sending prompts to LLMs and seamlessly rehydrating the response.",
 "c": [
 14
@@ -51464,7 +51464,7 @@
 },
 {
 "n": "Rellax.js",
-"u": "https://github.com/dixonandmoe/rellax",
+"u": "https://dixonandmoe.com/rellax",
 "d": "A buttery smooth, super lightweight, vanilla javascript parallax library",
 "c": [
 15
@@ -51773,7 +51773,7 @@
 },
 {
 "n": "Reseter.css",
-"u": "https://github.com/krishdevdb/reseter.css",
+"u": "https://ikrishg.github.io/reseter.css",
 "d": "A Futuristic CSS Reset/Normalizer. That Redifines Instead Of Preserving.",
 "c": [
 36
@@ -51887,7 +51887,7 @@
 },
 {
 "n": "responsive-watch",
-"u": "https://github.com/pauldijou/responsive-watch",
+"u": "https://pauldijou.fr/responsive-watch/examples/basic",
 "d": "Watch some media queries and react when they change",
 "c": [
 36
@@ -52270,7 +52270,7 @@
 },
 {
 "n": "ridafkih/portfolio",
-"u": "https://github.com/ridafkih/portfolio",
+"u": "https://portfolio-ridafkih.vercel.app",
 "d": "React, NextJS",
 "c": [
 4
@@ -53726,7 +53726,7 @@
 },
 {
 "n": "Screeener",
-"u": "https://github.com/zehfernandes/screeener",
+"u": "https://zehfernandes.github.io/screeener",
 "d": "use this app to insert a bunch of images to a keynote file, using the mockup you choose.",
 "c": [
 11
@@ -53871,7 +53871,7 @@
 },
 {
 "n": "Screenpipe",
-"u": "https://github.com/screenpipe/screenpipe",
+"u": "https://screenpipe.com",
 "d": "Source-available screen and audio recorder with searchable local history, optional cloud AI, and free and paid plans.",
 "c": [
 17
@@ -54030,7 +54030,7 @@
 },
 {
 "n": "ScrewFast",
-"u": "https://github.com/mearashadowfax/ScrewFast",
+"u": "https://screwfast.uk",
 "d": "Open-source Astro website template with sleek, customizable TailwindCSS components",
 "c": [
 36
@@ -54145,7 +54145,7 @@
 },
 {
 "n": "Scrollbar Hide",
-"u": "https://github.com/reslear/tailwind-scrollbar-hide",
+"u": "https://reslear.github.io/tailwind-scrollbar-hide",
 "d": "Adds scrollbar-hide class for visual hide scrollbar.",
 "c": [
 36
@@ -54272,7 +54272,7 @@
 },
 {
 "n": "segunajibola/portfolio",
-"u": "https://github.com/segunajibola/portfolio",
+"u": "https://moonwinaustralia.net",
 "d": "HTML, CSS, TailwindCSS, React, SwiperJS",
 "c": [
 4
@@ -54282,7 +54282,7 @@
 },
 {
 "n": "select-dom",
-"u": "https://github.com/bfred-it/select-dom",
+"u": "https://npm.im/select-dom",
 "d": "Lightweight querySelector/All wrapper that outputs an Array",
 "c": [
 36
@@ -54670,7 +54670,7 @@
 },
 {
 "n": "Sha-el-design",
-"u": "https://github.com/sha-el/sha-el-design",
+"u": "https://sha-el-design.netlify.app",
 "d": "React components for easier customization and smooth development flow.",
 "c": [
 36
@@ -54867,7 +54867,7 @@
 },
 {
 "n": "shahriarshafin/myportfolio",
-"u": "https://github.com/shahriarshafin/myportfolio",
+"u": "https://shafin.vercel.app",
 "d": "React, Next.js, Tailwind CSS",
 "c": [
 4
@@ -55037,7 +55037,7 @@
 },
 {
 "n": "sharp",
-"u": "https://github.com/lovell/sharp",
+"u": "https://sharp.pixelplumbing.com",
 "d": "High performance Node.js image processing, the fastest module to resize JPEG, PNG, WebP and TIFF images. Uses the libvips library.",
 "c": [
 36
@@ -55256,7 +55256,7 @@
 },
 {
 "n": "ShivaniYadav07/Portfolio",
-"u": "https://github.com/ShivaniYadav07/Portfolio",
+"u": "https://shivaniyadav.vercel.app",
 "d": "React, TypeScript, ParticleJS, Hostinger, SCSS",
 "c": [
 4
@@ -55373,7 +55373,7 @@
 },
 {
 "n": "Shorthand Framework",
-"u": "https://github.com/shorthandcss/shorthand",
+"u": "https://shorthandcss.bansal.io",
 "d": "Feature rich CSS framework for the new decade.",
 "c": [
 36
@@ -55834,7 +55834,7 @@
 },
 {
 "n": "simbaig/portfolio-nextjs",
-"u": "https://github.com/simbaig/portfolio-nextjs",
+"u": "https://wasim.is-a.dev",
 "d": "Next JS, Tailwind CSS, Framer-Motion",
 "c": [
 4
@@ -56169,7 +56169,7 @@
 },
 {
 "n": "Sixrow",
-"u": "https://github.com/excellent-so/sixrow",
+"u": "https://excellent.so/type",
 "d": "Scanline display variable font with an adjustable gap between six rows, plus a mono",
 "c": [
 7
@@ -56541,7 +56541,7 @@
 },
 {
 "n": "Slate Free Icons",
-"u": "https://github.com/evanwork34/slate-free-svg-icons",
+"u": "https://eliteseo6.gumroad.com/l/ibgler",
 "d": "Free 10-icon SVG sample pack, no attribution required, personal & commercial use",
 "c": [
 5
@@ -56977,7 +56977,7 @@
 },
 {
 "n": "Sneat Bootstrap 5 HTML Admin Template",
-"u": "https://github.com/themeselection/sneat-html-admin-template-free",
+"u": "https://demos.themeselection.com/sneat-bootstrap-html-admin-template-free/html",
 "d": "Open-source & Easy to us Bootstrap 5 HTML Admin Template with Elegant Design & Unique Layout.",
 "c": [
 36
@@ -57231,7 +57231,7 @@
 },
 {
 "n": "SofiDevO/sofidev-portfolio-astro",
-"u": "https://github.com/SofiDevO/sofidev-portfolio-astro",
+"u": "https://sofidev-portfolio-astro-delta.vercel.app",
 "d": "Astro, CSS, Javascript, React",
 "c": [
 4
@@ -57452,7 +57452,7 @@
 },
 {
 "n": "Source Han Serif",
-"u": "https://github.com/adobe-fonts/source-han-serif",
+"u": "https://source.typekit.com/source-han-serif",
 "d": "",
 "c": [
 7
@@ -57730,7 +57730,7 @@
 },
 {
 "n": "Spiderpig86/Cirrus",
-"u": "https://github.com/Spiderpig86/Cirrus",
+"u": "https://cirrus-ui.com",
 "d": "",
 "c": [
 33
@@ -58063,7 +58063,7 @@
 },
 {
 "n": "SquirrelDisk",
-"u": "https://github.com/adileo/squirreldisk",
+"u": "https://squirreldisk.com",
 "d": "Fast and open source disk usage analysis tool",
 "c": [
 34
@@ -58499,7 +58499,7 @@
 },
 {
 "n": "Steel Browser",
-"u": "https://github.com/steel-dev/steel-browser",
+"u": "https://steel.dev",
 "d": "An open-source browser sandbox and automation infrastructure for AI agents, with session management, screenshots, PDFs, proxies, and anti-bot tooling. #opensource",
 "c": [
 14
@@ -58824,7 +58824,7 @@
 },
 {
 "n": "Strawberry",
-"u": "https://github.com/jfet97/strawberry",
+"u": "https://jfet97.github.io/strawberry",
 "d": "A set of common flexbox utilities focused on making your life easier and faster with nested flexboxes.",
 "c": [
 36
@@ -59018,7 +59018,7 @@
 },
 {
 "n": "Stylecow",
-"u": "https://github.com/stylecow/stylecow",
+"u": "https://stylecow.github.io",
 "d": "Modern CSS for all browsers.",
 "c": [
 36
@@ -59097,7 +59097,7 @@
 },
 {
 "n": "Styleguidist",
-"u": "https://github.com/styleguidist/react-styleguidist",
+"u": "https://react-styleguidist.js.org",
 "d": "isolated React component development environment with a living style guide. (https://github.com/LisaDziu",
 "c": [
 14
@@ -59117,7 +59117,7 @@
 },
 {
 "n": "StyleSeed",
-"u": "https://github.com/bitjaru/styleseed",
+"u": "https://styleseed-demo.vercel.app",
 "d": "Design engine that makes Claude Code and Cursor produce professional UI. 48 shadcn-style React components, 69 design rules, 11 AI slash-command skills, and swappable brand skins (Toss, Stripe, Linear",
 "c": [
 36
@@ -59167,7 +59167,7 @@
 },
 {
 "n": "STYLIS",
-"u": "https://github.com/thysultan/stylis.js",
+"u": "https://stylis.js.org",
 "d": "Light-weight CSS preprocessor.",
 "c": [
 36
@@ -59300,7 +59300,7 @@
 },
 {
 "n": "SUIT CSS",
-"u": "https://github.com/suitcss/suit/blob/master/doc/naming-conventions.md",
+"u": "https://suitcss.github.io",
 "d": "",
 "c": [
 36
@@ -59599,7 +59599,7 @@
 },
 {
 "n": "Super Tiny Icons",
-"u": "https://github.com/edent/SuperTinyIcons",
+"u": "https://edent.github.io/SuperTinyIcons",
 "d": "Miniscule SVG versions of your favourite website and app logos, under 1KB each.",
 "c": [
 33
@@ -60669,7 +60669,7 @@
 },
 {
 "n": "Tabler",
-"u": "https://github.com/tabler/tabler-react",
+"u": "https://tabler-react.com",
 "d": "Tabler is a free React admin dashboard template ideal for any kind of back-end web application.",
 "c": [
 36
@@ -61017,7 +61017,7 @@
 },
 {
 "n": "tailwind-dictionary",
-"u": "https://github.com/prosazhin/tailwind-dictionary",
+"u": "https://prosazhin.dev/tailwind-dictionary",
 "d": "Tailwind CSS theme generator from design tokens.",
 "c": [
 14
@@ -61027,7 +61027,7 @@
 },
 {
 "n": "tailwind-hitslop",
-"u": "https://github.com/Jubstaaa/tailwind-hitslop",
+"u": "https://hitslop.ilkerbalcilar.com",
 "d": "Adds hit-slop utilities to invisibly expand touch targets, like React Native's hitSlop.",
 "c": [
 36
@@ -61454,7 +61454,7 @@
 },
 {
 "n": "tasktimer",
-"u": "https://github.com/onury/tasktimer",
+"u": "https://onury.io/tasktimer",
 "d": "An accurate timer utility for running periodic tasks on the given interval ticks or dates. (Node and Browser)",
 "c": [
 36
@@ -61953,7 +61953,7 @@
 },
 {
 "n": "text-mask",
-"u": "https://github.com/text-mask/text-mask",
+"u": "https://text-mask.github.io/text-mask",
 "d": "Input mask for React, Angular, Ember, Vue, & plain JavaScript",
 "c": [
 36
@@ -62666,7 +62666,7 @@
 },
 {
 "n": "themer",
-"u": "https://github.com/mjswensen/themer",
+"u": "https://themer.dev",
 "d": "🎨 themer takes a set of colors and generates themes for your apps (editors, terminals, wallpapers, and more)",
 "c": [
 2
@@ -63035,7 +63035,7 @@
 },
 {
 "n": "Three glslify example",
-"u": "https://github.com/mattdesl/three-glslify-example",
+"u": "https://mattdesl.github.io/three-glslify-example",
 "d": "Example on how to use three.js with glslify.",
 "c": [
 15
@@ -63045,7 +63045,7 @@
 },
 {
 "n": "three.js",
-"u": "https://github.com/mrdoob/three.js/",
+"u": "https://threejs.org",
 "d": "An easy to use, lightweight, 3D library with a default WebGL renderer.",
 "c": [
 15
@@ -63549,7 +63549,7 @@
 },
 {
 "n": "tinydate",
-"u": "https://github.com/lukeed/tinydate",
+"u": "https://jsfiddle.net/lukeed/aoy0xeze",
 "d": "A tiny (337B) reusable date formatter. Extremely fast!",
 "c": [
 36
@@ -63569,7 +63569,7 @@
 },
 {
 "n": "tinykeys",
-"u": "https://github.com/jamiebuilds/tinykeys",
+"u": "https://jamiebuilds.github.io/tinykeys",
 "d": "A tiny (~400 B) & modern library for keybindings",
 "c": [
 36
@@ -63637,7 +63637,7 @@
 },
 {
 "n": "title",
-"u": "https://github.com/zeit/title",
+"u": "https://title.sh",
 "d": "A service for capitalizing your title properly",
 "c": [
 36
@@ -63702,7 +63702,7 @@
 },
 {
 "n": "tjklint/tjklint.github.io",
-"u": "https://github.com/tjklint/tjklint.github.io",
+"u": "https://tjklint.com",
 "d": "React, TypeScript, SASS",
 "c": [
 4
@@ -63864,7 +63864,7 @@
 },
 {
 "n": "Tono2007/Portafolio",
-"u": "https://github.com/Tono2007/Portafolio",
+"u": "https://antonioayola.netlify.app",
 "d": "React, HTML, CSS, Modules CSS, JavaScript, PWA",
 "c": [
 4
@@ -64097,7 +64097,7 @@
 },
 {
 "n": "tornis",
-"u": "https://github.com/robb0wen/tornis",
+"u": "https://tornis.robbowen.digital",
 "d": "Tornis helps you watch and respond to changes in your browser's viewport 🌲",
 "c": [
 36
@@ -64595,7 +64595,7 @@
 },
 {
 "n": "TruFont",
-"u": "https://github.com/trufont/trufont",
+"u": "https://trufont.github.io",
 "d": "a streamlined and hackable font editor",
 "c": [
 33
@@ -64653,7 +64653,7 @@
 },
 {
 "n": "TTS WebUI",
-"u": "https://github.com/rsxdalv/TTS-WebUI",
+"u": "https://ttswebui.com",
 "d": "Web UI for running multiple text-to-speech, music generation, and audio tools. #opensource",
 "c": [
 27
@@ -64804,7 +64804,7 @@
 },
 {
 "n": "tw-fade",
-"u": "https://github.com/petekp/tw-fade",
+"u": "https://pete.design/tw-fade",
 "d": "Adds fade-t/-b/-x/-y utilities that enable scroll-aware edge fading.",
 "c": [
 36
@@ -64919,7 +64919,7 @@
 },
 {
 "n": "twgl.js",
-"u": "https://github.com/greggman/twgl.js",
+"u": "https://twgljs.org",
 "d": "A tiny WebGL helper library.",
 "c": [
 14
@@ -65344,7 +65344,7 @@
 },
 {
 "n": "Typography",
-"u": "https://github.com/tailwindlabs/tailwindcss-typography",
+"u": "https://tailwindcss-typography.vercel.app",
 "d": "Adds a prose class for beautiful typographic defaults.",
 "c": [
 36
@@ -66476,7 +66476,7 @@
 },
 {
 "n": "uPic",
-"u": "https://github.com/gee1k/uPic",
+"u": "https://upic.svend.cc",
 "d": "macOS native app, powerful terse image hosting client.",
 "c": [
 14
@@ -67292,7 +67292,7 @@
 },
 {
 "n": "vanessa-dev/nessa.js",
-"u": "https://github.com/vanessa-dev/nessa.js",
+"u": "https://nessa-js.vercel.app",
 "d": "HTML, CSS, JavaScript and PHP",
 "c": [
 4
@@ -67378,7 +67378,7 @@
 },
 {
 "n": "Vaquero",
-"u": "https://github.com/BitWise-0x/Vaquero",
+"u": "https://vaquero.bitwise0x.com",
 "d": "Learns a face from a few photos, then finds every photo and video of that person in your folders, fully offline.",
 "c": [
 14
@@ -67428,7 +67428,7 @@
 },
 {
 "n": "Varlet",
-"u": "https://github.com/haoziqaq/varlet",
+"u": "https://varletjs.org",
 "d": "Varlet is a Material design mobile component library developed based on Vue3, developed and maintained by partners in the community.",
 "c": [
 36
@@ -67447,7 +67447,7 @@
 },
 {
 "n": "Vazirmatn Soft",
-"u": "https://github.com/truthofmatthew/vazirmatn-soft",
+"u": "https://truthofmatthew.com/projects/vazirmatn-soft",
 "d": "A rounded Persian and Arabic typeface based on Vazirmatn, with a variable weight axis",
 "c": [
 7
@@ -67920,7 +67920,7 @@
 },
 {
 "n": "victorcodess/folio-v1",
-"u": "https://github.com/victorcodess/folio-v1",
+"u": "https://v1.victorwilliams.me",
 "d": "React, Next.js, TypeScript, TailwindCSS, Framer Motion, GSAP, Vercel",
 "c": [
 4
@@ -68045,7 +68045,7 @@
 },
 {
 "n": "Vigil",
-"u": "https://github.com/vigilantkeno/vigilfont",
+"u": "https://vigilfont.com",
 "d": "A softened geometric grotesk for body copy, rounded by hierarchy rather than uniformly",
 "c": [
 7
@@ -68055,7 +68055,7 @@
 },
 {
 "n": "VijayKumarReddyTalakola/MyPortFolio",
-"u": "https://github.com/VijayKumarReddyTalakola/MyPortFolio",
+"u": "https://talakolavijaykumar.vercel.app",
 "d": "Reactjs, Tailwind CSS, AOS",
 "c": [
 4
@@ -68719,7 +68719,7 @@
 },
 {
 "n": "vue-a11y-utils",
-"u": "https://github.com/Jinjiang/vue-a11y-utils",
+"u": "https://jinjiang.dev/vue-a11y-utils",
 "d": "",
 "c": [
 36
@@ -68851,7 +68851,7 @@
 },
 {
 "n": "W3c/css-houdini-drafts",
-"u": "https://github.com/w3c/css-houdini-drafts",
+"u": "https://drafts.css-houdini.org",
 "d": "Mirror of Houdini WG Editor repository.",
 "c": [
 36
@@ -68861,7 +68861,7 @@
 },
 {
 "n": "W3c/csswg-drafts",
-"u": "https://github.com/w3c/csswg-drafts",
+"u": "https://drafts.csswg.org/index.html",
 "d": "Mirror of CSS WG Editor Draft repository.",
 "c": [
 36
@@ -69336,7 +69336,7 @@
 },
 {
 "n": "Web3 Icons",
-"u": "https://github.com/0xa3k5/web3icons",
+"u": "https://web3icons.io",
 "d": "Web3 icons as React components. Includes tokens, coins, networks, wallets.",
 "c": [
 22
@@ -69589,7 +69589,7 @@
 },
 {
 "n": "WebHostingHub Glyphs",
-"u": "https://github.com/whhglyphs/webhostinghub-glyphs",
+"u": "https://webhostinghub.com",
 "d": "",
 "c": [
 5
@@ -69731,7 +69731,7 @@
 },
 {
 "n": "Webtrotion",
-"u": "https://github.com/nerdymomocat-templates/webtrotion-astro-notion-cms-website-blog",
+"u": "https://nerdymomocat-templates.github.io/webtrotion-astro-notion-cms-website-blog",
 "d": "Notion-based configurable static website generator",
 "c": [
 16
@@ -69789,7 +69789,7 @@
 },
 {
 "n": "Weex UI",
-"u": "https://github.com/apache/incubator-weex-ui",
+"u": "https://apache.github.io/incubator-weex-ui",
 "d": "A rich interaction, lightweight, high performance UI library based on Weex.",
 "c": [
 36
@@ -70061,7 +70061,7 @@
 },
 {
 "n": "Whirl",
-"u": "https://github.com/jh3y/whirl",
+"u": "https://whirl.netlify.app",
 "d": "CSS loading animations with minimal effort!",
 "c": [
 15
@@ -70745,7 +70745,7 @@
 },
 {
 "n": "WorkSans",
-"u": "https://github.com/weiweihuanghuang/Work-Sans",
+"u": "https://weiweihuanghuang.github.io/Work-Sans",
 "d": "",
 "c": [
 7
@@ -71106,7 +71106,7 @@
 },
 {
 "n": "Xtend UI",
-"u": "https://github.com/xtendui/xtendui",
+"u": "https://xtendui.github.io/xtendui",
 "d": "Tailwind CSS components with advanced interactions and animations.",
 "c": [
 36
@@ -71907,7 +71907,7 @@
 },
 {
 "n": "zougari47/portfolio-template",
-"u": "https://github.com/zougari47/portfolio-template",
+"u": "https://zougari47.github.io/portfolio-template",
 "d": "HTML, SASS, Bootstrap, JavaScript, Vite",
 "c": [
 4
@@ -71946,7 +71946,7 @@
 },
 {
 "n": "zustand",
-"u": "https://github.com/react-spring/zustand",
+"u": "https://zustand-demo.pmnd.rs",
 "d": "🐻 Bear necessities for state management in React",
 "c": [
 36
@@ -72012,7 +72012,7 @@
 },
 {
 "n": "🌌 Night Owl",
-"u": "https://github.com/sdras/night-owl-vscode-theme",
+"u": "https://marketplace.visualstudio.com/items",
 "d": "A VS Code dark theme for contrast for nighttime coding",
 "c": [
 2
@@ -81918,7 +81918,7 @@
 {
 "n": "macOS Big Sur icons replacements",
 "d": "Replacement macOS Big Sur style icons for popular apps.",
-"u": "https://github.com/elrumo/macOS_Big_Sur_icons_replacements",
+"u": "https://macosicons.com",
 "c": [
 5
 ]
@@ -81926,7 +81926,7 @@
 {
 "n": "Morphicons",
 "d": "Morphicons, animated icons that morph into one another.",
-"u": "https://github.com/guillermolg00/morphicons",
+"u": "https://morphicons.com",
 "c": [
 5
 ]
@@ -81934,7 +81934,7 @@
 {
 "n": "React Kawaii",
 "d": "React Kawaii, cute SVG illustration components for React.",
-"u": "https://github.com/elizabetdev/react-kawaii",
+"u": "https://react-kawaii.vercel.app",
 "c": [
 5
 ]
@@ -81942,7 +81942,7 @@
 {
 "n": "Itshover",
 "d": "Itshover, a set of animated hover icons.",
-"u": "https://github.com/itshover/itshover",
+"u": "https://itshover.com",
 "c": [
 5
 ]
@@ -81950,7 +81950,7 @@
 {
 "n": "Developer Icons",
 "d": "Developer Icons, optimised SVG logos for developer tools.",
-"u": "https://github.com/xandemon/developer-icons",
+"u": "https://xandemon.github.io/developer-icons",
 "c": [
 5
 ]
@@ -81982,7 +81982,7 @@
 {
 "n": "Juliamono",
 "d": "JuliaMono, an open monospace font for code and technical text.",
-"u": "https://github.com/cormullion/juliamono",
+"u": "https://juliamono.netlify.app",
 "c": [
 7
 ]
@@ -81998,7 +81998,7 @@
 {
 "n": "Open Huninn Font",
 "d": "jf open-huninn, an open source Traditional Chinese rounded typeface.",
-"u": "https://github.com/justfont/open-huninn-font",
+"u": "https://justfont.com/huninn",
 "c": [
 7
 ]
@@ -82014,7 +82014,7 @@
 {
 "n": "AnnotationMono",
 "d": "Annotation Mono, a handwriting style monospace font.",
-"u": "https://github.com/qwerasd205/AnnotationMono",
+"u": "https://qwerasd205.github.io/AnnotationMono",
 "c": [
 7
 ]
@@ -82022,7 +82022,7 @@
 {
 "n": "Galmuri",
 "d": "Galmuri, bitmap fonts inspired by Nintendo game typography.",
-"u": "https://github.com/quiple/galmuri",
+"u": "https://quiple.dev/font/galmuri",
 "c": [
 7
 ]
@@ -82030,7 +82030,7 @@
 {
 "n": "YoungSerif",
 "d": "Young Serif, an open variable old style serif.",
-"u": "https://github.com/noirblancrouge/YoungSerif",
+"u": "https://noirblancrouge.com/fonts/young-serif",
 "c": [
 7
 ]
@@ -82046,7 +82046,7 @@
 {
 "n": "Brutalita",
 "d": "Brutalita, an experimental font editor that exports OTF.",
-"u": "https://github.com/javierbyte/brutalita",
+"u": "https://brutalita.com",
 "c": [
 7
 ]
@@ -82070,7 +82070,7 @@
 {
 "n": "Overused Grotesk",
 "d": "Overused Grotesk, a free variable grotesque typeface.",
-"u": "https://github.com/RandomMaerks/Overused-Grotesk",
+"u": "https://randommaerks.github.io/typefaces/overused-grotesk",
 "c": [
 7
 ]
@@ -82086,7 +82086,7 @@
 {
 "n": "Dastkhat Font",
 "d": "Dastkhat, a free Persian and Latin interface font.",
-"u": "https://github.com/dastyar-io/dastkhat-font",
+"u": "https://dastyar.io",
 "c": [
 7
 ]
@@ -82110,7 +82110,7 @@
 {
 "n": "Fontra",
 "d": "Fontra, a browser based font editor for drawing and spacing type.",
-"u": "https://github.com/fontra/fontra",
+"u": "https://fontra.xyz",
 "c": [
 7
 ]
@@ -82126,7 +82126,7 @@
 {
 "n": "Handwrite",
 "d": "Handwrite, generates a custom font from your own handwriting.",
-"u": "https://github.com/yashlamba/handwrite",
+"u": "https://pypi.org/project/handwrite",
 "c": [
 7
 ]
@@ -82150,7 +82150,7 @@
 {
 "n": "Chinese Free Web Font Storage",
 "d": "Chinese Webfont Project, a free library of Chinese web fonts with online loading.",
-"u": "https://github.com/KonghaYao/chinese-free-web-font-storage",
+"u": "https://chinese-font.netlify.app/zh-cn",
 "c": [
 7
 ]
@@ -82182,7 +82182,7 @@
 {
 "n": "Bootstrap Table",
 "d": "Bootstrap Table, an extended table component for Bootstrap.",
-"u": "https://github.com/wenzhixin/bootstrap-table",
+"u": "https://bootstrap-table.com",
 "c": [
 36
 ]
@@ -82190,7 +82190,7 @@
 {
 "n": "Oat",
 "d": "Oat, an ultra light semantic HTML and CSS component library.",
-"u": "https://github.com/knadh/oat",
+"u": "https://oat.ink",
 "c": [
 36
 ]
@@ -82198,7 +82198,7 @@
 {
 "n": "Matcha",
 "d": "Matcha, a drop-in semantic CSS styling library.",
-"u": "https://github.com/lowlighter/matcha",
+"u": "https://matcha.mizu.sh",
 "c": [
 36
 ]
@@ -82206,7 +82206,7 @@
 {
 "n": "Dropin Minimal Css",
 "d": "Dropin Minimal CSS, a switcher for previewing classless CSS frameworks.",
-"u": "https://github.com/dohliam/dropin-minimal-css",
+"u": "https://dohliam.github.io/dropin-minimal-css",
 "c": [
 36
 ]
@@ -82214,7 +82214,7 @@
 {
 "n": "Puppertino",
 "d": "Puppertino, a CSS framework based on Apple's Human Interface Guidelines.",
-"u": "https://github.com/codedgar/Puppertino",
+"u": "https://puppertino.com",
 "c": [
 36
 ]
@@ -82222,7 +82222,7 @@
 {
 "n": "React Daisyui",
 "d": "React DaisyUI, DaisyUI components packaged for React.",
-"u": "https://github.com/daisyui/react-daisyui",
+"u": "https://react.daisyui.com",
 "c": [
 36
 ]
@@ -82230,7 +82230,7 @@
 {
 "n": "Primitive",
 "d": "Primitive, a front-end design toolkit for building web apps.",
-"u": "https://github.com/taniarascia/primitive",
+"u": "https://taniarascia.github.io/primitive",
 "c": [
 36
 ]
@@ -82238,7 +82238,7 @@
 {
 "n": "Missing",
 "d": "Missing, a classless CSS library for quick styling.",
-"u": "https://github.com/bigskysoftware/missing",
+"u": "https://missing.style",
 "c": [
 36
 ]
@@ -82246,7 +82246,7 @@
 {
 "n": "Siimple",
 "d": "Siimple, a minimal themeable CSS toolkit.",
-"u": "https://github.com/jmjuanes/siimple",
+"u": "https://siimple.josemi.xyz",
 "c": [
 36
 ]
@@ -82254,7 +82254,7 @@
 {
 "n": "Concrete.Css",
 "d": "Concrete.css, a simple classless CSS framework.",
-"u": "https://github.com/louismerlin/concrete.css",
+"u": "https://concrete.style",
 "c": [
 36
 ]
@@ -82262,7 +82262,7 @@
 {
 "n": "Ambientcss",
 "d": "AmbientCSS, a physics based lighting system written in CSS.",
-"u": "https://github.com/kikkupico/ambientcss",
+"u": "https://ambientcss.com",
 "c": [
 36
 ]
@@ -82278,7 +82278,7 @@
 {
 "n": "Mlut",
 "d": "MLUT, a utility CSS framework for custom websites.",
-"u": "https://github.com/mlutcss/mlut",
+"u": "https://mlut.style",
 "c": [
 36
 ]
@@ -82286,7 +82286,7 @@
 {
 "n": "Sprucecss",
 "d": "SpruceCSS, a lightweight modern CSS framework.",
-"u": "https://github.com/conedevelopment/sprucecss",
+"u": "https://sprucecss.com",
 "c": [
 36
 ]
@@ -82294,7 +82294,7 @@
 {
 "n": "Sumi.css",
 "d": "Sumi.css, a minimalist classless CSS framework.",
-"u": "https://github.com/vladocar/Sumi.css",
+"u": "https://vladocar.github.io/Sumi.css/docs.html",
 "c": [
 36
 ]
@@ -82302,7 +82302,7 @@
 {
 "n": "Orange Boosted Bootstrap",
 "d": "Orange Boosted, an accessible Bootstrap based design system.",
-"u": "https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap",
+"u": "https://web.unified-design-system.orange.com",
 "c": [
 36
 ]
@@ -82358,7 +82358,7 @@
 {
 "n": "Zag",
 "d": "Zag, state machines for building design systems across frameworks.",
-"u": "https://github.com/chakra-ui/zag",
+"u": "https://zagjs.com",
 "c": [
 36
 ]
@@ -82366,7 +82366,7 @@
 {
 "n": "Vuestic Ui",
 "d": "Vuestic UI, a Vue 3 component library with themes.",
-"u": "https://github.com/epicmaxco/vuestic-ui",
+"u": "https://ui.vuestic.dev",
 "c": [
 36
 ]
@@ -82374,7 +82374,7 @@
 {
 "n": "Intentui",
 "d": "Intent UI, accessible React components built on Tailwind.",
-"u": "https://github.com/irsyadadl/intentui",
+"u": "https://intentui.com",
 "c": [
 36
 ]
@@ -82398,7 +82398,7 @@
 {
 "n": "Pollen",
 "d": "Pollen, a CSS variable build system for design tokens.",
-"u": "https://github.com/ostastudio/pollen",
+"u": "https://pollen.style",
 "c": [
 36
 ]
