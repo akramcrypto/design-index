@@ -3,7 +3,7 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 133
+"n": 132
 },
 {
 "id": "stock-videos",
@@ -13,7 +13,7 @@
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 175
+"n": 174
 },
 {
 "id": "for-figma",
@@ -23,12 +23,12 @@
 {
 "id": "inspiration",
 "name": "Inspiration",
-"n": 634
+"n": 631
 },
 {
 "id": "icon-sets",
 "name": "Icon Sets",
-"n": 247
+"n": 246
 },
 {
 "id": "illustrations",
@@ -63,7 +63,7 @@
 {
 "id": "builders",
 "name": "Builders",
-"n": 167
+"n": 166
 },
 {
 "id": "font-tools",
@@ -73,12 +73,12 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 617
+"n": 616
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 136
+"n": 135
 },
 {
 "id": "for-notion",
@@ -93,7 +93,7 @@
 {
 "id": "ux-research",
 "name": "UX Research",
-"n": 121
+"n": 119
 },
 {
 "id": "designer-podcasts",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 488
+"n": 485
 },
 {
 "id": "instagram-tools",
@@ -143,7 +143,7 @@
 {
 "id": "user-flow",
 "name": "User Flow",
-"n": 27
+"n": 26
 },
 {
 "id": "generators",
@@ -173,7 +173,7 @@
 {
 "id": "other",
 "name": "Other",
-"n": 926
+"n": 924
 },
 {
 "id": "accessibility",
@@ -183,7 +183,7 @@
 {
 "id": "uikits",
 "name": "UI Kits & CSS",
-"n": 628
+"n": 627
 },
 {
 "id": "ai",
@@ -859,16 +859,6 @@
 14
 ],
 "a": "2024-03-14",
-"r": 256531
-},
-{
-"n": "3D AI Studio V3",
-"u": "https://www.3daistudio.com/",
-"d": "Generate & Texture 3D models faster, smarter-now even better",
-"c": [
-14
-],
-"a": "2025-02-13",
 "r": 256531
 },
 {
@@ -3491,19 +3481,10 @@
 "d": "Part spreadsheet, part database, and entirely flexible, teams use Airtable to organize their work, their way.",
 "c": [
 30,
-38
-],
-"a": "",
-"r": 2716
-},
-{
-"n": "Airtable AI",
-"u": "https://www.airtable.com/",
-"d": "Build enterprise apps that automate + manage operations",
-"c": [
+38,
 20
 ],
-"a": "2025-06-27",
+"a": "",
 "r": 2716
 },
 {
@@ -13208,16 +13189,6 @@
 "r": 12
 },
 {
-"n": "Copilot by CommandBar",
-"u": "https://amplitude.com/guides-and-surveys",
-"d": "Embedded user assistant - any product, every user",
-"c": [
-34
-],
-"a": "2023-09-27",
-"r": 406243
-},
-{
 "n": "Copilot Vision",
 "u": "https://www.microsoft.com/en-us/microsoft-copilot/blog/2025/06/12/copilot-vision-on-windows-with-highlights-is-now-available-in-the-u-s/",
 "d": "The AI companion that sees what you see on Windows",
@@ -17437,21 +17408,12 @@
 "u": "https://app.diagrams.net",
 "d": "Drawio is a diagramming and whiteboarding desktop app",
 "c": [
-14
-],
-"a": "",
-"r": 30
-},
-{
-"n": "Draw.io",
-"u": "https://app.diagrams.net",
-"d": "A free online diagram software for making flowcharts, process diagrams, org charts, UML, ER and network diagrams.",
-"c": [
+14,
 28,
 38
 ],
 "a": "",
-"r": 29853
+"r": 30
 },
 {
 "n": "Draw3D",
@@ -20245,7 +20207,8 @@
 "u": "https://yotako.io/",
 "d": "Convert Figma to WordPress websites & themes automatically",
 "c": [
-3
+3,
+32
 ],
 "a": "2023-02-08"
 },
@@ -21189,19 +21152,10 @@
 "u": "https://flowmapp.com/",
 "d": "an online tool for creating sitemaps and user flows that helps you to effectively design and plan user experience.",
 "c": [
-28
-],
-"a": "",
-"r": 508637
-},
-{
-"n": "FlowMapp 3.0",
-"u": "https://www.flowmapp.com/",
-"d": "Visual website planning in the most powerful way",
-"c": [
+28,
 24
 ],
-"a": "2024-06-07",
+"a": "",
 "r": 508637
 },
 {
@@ -25613,16 +25567,6 @@
 "a": "2025-03-03"
 },
 {
-"n": "GSAP",
-"u": "https://gsap.com/",
-"d": "A JavaScript library for building high-performance animations that work in every major browser",
-"c": [
-15
-],
-"a": "",
-"r": 56975
-},
-{
 "n": "GTmetrix",
 "u": "https://gtmetrix.com/",
 "d": "Website Speed and Performance Optimization",
@@ -26011,7 +25955,8 @@
 "u": "https://www.usertesting.com",
 "d": "end-to-end, collaborative user research and insights platform — plan research, collect and analyze data, and share your findings.",
 "c": [
-18
+18,
+38
 ],
 "a": ""
 },
@@ -29918,16 +29863,7 @@
 "d": "iStock by Getty Images is your complete creative resource for original content, with millions of photos, illustrations, videos & audio to choose from.",
 "c": [
 0,
-38
-],
-"a": "",
-"r": 2502
-},
-{
-"n": "iStock",
-"u": "https://www.istockphoto.com/",
-"d": "iStock by Getty Images is your complete creative resource for original content, with millions of photos, illustrations, videos & audio to choose from.",
-"c": [
+38,
 9
 ],
 "a": "",
@@ -35353,15 +35289,6 @@
 "a": "2023-03-04"
 },
 {
-"n": "Marqly 3.0",
-"u": "https://www.marqly.com/",
-"d": "Bookmark manager, revolutionized.",
-"c": [
-20
-],
-"a": "2024-10-20"
-},
-{
 "n": "MarqueeKit",
 "u": "https://www.marqueekit.com/",
 "d": "Image Marquees With Ease",
@@ -37219,16 +37146,6 @@
 "r": 263013
 },
 {
-"n": "MMT STock",
-"u": "https://www.focastock.com/",
-"d": "high-resolution photos provided by Jeffrey Betts with Creative Commons CC0.",
-"c": [
-0
-],
-"a": "",
-"r": 885440
-},
-{
 "n": "mo.js",
 "u": "https://mojs.github.io/",
 "d": "The motion graphics toolbelt for the web",
@@ -37387,19 +37304,10 @@
 "u": "https://www.mockflow.com/",
 "d": "The quickest way to brainstorm user interface ideas",
 "c": [
-25
-],
-"a": "",
-"r": 236442
-},
-{
-"n": "MockFlow 3.0",
-"u": "https://mockflow.com/",
-"d": "End to end solution for product design",
-"c": [
+25,
 14
 ],
-"a": "2022-01-19",
+"a": "",
 "r": 236442
 },
 {
@@ -39193,15 +39101,6 @@
 "a": "2024-12-09"
 },
 {
-"n": "NextUI v2.0",
-"u": "https://heroui.com",
-"d": "Beautiful, fast and modern React and TailwindCSS UI library",
-"c": [
-36
-],
-"a": "2023-08-02"
-},
-{
 "n": "NG Bootstrap",
 "u": "https://ng-bootstrap.github.io/",
 "d": "UI library for Angular based on the Bootstrap framework",
@@ -40199,16 +40098,6 @@
 "r": 75728
 },
 {
-"n": "Nudges and Questlists by CommandBar",
-"u": "https://amplitude.com/guides-and-surveys",
-"d": "Make your product addictively easy to use",
-"c": [
-34
-],
-"a": "2022-12-14",
-"r": 406243
-},
-{
 "n": "Nuenki",
 "u": "https://nuenki.app/",
 "d": "Learn a language while you browse the web",
@@ -40882,18 +40771,10 @@
 "u": "https://once-ui.com/",
 "d": "The way to design brilliance",
 "c": [
-34
-],
-"a": "2023-08-05"
-},
-{
-"n": "Once UI 3",
-"u": "https://www.once-ui.com/",
-"d": "Advanced design system for Figma",
-"c": [
+34,
 3
 ],
-"a": "2024-02-16"
+"a": "2023-08-05"
 },
 {
 "n": "One Page Love",
@@ -43116,7 +42997,8 @@
 "u": "https://phase.com/",
 "d": "Design and prototype websites and apps intuitively, in a new product reworked for the digital age.",
 "c": [
-14
+14,
+3
 ],
 "a": ""
 },
@@ -43128,15 +43010,6 @@
 34
 ],
 "a": "2024-08-22"
-},
-{
-"n": "Phase",
-"u": "https://www.phase.com/",
-"d": "Create interactive Figma prototypes with real code export",
-"c": [
-3
-],
-"a": "2025-07-02"
 },
 {
 "n": "Phedra X (Chrome extension)",
@@ -50366,16 +50239,6 @@
 "r": 240184
 },
 {
-"n": "Screen Studio 3.0",
-"u": "https://screen.studio/",
-"d": "Beautiful screen recordings with instant shareable links",
-"c": [
-20
-],
-"a": "2025-02-07",
-"r": 240184
-},
-{
 "n": "ScreenFloat",
 "u": "https://eternalstorms.at/ScreenFloat/",
 "d": "Your Mac's screen capture power tools",
@@ -50411,15 +50274,6 @@
 "d": "Native screen recorder and editor with auto-zoom, AI enhancements, device mockups, and teleprompter.",
 "c": [
 17
-],
-"a": ""
-},
-{
-"n": "Screenlane",
-"u": "https://pageflows.com",
-"d": "Get inspired and keep up with the latest web & mobile app UI design trends.",
-"c": [
-4
 ],
 "a": ""
 },
@@ -56069,15 +55923,6 @@
 "a": "2025-06-07"
 },
 {
-"n": "Superthread (0.1) - Tasks & Docs",
-"u": "https://www.superthread.com/",
-"d": "Project Management tool with integrated Tasks & Docs.",
-"c": [
-20
-],
-"a": "2023-07-21"
-},
-{
 "n": "Supertools",
 "u": "https://supertools.therundown.ai/",
 "d": "Discover the best AI tools, all in one spot",
@@ -60489,16 +60334,6 @@
 "r": 485544
 },
 {
-"n": "Trickle - Magic Canvas",
-"u": "https://trickle.so/",
-"d": "The 1st Agentic Canvas for building apps visually with AI",
-"c": [
-12
-],
-"a": "2025-07-24",
-"r": 485544
-},
-{
 "n": "Triforce Todos",
 "u": "https://triforcetodos.com/",
 "d": "Minimalist Zelda - Themed Task Management",
@@ -61452,15 +61287,6 @@
 "r": 858660
 },
 {
-"n": "UI Movement",
-"u": "https://pageflows.com",
-"d": "UI Movement started as a newsletter that featured the best UI designs every day. The real primary difference between UI Movement and other design inspiration sites is that they focus exclusively on UI designs.",
-"c": [
-4
-],
-"a": ""
-},
-{
 "n": "UI Patterns",
 "u": "https://ui-patterns.com",
 "d": "Catalog of UI design patterns",
@@ -62403,7 +62229,8 @@
 "u": "https://www.lyssna.com",
 "d": "UsabilityHub is a remote user research platform that takes the guesswork out of design decisions by validating them with real users.",
 "c": [
-33
+33,
+18
 ],
 "a": "",
 "r": 442796
@@ -62695,17 +62522,6 @@
 "a": ""
 },
 {
-"n": "UserTesting",
-"u": "https://www.usertesting.com/",
-"d": "Get videos of real people speaking their thoughts as they use your website or mobile app. Go beyond analytics and understand why users do what they do.",
-"c": [
-18,
-38
-],
-"a": "",
-"r": 18040
-},
-{
 "n": "UseShorts",
 "u": "https://useshorts.app/",
 "d": "Automagically clip & post YouTube Shorts every day",
@@ -62972,15 +62788,6 @@
 34
 ],
 "a": "2024-01-18"
-},
-{
-"n": "Validately",
-"u": "https://www.usertesting.com",
-"d": "Easy way to recruit testers, launch tests, and analyze results.",
-"c": [
-18
-],
-"a": ""
 },
 {
 "n": "van11y",
@@ -66800,15 +66607,6 @@
 "a": "2024-07-26"
 },
 {
-"n": "Yotako",
-"u": "https://www.yotako.io/",
-"d": "Your tool to translate design into code.",
-"c": [
-32
-],
-"a": ""
-},
-{
 "n": "You Are My Star",
 "u": "https://www.youaremystar.com/",
 "d": "Forget flowers, make and give stars to your special one",
@@ -67409,15 +67207,6 @@
 17
 ],
 "a": "2024-11-24"
-},
-{
-"n": "Сulrs",
-"u": "https://www.culrs.com/",
-"d": "Thoughtfully crafted and easy-to-use color palettes.",
-"c": [
-2
-],
-"a": "2022-03-14"
 },
 {
 "n": "✱ QR Code AI → 2.0",
@@ -69516,16 +69305,6 @@
 "r": null
 },
 {
-"n": "Material Design Icons (Pictogrammers)",
-"u": "https://pictogrammers.com/library/mdi/",
-"d": "Community maintained Material Design icon set.",
-"c": [
-5
-],
-"a": "2026-12-20",
-"r": null
-},
-{
 "n": "Coolshapes",
 "u": "https://coolshap.es",
 "d": "Abstract grainy gradient shapes ready to drop into layouts.",
@@ -71196,16 +70975,6 @@
 "r": null
 },
 {
-"n": "Lyssna",
-"u": "https://www.lyssna.com",
-"d": "Usability testing and participant recruitment platform.",
-"c": [
-18
-],
-"a": "2026-12-20",
-"r": null
-},
-{
 "n": "Userlytics",
 "u": "https://www.userlytics.com",
 "d": "Remote usability testing with real users.",
@@ -71329,16 +71098,6 @@
 "n": "D2",
 "u": "https://d2lang.com",
 "d": "Text based diagramming language that renders flows from code.",
-"c": [
-28
-],
-"a": "2026-12-20",
-"r": null
-},
-{
-"n": "Terrastruct",
-"u": "https://d2lang.com",
-"d": "Diagramming tool built around D2 and code driven diagrams.",
 "c": [
 28
 ],
@@ -76291,14 +76050,6 @@
 "n": "Spotted in Prod",
 "d": "Collection of notable mobile app interface details.",
 "u": "https://www.spottedinprod.com",
-"c": [
-4
-]
-},
-{
-"n": "ScreensDesign",
-"d": "Library of app screens and flows for research.",
-"u": "https://screensdesign.com",
 "c": [
 4
 ]
