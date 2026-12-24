@@ -3,17 +3,17 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 136
+"n": 137
 },
 {
 "id": "stock-videos",
 "name": "Stock Videos",
-"n": 67
+"n": 70
 },
 {
 "id": "color-tools",
 "name": "Color Tools",
-"n": 176
+"n": 177
 },
 {
 "id": "for-figma",
@@ -58,7 +58,7 @@
 {
 "id": "mockup-tools",
 "name": "Mockup Tools",
-"n": 108
+"n": 109
 },
 {
 "id": "builders",
@@ -78,7 +78,7 @@
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 139
+"n": 141
 },
 {
 "id": "for-notion",
@@ -88,7 +88,7 @@
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 302
+"n": 303
 },
 {
 "id": "ux-research",
@@ -138,7 +138,7 @@
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 129
+"n": 132
 },
 {
 "id": "user-flow",
@@ -168,7 +168,7 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 672
+"n": 673
 },
 {
 "id": "other",
@@ -240,7 +240,7 @@
 {
 "id": "ai-3d",
 "name": "AI 3D",
-"n": 26,
+"n": 28,
 "parent": 37
 },
 {
@@ -80278,6 +80278,109 @@
 "c": [
 37,
 53
+],
+"a": "2026-12-24"
+},
+{
+"n": "Capture One",
+"u": "https://captureone.com",
+"d": "Professional raw editing and tethering",
+"c": [
+17,
+0
+],
+"a": "2026-12-24"
+},
+{
+"n": "HandBrake",
+"u": "https://handbrake.fr",
+"d": "Converts video between formats",
+"c": [
+1
+],
+"a": "2026-12-24"
+},
+{
+"n": "Shotcut",
+"u": "https://shotcut.org",
+"d": "Free open source video editor",
+"c": [
+1
+],
+"a": "2026-12-24"
+},
+{
+"n": "Kdenlive",
+"u": "https://kdenlive.org",
+"d": "Open source video editor for Linux, Windows and Mac",
+"c": [
+1
+],
+"a": "2026-12-24"
+},
+{
+"n": "Audacity",
+"u": "https://audacityteam.org",
+"d": "Free audio recording and editing",
+"c": [
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Ableton Live",
+"u": "https://ableton.com",
+"d": "Music production and live performance",
+"c": [
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "FL Studio",
+"u": "https://image-line.com",
+"d": "Music production workstation",
+"c": [
+27
+],
+"a": "2026-12-24"
+},
+{
+"n": "Maya",
+"u": "https://autodesk.com/products/maya",
+"d": "3D animation and modelling",
+"c": [
+46,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "Houdini",
+"u": "https://sidefx.com",
+"d": "Procedural 3D and visual effects",
+"c": [
+46,
+15
+],
+"a": "2026-12-24"
+},
+{
+"n": "Pantone",
+"u": "https://pantone.com",
+"d": "Colour standards and palettes",
+"c": [
+2
+],
+"a": "2026-12-24"
+},
+{
+"n": "Moo",
+"u": "https://moo.com",
+"d": "Printed business cards and stationery",
+"c": [
+11,
+33
 ],
 "a": "2026-12-24"
 }
