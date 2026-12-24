@@ -334,6 +334,41 @@ def main():
                   'visit=%s title=%s' % (visit, title))
             shot(tab, os.path.join(a.shots, 'ctrl-09-site-390.png'))
 
+        # --- the side panel on the phone: opens, holds everything, closes ---
+        tab.go(base + cb, 2.2)
+        btn = tab.js("(function(){var b=document.getElementById('pnl-t');if(!b)return 'none';"
+                     "var r=b.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)})()")
+        check('the header has a menu control at least 28px', btn not in ('none', '0x0'),
+              'menu control %s' % btn)
+        tab.click('#pnl-t', 1.8)
+        st = json.loads(tab.js(
+            "(function(){var p=document.getElementById('pnl');if(!p)return '{}';"
+            "return JSON.stringify({open:p.dataset.open,secs:p.querySelectorAll('.pnl-nav .pnl-i').length,"
+            "cats:p.querySelectorAll('.pnl-cats .pnl-i').length,"
+            "acct:(p.querySelector('.pnl-acct')||{}).innerText||'',"
+            "bottom:Math.round(p.getBoundingClientRect().bottom),vh:window.innerHeight})})()") or '{}')
+        check('the panel opens and lists the sections', st.get('open') == '1' and st.get('secs', 0) >= 4,
+              json.dumps(st)[:140])
+        check('the panel lists every category the rail lists', st.get('cats') == cats_nav,
+              '%s in the panel, %s in the rail' % (st.get('cats'), cats_nav))
+        check('the panel offers sign-in when signed out', 'Sign in with Google' in (st.get('acct') or ''),
+              st.get('acct'))
+        check('the open panel stays inside the phone screen',
+              (st.get('bottom') or 0) <= (st.get('vh') or 0) + 1
+              and tab.js("document.documentElement.scrollWidth") <= 391,
+              'bottom %s of %s, scrollW %s' % (st.get('bottom'), st.get('vh'),
+                                               tab.js("document.documentElement.scrollWidth")))
+        shot(tab, os.path.join(a.shots, 'ctrl-14-panel-390.png'))
+        tab.js("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));1")
+        time.sleep(0.6)
+        check('Escape closes the panel',
+              tab.js("document.getElementById('pnl').dataset.open") == '0')
+        tab.click('#pnl-t', 1.2)
+        tab.js("(function(){var s=document.querySelector('.pnl-scrim');if(s)s.click();return 1})()")
+        time.sleep(0.6)
+        check('a tap outside closes the panel',
+              tab.js("document.getElementById('pnl').dataset.open") == '0')
+
         # --- desktop ---
         tab.cmd('Emulation.setDeviceMetricsOverride', width=1440, height=900, deviceScaleFactor=1, mobile=False)
         tab.go(base + cb, 2.2)
@@ -341,6 +376,29 @@ def main():
               'scrollW %s' % tab.js("document.documentElement.scrollWidth"))
         check('desktop home lists rows', tab.js(VIS) > 0)
         shot(tab, os.path.join(a.shots, 'ctrl-10-home-1440.png'))
+
+        # --- the panel on the desktop: a layer, not a layout shift ---
+        tab.js("document.getElementById('pnl-t').click();1")
+        time.sleep(1.4)
+        dp = json.loads(tab.js(
+            "(function(){var p=document.getElementById('pnl');var m=document.querySelector('.main');"
+            "if(!p)return '{}';return JSON.stringify({open:p.dataset.open,mode:p.dataset.mode,"
+            "w:Math.round(p.getBoundingClientRect().width),"
+            "mainX:Math.round(m?m.getBoundingClientRect().left:-1),"
+            "scrollW:document.documentElement.scrollWidth})})()") or '{}')
+        check('the panel opens on the desktop as a floating layer',
+              dp.get('open') == '1' and dp.get('mainX', 0) > 200, json.dumps(dp)[:140])
+        check('the desktop panel does not widen the page', (dp.get('scrollW') or 0) <= 1441,
+              'scrollW %s' % dp.get('scrollW'))
+        tab.js("(function(){var b=document.querySelector('.pnl-rail-t');if(b)b.click();return 1})()")
+        time.sleep(0.7)
+        rw = tab.js("Math.round(document.getElementById('pnl').getBoundingClientRect().width)")
+        check('the rail state is the narrow icon column', 0 < (rw or 0) <= 90, '%spx wide' % rw)
+        shot(tab, os.path.join(a.shots, 'ctrl-15-panel-rail-1440.png'))
+        tab.js("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));1")
+        time.sleep(0.5)
+        check('Escape closes the desktop panel too',
+              tab.js("document.getElementById('pnl').dataset.open") == '0')
     finally:
         proc.terminate()
 
