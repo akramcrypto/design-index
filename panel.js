@@ -50,9 +50,30 @@ export function start() {
   let open = false;
   let loaded = false;
   let rail = false;
+  let railMode = false;
   try { rail = localStorage.getItem(KEY_RAIL) === '1'; } catch (e) {}
 
   const wide = () => window.matchMedia('(max-width: 760px)').matches;
+
+  // on a wide screen the panel takes the place of the site's own rail: same left
+  // edge, same width, so it reads as that rail opened up rather than a second
+  // one stacked on top of it
+  let fullW = 0;
+
+  function place() {
+    if (!panel) return;
+    const rail = document.querySelector('.rail');
+    if (wide() || !rail) {
+      panel.style.insetInlineStart = '';
+      panel.style.width = '';
+      return;
+    }
+    const r = rail.getBoundingClientRect();
+    if (r.width > 0) fullW = Math.round(r.width);
+    const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    panel.style.insetInlineStart = Math.round(rtl ? (window.innerWidth - r.right) : r.left) + 'px';
+    panel.style.width = (railMode && fullW ? 70 : fullW || 266) + 'px';
+  }
 
   function build(data) {
     const sections = (data.sections || []).map((s) => (
@@ -96,8 +117,10 @@ export function start() {
 
     panel.querySelector('.pnl-rail-t').addEventListener('click', () => {
       rail = !rail;
+      railMode = rail;
       panel.dataset.mode = rail ? 'rail' : 'full';
       panel.querySelector('.pnl-rail-t').setAttribute('aria-pressed', rail ? 'true' : 'false');
+      place();
       try { localStorage.setItem(KEY_RAIL, rail ? '1' : '0'); } catch (e) {}
     });
 
@@ -124,11 +147,12 @@ export function start() {
     if (panel) {
       panel.dataset.open = open ? '1' : '0';
       panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) place();
     }
     if (scrim) scrim.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.documentElement.classList.toggle('pnl-open', open && wide());
+    document.documentElement.classList.toggle('pnl-open', open);
     if (!open && panel && panel.contains(document.activeElement)) btn.focus();
   }
 
@@ -162,7 +186,8 @@ export function start() {
 
   window.addEventListener('resize', () => {
     if (scrim) scrim.hidden = !open;
-    document.documentElement.classList.toggle('pnl-open', open && wide());
+    if (open) place();
+    document.documentElement.classList.toggle('pnl-open', open);
   });
 }
 

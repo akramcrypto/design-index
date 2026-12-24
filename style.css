@@ -972,6 +972,9 @@ html[lang="ar"] .alt-lead .ar,html[lang="ar"] .alt-best .ar{display:block}
   .pnl-scrim{background:rgba(6,6,8,.58); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
   html.pnl-open,html.pnl-open body{overflow:hidden}
 }
+/* the panel takes the rail's place while it is open, so the two never stack */
+.rail{transition:opacity .18s var(--ease)}
+html.pnl-open .rail{opacity:0; pointer-events:none}
 
 .pnl{
   position:fixed; z-index:68; top:calc(var(--top) + 12px); inset-inline-start:14px; bottom:14px;
