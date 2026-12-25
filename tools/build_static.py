@@ -441,7 +441,8 @@ def build_news_page(tpl):
     for asset in ['style.css', 'app.js', 'theme.js', 'favicon.svg', 'og.png',
                   'bricolage-latin.woff2', 'bricolage-latin-ext.woff2',
                   'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
-                  'plex-arabic-400.woff2', 'plex-arabic-600.woff2']:
+                  'plex-arabic-400.woff2', 'plex-arabic-600.woff2',
+                  'manifest.webmanifest', 'pwa.js', 'icon-192.png', 'icon-512.png']:
         head = head.replace('href="%s' % asset, 'href="../%s' % asset)
         head = head.replace('src="%s' % asset, 'src="../%s' % asset)
     ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList",
@@ -906,6 +907,9 @@ SITE_HEAD = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icon-192.png">
+<script src="../../pwa.js"></script>
 <script src="../../theme.js"></script>
 <link rel="stylesheet" href="../../style.css?v=__CSS__">
 <script type="application/ld+json">__LD__</script>
@@ -1154,6 +1158,92 @@ def open_source_urls(sites):
                     flagged.add(norm(name))
     return {norm_url(s['u']) for s in sites if norm(s['n']) in flagged}
 
+
+MANIFEST = {
+    "name": "AKRAM / INDEX",
+    "short_name": "INDEX",
+    "description": "A working index of design resources, searchable in one keystroke.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0B0B0C",
+    "theme_color": "#6D3BD6",
+    "dir": "auto",
+    "lang": "en",
+    "icons": [
+        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ],
+}
+
+SW = """/* The cache name is the build id, so a new deploy can never be served out of
+   the previous build's cache. Navigations are network-first: online you always
+   get what the server has, offline you get the shell. */
+var BUILD = '%(build)s';
+var CACHE = 'idx-' + BUILD;
+var CORE = ['%(base)s', '%(base)sstyle.css', '%(base)sapp.js', '%(base)sfav.js',
+            '%(base)stheme.js', '%(base)sfavicon.svg', '%(base)sicon-192.png',
+            '%(base)sicon-512.png', '%(base)smanifest.webmanifest'];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(CORE.map(function (u) {
+      return c.add(new Request(u, {cache: 'reload'})).catch(function () {});
+    }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.map(function (k) {
+      return k === CACHE ? null : caches.delete(k);
+    }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  /* the build stamp and the data pointer must never come from a cache */
+  if (/version\.json|data-current\.txt/.test(url.pathname)) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || caches.match('%(base)s');
+      });
+    }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(function (hit) {
+    var net = fetch(req).then(function (res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () { return hit; });
+    return hit || net;
+  }));
+});
+"""
+
+
+def write_pwa(build_id):
+    """The manifest, the worker, and the icons the launcher needs."""
+    m = dict(MANIFEST)
+    (ROOT / 'manifest.webmanifest').write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n',
+                                               encoding='utf-8')
+    (ROOT / 'sw.js').write_text(SW % {'build': build_id, 'base': BASE}, encoding='utf-8')
+    print('  pwa: manifest and worker for build %s' % build_id)
+
+
 PRICE_BAR_NO_NOTE = ('<div class="pbar" id="pricebar" data-static="1">\n'
              '  <div class="seg pseg" role="group" aria-label="Filter by pricing">\n'
              '%s\n  </div>\n'
@@ -1261,6 +1351,10 @@ def main():
     savedver = saved_version()
     price = load_pricing()
     started = time.time()
+    try:
+        write_pwa(datetime.datetime.utcnow().strftime('%Y%m%d%H%M%S'))
+    except Exception as exc:
+        print('  pwa skipped: %s' % exc)
     # compare runs before the category pages: its facts are the one place the
     # open-source flag is recorded, and the category filter reads them
     try:
@@ -1362,7 +1456,8 @@ def main():
         page = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, page)
         for a in ['news/', 'saved/', 'style.css', 'app.js', 'fav.js', 'theme.js', 'favicon.svg', 'bricolage-latin.woff2',
                   'bricolage-latin-ext.woff2', 'jbmono-latin.woff2', 'jbmono-latin-ext.woff2',
-                  'plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'og.png']:
+                  'plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'og.png',
+                  'manifest.webmanifest', 'pwa.js', 'icon-192.png', 'icon-512.png']:
             page = page.replace('href="%s' % a, 'href="../../%s' % a).replace('src="%s' % a, 'src="../../%s' % a)
         # the header's home control has to leave the category, not reload it
         page = page.replace('<a class="home-btn" href="./"', '<a class="home-btn" href="../../"')
