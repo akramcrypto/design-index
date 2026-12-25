@@ -3,7 +3,7 @@
 {
 "id": "stock-photos",
 "name": "Stock Photos",
-"n": 137
+"n": 149
 },
 {
 "id": "stock-videos",
@@ -63,7 +63,7 @@
 {
 "id": "builders",
 "name": "Builders",
-"n": 171
+"n": 207
 },
 {
 "id": "font-tools",
@@ -73,22 +73,22 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 621
+"n": 691
 },
 {
 "id": "animation-tools",
 "name": "Animation Tools",
-"n": 142
+"n": 144
 },
 {
 "id": "for-notion",
 "name": "For Notion",
-"n": 73
+"n": 81
 },
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 306
+"n": 312
 },
 {
 "id": "ux-research",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 499
+"n": 612
 },
 {
 "id": "instagram-tools",
@@ -113,7 +113,7 @@
 {
 "id": "logo-tools",
 "name": "Logo Tools",
-"n": 69
+"n": 74
 },
 {
 "id": "placeholder-texts",
@@ -133,12 +133,12 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 113
+"n": 143
 },
 {
 "id": "sound-audio",
 "name": "Sound & Audio",
-"n": 132
+"n": 148
 },
 {
 "id": "user-flow",
@@ -153,12 +153,12 @@
 {
 "id": "collaboration-tools",
 "name": "Collaboration Tools",
-"n": 107
+"n": 118
 },
 {
 "id": "job-boards",
 "name": "Job Boards",
-"n": 51
+"n": 63
 },
 {
 "id": "handoff",
@@ -168,12 +168,12 @@
 {
 "id": "resources",
 "name": "Resources",
-"n": 673
+"n": 678
 },
 {
 "id": "other",
 "name": "Other",
-"n": 924
+"n": 1272
 },
 {
 "id": "accessibility",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 789
+"n": 969
 },
 {
 "id": "most-searched",
@@ -204,7 +204,7 @@
 {
 "id": "ai-photo",
 "name": "AI Photo",
-"n": 45,
+"n": 50,
 "parent": 37
 },
 {
@@ -228,7 +228,7 @@
 {
 "id": "ai-voice",
 "name": "AI Voice & Audio",
-"n": 31,
+"n": 41,
 "parent": 37
 },
 {
@@ -264,7 +264,7 @@
 {
 "id": "ai-copy",
 "name": "AI Copy",
-"n": 31,
+"n": 54,
 "parent": 37
 },
 {
@@ -80753,6 +80753,4522 @@
 32,
 3
 ]
+},
+{
+"n": "GetWebsite.Report",
+"u": "https://getwebsite.report",
+"d": "Get personalized insights and actionable fixes to improve design, usability, user experience & SEO on all devices to maximize conversion.",
+"c": [
+34,
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Komos",
+"u": "https://www.komos.ai",
+"d": "Turn a 5-minute screen demo into an automation",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Rocket Statements",
+"u": "https://rocketstatements.com",
+"d": "The #1 bank statement converter",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Agent.so",
+"u": "https://www.agent.so",
+"d": "Get unstuck in life and business with the only AI platform you'll ever need",
+"c": [
+34,
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Foreplay",
+"u": "https://www.foreplay.co/",
+"d": "Browse 2M Ads, Build a Swipe File & Write Briefs with AI",
+"c": [
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Verbatik",
+"u": "https://verbatik.com",
+"d": "Convert text in to speech in any language and download as MP3 or WAV audio files",
+"c": [
+34,
+37,
+27,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "PartnerWise",
+"u": "https://partnerwise.io",
+"d": "The AI partnering tool for creators and brands",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Ad Spy AI Agent",
+"u": "https://hellonerds.co/meta-ads-library-research-agent",
+"d": "An AI agent that searches the Meta Ads Library to track competitor ads, spot launches, and quantify creative volume.",
+"c": [
+34,
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "refer.is",
+"u": "https://refer.is",
+"d": "All-in-one short link toolbox to create, brand, share, and track links.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "30characters",
+"u": "https://30chars.com",
+"d": "Write effective search ads 10x faster",
+"c": [
+34,
+37,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Partnero",
+"u": "https://www.partnero.com",
+"d": "A partnership management platform that empowers businesses to boost revenue sustainably with customized partner programs.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Beamtrace",
+"u": "https://beamtrace.com/",
+"d": "Track and improve brand visibility in AI search results across models like Gemini and Perplexity.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Cuttly",
+"u": "https://cutt.ly/",
+"d": "Smart URL shortener to shorten, brand, and analyze your links in one place.",
+"c": [
+34,
+22,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Readstats",
+"u": "https://www.readstats.com",
+"d": "Analyze your Goodreads and discover trends and patterns",
+"c": [
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "AuditMe",
+"u": "https://www.auditme.dev/",
+"d": "Free SEO audit tool that analyzes websites across 16 dimensions with actionable recommendations.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Overtracking Analytics",
+"u": "https://overtracking.com",
+"d": "Privacy-first analytics offering real-time data, heatmaps, and session recordings",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Foudroyer",
+"u": "https://www.foudroyer.com",
+"d": "Lightning-fast indexing and traffic analysis across Google, Yandex, Bing, and Naver.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Push",
+"u": "https://push.techulus.com",
+"d": "Real-time monitoring with Push notifications",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "getproposal.io",
+"u": "https://www.getproposal.io",
+"d": "Want to know what customers think about your proposals? Monitor your proposals, get notified about each opening, and get your deals' closing to the next level.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Hitsteps Analytics",
+"u": "https://www.hitsteps.com/",
+"d": "Real-time web analytics that make sense",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Usermaven",
+"u": "https://usermaven.com",
+"d": "Privacy friendly analytics solution for marketers and SaaS businesses.",
+"c": [
+34,
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Captflow Analytics",
+"u": "https://captflow.com",
+"d": "Easily link marketing efforts to website conversions",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Meetings Sucks",
+"u": "https://meetings.sucks",
+"d": "Increase productivity by having meetings that don't suck",
+"c": [
+34,
+30,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "WildSEO",
+"u": "https://wildseo.co/",
+"d": "AI search visibility for SEO, AEO, and GEO",
+"c": [
+34,
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "DataPulse",
+"u": "https://datapulse.app",
+"d": "Simple, fun & lightweight web analytics solution",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SUBSKRYBD",
+"u": "https://www.subskrybd.com",
+"d": "Stop paying for subscriptions you don't use.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Beam Us Up SEO Crawler",
+"u": "https://beamusup.com",
+"d": "Free unlimited desktop based crawler to check for technical SEO errors.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "DigBI",
+"u": "https://digbi.co",
+"d": "AI competitor analysis",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Sitesights Analytics",
+"u": "https://sitesights.io",
+"d": "Web analytics that elevate your insights. Analyze your website performance and increase sales.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Trendly",
+"u": "https://trendly.so",
+"d": "Automate analytics for Reels and TikToks",
+"c": [
+34,
+37,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Trackboxx",
+"u": "https://trackboxx.com",
+"d": "Privacy-focused analytics at your fingertips",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Datascale",
+"u": "https://getdatascale.com/",
+"d": "A collective knowledge base for your SQL queries.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Microns",
+"u": "https://www.microns.io/",
+"d": "Micro-startup acquisition marketplace",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "MLQ",
+"u": "https://app.mlq.ai/",
+"d": "Discover & connect with AI startups",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "allstarsbot",
+"u": "https://allstarsbot.com",
+"d": "App review monitoring",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Drizz",
+"u": "https://www.drizz.dev/",
+"d": "Vision AI powered mobile app testing agent for iOS and Android.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Makiverse",
+"u": "https://makiverse.com/",
+"d": "AI generator that turns text prompts into anime episodes, manga, comics, and webtoons.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Wellows",
+"u": "https://wellows.com/",
+"d": "Track and improve your brand’s AI search visibility",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Gaffa",
+"u": "https://gaffa.dev",
+"d": "An API that makes scraping and automating data extraction with real browsers simple. Residential proxies, scaling, errors - Gaffa handles it all.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Floyo",
+"u": "https://www.floyo.ai/",
+"d": "Run, publish, profit: ComfyUI workflows, no installs needed.",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "AITextTune",
+"u": "https://www.aitexttune.com",
+"d": "Improve your text with AI in just one click!",
+"c": [
+37,
+34,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Gainsty",
+"u": "https://gainsty.com",
+"d": "Get real Instagram followers effortlessly with experts & AI.",
+"c": [
+37,
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Chat Thing",
+"u": "https://chatthing.ai",
+"d": "AI assistants trained on your content",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "StartKit.AI",
+"u": "https://startkit.ai",
+"d": "Build your next AI startup 100x faster with StartKit.AI boilerplate code",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Localith",
+"u": "https://localith.ai/",
+"d": "AI-powered Google Business Profile management for multi-location teams and agencies.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Suppa",
+"u": "https://suppa.ai",
+"d": "No-code conversational flow builder that can actually use your APIs",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "My AskAI",
+"u": "https://www.myaskai.com",
+"d": "Build an AI assistant with your website and docs, integrate it everywhere",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Creative Fabrica",
+"u": "https://www.creativefabrica.com/tools/font-generator/",
+"d": "Generate custom, installable fonts with AI—no design skills needed. Choose a style, refine, and download in TTF format.",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Seedance 3.0",
+"u": "https://seedance3.si/",
+"d": "AI video generator that creates videos from text, images, video clips, and audio.",
+"c": [
+37,
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "PDF Pals",
+"u": "https://pdfpals.com",
+"d": "Chat with any PDF on your Mac",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "SocialDude",
+"u": "https://socialdude.ai",
+"d": "Your Social Media AI companion",
+"c": [
+37,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Seedance",
+"u": "https://www.seeddance.io/",
+"d": "AI video generator with access to Seedance, Kling, Veo and other models.",
+"c": [
+37,
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "AutoChangelog",
+"u": "https://autochangelog.com/",
+"d": "Changelogs that write themselves",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Decor8 AI",
+"u": "https://www.decor8.ai",
+"d": "AI interior design and virtual property staging app",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Bookshelf",
+"u": "https://getbookshelf.com",
+"d": "AI-assisted reading tracker app that helps you track your library, build a lasting reading habit, and better remember what you read.",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Scade.pro",
+"u": "https://www.scade.pro",
+"d": "Over 1,500 AI tools. No coding",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "CoFinance",
+"u": "https://cofinance.ai",
+"d": "AI-powered semantic search for compliance regulatory documents",
+"c": [
+37,
+20,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Vook.ai",
+"u": "https://www.vook.ai?utm_source=1000tools",
+"d": "Convert hours of speech to text in minutes",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Spectate",
+"u": "https://spectate.net",
+"d": "All-in-one observability and incident management platform.",
+"c": [
+37,
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "claws",
+"u": "https://clawsapp.com",
+"d": "A collection of one-of-a-kind developer tools for AWS.",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "aiwizard",
+"u": "https://www.aiwizard.ai",
+"d": "The #1 AI tool hub",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "JIT",
+"u": "https://jit.dev",
+"d": "AI-powered coding platform and community",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SynthLife",
+"u": "https://synthlife.co/",
+"d": "Platform to build and grow an AI influencer",
+"c": [
+37,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "dypt",
+"u": "https://dypt.app",
+"d": "Break down tasks with AI, beat task paralysis",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Summify",
+"u": "https://summify.io",
+"d": "AI powered YouTube video summariser",
+"c": [
+37,
+27,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Site Mechanic AI",
+"u": "https://sitemechanic.ai/",
+"d": "AI workflows to help your site make more sales.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "GeneratedBy",
+"u": "https://generatedby.com/",
+"d": "Boost your productivity with generative AIs",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Bugpilot",
+"u": "https://www.bugpilot.io",
+"d": "Error tracking for React with AI-prioritized reports and feedback",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI/ML API",
+"u": "https://www.aimlapi.com/?utm_source=1000tools&utm_medium=listing&utm_campaign=listing",
+"d": "One API, 100+ AI models accessible 24/7",
+"c": [
+37,
+34,
+40
+],
+"a": "2026-12-25"
+},
+{
+"n": "compliance.sh",
+"u": "https://compliance.sh",
+"d": "Security compliance automated with AI",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Skillora",
+"u": "https://skillora.ai",
+"d": "Your AI interview coach to help you land your dream job",
+"c": [
+37,
+31,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "StealthGPT",
+"u": "https://stealthgpt.ai",
+"d": "Make undetectable AI content",
+"c": [
+37,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "GoEnhance AI",
+"u": "https://www.goenhance.ai",
+"d": "Video to animation & AI video generator",
+"c": [
+37,
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Smart Summary",
+"u": "https://smartsummary.co?utm_source=1000tools",
+"d": "Fast and high quality YouTube video summaries. Premium information in a fraction of the time. Powered by AI.",
+"c": [
+37,
+27,
+20,
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "PDFPeer",
+"u": "https://pdfpeer.com/",
+"d": "Chat with your PDF documents",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "LaunchFast",
+"u": "https://www.launchfa.st/",
+"d": "Launch your web apps in days with Astro, Next.js and SvelteKit Starter Kits",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "PhotoRush",
+"u": "https://photorush.io",
+"d": "Get your professional product photos in minutes",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Chat SMS",
+"u": "https://www.aichatsms.com/",
+"d": "Text with your personalized AI bot right from your messages app",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "ImproveThis.ai",
+"u": "https://www.improvethis.ai",
+"d": "AI-powered text rewriting tool that adapts messages to specific audiences.",
+"c": [
+37,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Formulator",
+"u": "https://beta.formulator.app",
+"d": "Build, Browse, Generate UI components and landing pages, fast.",
+"c": [
+37,
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "BoltAI",
+"u": "https://boltai.com",
+"d": "Native and powerful AI app for Mac",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Writers Brew",
+"u": "https://writersbrew.app",
+"d": "Turns your rough notes into finished drafts with AI on macOS",
+"c": [
+37,
+34,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "ROAST",
+"u": "https://roast.dating/",
+"d": "Use AI to optimize your profile and x10 your matches",
+"c": [
+37,
+0,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "SocialSense",
+"u": "http://www.socialsense.ai",
+"d": "Convert your ideas and experiences into engaging LinkedIn Posts in less than 20 seconds!",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Documind",
+"u": "https://documind.chat",
+"d": "Say goodbye to the hassle of scrolling lengthy documents endlessly to find the information you need. Documind will do the hard work for you.",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI.LS",
+"u": "https://ai.ls",
+"d": "An elegant chatbot based on OpenAI & Claude",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "EmailBytes",
+"u": "https://emailbytesai.com",
+"d": "AI-powered onboarding email sequences for SaaS",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "AIHomeRenders",
+"u": "https://www.aihomerenders.com/",
+"d": "Build your dream home in seconds.",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "QuickPOV AI",
+"u": "https://www.quickpov.ai/",
+"d": "Create viral AI generated POV videos",
+"c": [
+37,
+34,
+26,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Memosa AI",
+"u": "https://www.memosa.ai",
+"d": "Turn your audio notes, ideas and drafts into organized, actionable text",
+"c": [
+37,
+27,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Strut",
+"u": "https://strut.so",
+"d": "The all-in-one AI workspace for writers",
+"c": [
+37,
+30,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Chatsome.co",
+"u": "https://chatsome.co",
+"d": "Automate your sales & customer service",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PostLine.ai",
+"u": "https://postline.ai",
+"d": "AI LinkedIn post & tweet generator",
+"c": [
+37,
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "VidToQuiz",
+"u": "https://www.vidtoquiz.com",
+"d": "Generate quiz from video in one click",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Directories",
+"u": "https://www.aidirectori.es/",
+"d": "Submit your AI product to 100+ directories",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PDF Search",
+"u": "https://pdfsearch.app",
+"d": "Search documents in seconds with Artificial Intelligence",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "BuildShip",
+"u": "https://buildship.com/",
+"d": "Low-code visual backend builder with AI",
+"c": [
+37,
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "SwapMyFace",
+"u": "https://swapmyface.app",
+"d": "Swap your face into any picture in the internet",
+"c": [
+37,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Brief",
+"u": "https://brief.news",
+"d": "Your personalized news briefing, powered by AI",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "PlanMyFit",
+"u": "https://planmyfit.com",
+"d": "Custom AI-powered workout plans tailored to your Fitness goals",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Video",
+"u": "https://aivideo.to/",
+"d": "Faceless videos in 1 minute",
+"c": [
+37,
+26,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Cam Hero",
+"u": "https://camhero.app",
+"d": "Best in class privacy preserving app for IP cameras",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dream Oracles",
+"u": "https://www.dreamoracles.co",
+"d": "Powerful dream interpretation using AI",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "InstantDiffusion",
+"u": "https://www.instantdiffusion.com",
+"d": "Stable Diffusion in the cloud with Automatic1111 user interface and powerful hardware",
+"c": [
+37,
+40
+],
+"a": "2026-12-25"
+},
+{
+"n": "Guidejar",
+"u": "https://www.guidejar.com",
+"d": "Create AI-powered interactive product demos and step-by-step guides effortlessly",
+"c": [
+37,
+34,
+17,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Shotstack Workflows",
+"u": "https://shotstack.io/product/workflows/",
+"d": "No-code workflow tool for generative AI media creation",
+"c": [
+37,
+34,
+12,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Nectar AI",
+"u": "https://nectar.ai",
+"d": "Create your perfect dream companion in just seconds!",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Architecture Enthusiast",
+"u": "https://www.llmvalidator.com/architecture_designer/step1",
+"d": "Generate and understand architecture in seconds",
+"c": [
+37,
+14,
+40
+],
+"a": "2026-12-25"
+},
+{
+"n": "Supanote AI",
+"u": "https://www.supanote.ai",
+"d": "AI therapy notes",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "PineGen AI",
+"u": "https://pinegen.ai",
+"d": "AI tool that generates validated Pine Script v6 code for TradingView strategies from plain English.",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Vidnoz AI",
+"u": "https://www.vidnoz.com/?a_aid=6540deb5c75a5",
+"d": "Generate AI videos from text in 1 minute with AI avatars",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "GenExpert",
+"u": "https://genexpert.io",
+"d": "Augment your ChatGPT experience with an enhanced UI",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "OpenCode",
+"u": "https://www.hiapi.ai/en/agents/opencode?utm_source=1000-tools&utm_medium=referral&utm_campaign=directory_listing&utm_content=opencode",
+"d": "Open-source AI coding tool that runs in the terminal.",
+"c": [
+37,
+34,
+33
+],
+"a": "2026-12-25"
+},
+{
+"n": "HighlightGPT",
+"u": "https://highlight.jiqiren.ai/",
+"d": "Highlight any text in ChatGPT to ask, explain, translate, or save insights — without copy-paste.",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "1PhotoAI",
+"u": "https://1photoai.com",
+"d": "Generate beautiful AI photos from a single selfie",
+"c": [
+37,
+0,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "gnow",
+"u": "https://gnow.io/",
+"d": "Learn the way you learn best.",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Caption Cue",
+"u": "https://captioncue.com",
+"d": "Personalized caption generation with AI",
+"c": [
+37,
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Prompt Builder",
+"u": "https://promptbuilder.cc",
+"d": "Craft perfect AI prompts in seconds",
+"c": [
+37,
+20,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Artifox",
+"u": "https://artifox.app",
+"d": "One selfie to generate avatars, portraits, memes—made for every platform.",
+"c": [
+37,
+40,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Voilà AI Chat",
+"u": "https://www.getvoila.ai/",
+"d": "Seamless AI assistant to help you create, write, brainstorm, and research. All in one place.",
+"c": [
+37,
+34,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "GPT Image 2",
+"u": "https://www.trygptimage.com/",
+"d": "AI image generator for photorealistic images, accurate text rendering, UI mockups, and edits.",
+"c": [
+37,
+14,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Hansei",
+"u": "https://hansei.app",
+"d": "Chat with your knowledge base using AI-powered assistants",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Beam",
+"u": "https://getbeam.ai",
+"d": "Beam is the best way to use ChatGPT on Mac.",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "actualiz",
+"u": "https://actualiz.io/",
+"d": "Generate 30+ pages of professionally-formatted screenplay in minutes. Then, use our script writing software, character builder, and more to write your screenplay.",
+"c": [
+37,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Replayed",
+"u": "https://replayed.co",
+"d": "Instantly hire vetted video editors for YouTube",
+"c": [
+37,
+34,
+20,
+26,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "TextCraft AI",
+"u": "https://textcraftai.com",
+"d": "Email AI for Gmail and Outlook",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Fabularis",
+"u": "https://fabularis.art",
+"d": "Create children's books with AI",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PerfAgents Uncloud",
+"u": "https://www.perfagents.com",
+"d": "A brand new synthetic monitoring tool to help you ensure the availability and response time of your application round-the-clock and from around-the-world.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Recast Studio",
+"u": "https://recast.studio/",
+"d": "AI powered podcast marketing assistant",
+"c": [
+37,
+34,
+27,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pictura",
+"u": "https://picturaapp.com",
+"d": "Enhance your images up to 4x clarity",
+"c": [
+37,
+40,
+34,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "GraphicInfo",
+"u": "https://graphicinfo.cc/",
+"d": "Turn any url into compelling visuals in 1 click.",
+"c": [
+37,
+34,
+14,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "OurBabyAI",
+"u": "https://ourbabyai.com",
+"d": "See your future baby in AI-generated photos",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "ImageRework",
+"u": "https://imagerework.com/",
+"d": "AI image editor for prompt-based edits with before-after comparison and targeted refinements.",
+"c": [
+37,
+14,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Picmim",
+"u": "https://picmim.com",
+"d": "AI-first social media management platform with intelligent assistant for SMBs. Strategic partner driving growth through data-driven strategies, not just scheduling.",
+"c": [
+37,
+34,
+20,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Raizer",
+"u": "https://raizer.app",
+"d": "All-one fundraising tool",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Undetect",
+"u": "https://www.aiundetect.com",
+"d": "The undetectable AI humanizer that bypasses AI detection",
+"c": [
+37,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "ChatWithCloud",
+"u": "https://chatwithcloud.ai/",
+"d": "Talk to your AWS Cloud, literally",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "KWHero AI",
+"u": "https://kwhero.com",
+"d": "Craft optimized SEO content",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Listnr AI",
+"u": "https://listnr.ai/",
+"d": "Bring your written content to life, create realistic AI voiceovers in seconds using Listnr.",
+"c": [
+37,
+27,
+34,
+44
+],
+"a": "2026-12-25"
+},
+{
+"n": "Wudpecker",
+"u": "https://wudpecker.io",
+"d": "Botless AI recorder and notetaker",
+"c": [
+37,
+30
+],
+"a": "2026-12-25"
+},
+{
+"n": "FridayGPT",
+"u": "https://www.fridaygpt.app",
+"d": "Fast and Native ChatGPT macOS app",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "mnml.ai",
+"u": "https://mnml.ai",
+"d": "Architecture AI design assistant",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Automateo",
+"u": "https://automateo.app",
+"d": "LLM workflows as a backend.",
+"c": [
+37,
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "FastCut",
+"u": "https://fastcutai.co",
+"d": "Edit your shorts and reels in one click using AI.",
+"c": [
+37,
+26,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "REALIZER",
+"u": "https://www.realizer.ai/",
+"d": "Create craft winning proposals and cccelerate deal closing.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "BLUF",
+"u": "https://bluf.ai",
+"d": "AI powered web assistant",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Shortimize",
+"u": "https://shortimize.com/",
+"d": "The SEMRush of short form content.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SoundAir",
+"u": "https://soundair.app",
+"d": "Find awesome AI-made music",
+"c": [
+37,
+27
+],
+"a": "2026-12-25"
+},
+{
+"n": "ImageBoost",
+"u": "https://imageboostai.com",
+"d": "AI bulk image upscaler",
+"c": [
+37,
+34,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Copylime",
+"u": "https://copylime.com",
+"d": "Grow on Google with fine-tuned AI for copywriting",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Doerplan",
+"u": "https://www.doerplan.com",
+"d": "Automated marketing strategies for those who’d rather build",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Digest.fm",
+"u": "https://digest.fm",
+"d": "Build your AI podcast in minutes.",
+"c": [
+37,
+27,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Image to GIF",
+"u": "https://www.imagetogif.com",
+"d": "Turn images into videos with the power of AI",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "SupaLaunch",
+"u": "https://supalaunch.com/",
+"d": "SaaS boilerplate for NextJS and Supabase",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "StarterBuild",
+"u": "https://starterbuild.com/",
+"d": "StarterBuild's business reports help you make smarter decisions, save valuable resources, and accelerate your path to success with actionable strategy.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "RightBlogger",
+"u": "https://rightblogger.com",
+"d": "70+ AI-powered blogging tools",
+"c": [
+37,
+34,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "MacCopilot",
+"u": "https://maccopilot.co",
+"d": "Native Copilot AI for macOS, freely interacting to screen content with AI",
+"c": [
+37,
+20,
+17
+],
+"a": "2026-12-25"
+},
+{
+"n": "Secure Statement Converter",
+"u": "https://securestatementconverter.com",
+"d": "Convert any statement from PDF or Image to Excel, Google Sheets, or CSV",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "SiteSpeakAI",
+"u": "https://sitespeak.ai",
+"d": "Automate your customer support with ChatGPT",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "MarketingAI",
+"u": "https://marketingai.co",
+"d": "Get a marketing plan on how to 10x your SaaS. 100% customised.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Lunroo",
+"u": "https://lunroo.com",
+"d": "45+ AI tools for social media marketing",
+"c": [
+37,
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Based Labs AI",
+"u": "https://www.basedlabs.ai",
+"d": "The go to hub for AI Images and Videos",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI astrologer",
+"u": "https://authorityastrology.com/calculators/birth-chart",
+"d": "Unveil the secrets of your birth chart with astonishing accuracy using our AI Astrologer.",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Code Snippets AI",
+"u": "https://codesnippets.ai",
+"d": "Next-gen AI-powered Codebase assistant and team code snippets library",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Enconvo",
+"u": "https://enconvo.com",
+"d": "Access AI at any time, within any software.",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Girlfriend WTF",
+"u": "https://www.aigirlfriend.wtf",
+"d": "Experience adventures with AI girls",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Writings",
+"u": "https://writings.so",
+"d": "Writing App for Beginner Freelance Content Writers",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Stay Indexed",
+"u": "https://stayindexed.com",
+"d": "AI visibility scanner that shows hotels how they rank in ChatGPT, Gemini, Claude, and Perplexity recommendations.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Invent",
+"u": "https://www.useinvent.com",
+"d": "Create AI assistants, agents and chatbots that answer from your data",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Create a Meme",
+"u": "https://www.createa.meme/",
+"d": "Create memes in seconds with AI",
+"c": [
+37,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Makedraft",
+"u": "https://makedraft.com",
+"d": "Generate Tailwind components with text prompts",
+"c": [
+37,
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dream Decoder",
+"u": "https://dreamdecoder.me",
+"d": "Explore, understand, and connect your dreams to your waking life with AI",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Reboom",
+"u": "https://reboom.co",
+"d": "Revolutionize Your Online Presence with AI-Driven Blog Content: Automated, SEO-Optimized Publishing at Your Fingertips",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ChatDB",
+"u": "https://chatdb.ai",
+"d": "Query your database with natural language. No SQL Required!",
+"c": [
+37,
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "AnswerFlow AI",
+"u": "https://www.answerflowai.com",
+"d": "Build custom ChatGPT bots with your own OpenAI API key",
+"c": [
+37,
+34,
+14,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Personage",
+"u": "https://personage.io/",
+"d": "Create & monetize your AI companions",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dreamify",
+"u": "https://dreamify.art",
+"d": "Generates free images just from text without sign up",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Slashprompt",
+"u": "https://www.slashprompt.ai",
+"d": "Best AI tools for becoming superhuman",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Paint Potion",
+"u": "https://paint-potion.com/?ref=1000tools",
+"d": "Create stylish & consistent vector illustrations in seconds",
+"c": [
+37,
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "GetSite",
+"u": "https://www.getsite.ai",
+"d": "Chat with an AI bot to create your beautiful microsite",
+"c": [
+37,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Frontdoor",
+"u": "https://frontdoor.xyz",
+"d": "Your AI research assistant: From reading list to first draft x10 faster",
+"c": [
+37,
+20,
+34,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Simple Phones",
+"u": "https://www.simplephones.ai",
+"d": "Get an AI phone agent that answers calls for your business.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SpeakNotes",
+"u": "https://speaknotes.io",
+"d": "AI voice memo summarizer",
+"c": [
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "ClassroomIO",
+"u": "https://classroomio.com",
+"d": "Launch Your Online Bootcamp In Minutes",
+"c": [
+37,
+30,
+34,
+33
+],
+"a": "2026-12-25"
+},
+{
+"n": "RoomFlip",
+"u": "https://roomflip.pro",
+"d": "AI tool that generates virtual staging and room redesigns from uploaded photos.",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Resmume",
+"u": "https://resmume.com/",
+"d": "Create the Perfect Resume with AI-Powered Resume Builder",
+"c": [
+37,
+31
+],
+"a": "2026-12-25"
+},
+{
+"n": "more.graphics",
+"u": "https://more.graphics",
+"d": "Generative graphics and tools for creators",
+"c": [
+37,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "1min.AI",
+"u": "https://1min.ai",
+"d": "All-in-one AI app that offers a variety of AI features powered by various AI models",
+"c": [
+37,
+34,
+14,
+44
+],
+"a": "2026-12-25"
+},
+{
+"n": "GhostShorts",
+"u": "https://ghostshorts.com/",
+"d": "AI tool that converts trends into faceless viral shorts for TikTok and YouTube with voiceovers and captions.",
+"c": [
+37,
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Clusterly.ai",
+"u": "https://clusterly.ai",
+"d": "Turn Keywords Into Quality Articles, Easily",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Macaw",
+"u": "https://macawhq.com",
+"d": "Create human-like content in a single click with Macaw",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "BlogToPin",
+"u": "https://www.blogtopin.com",
+"d": "Get organic leads from Pinterest to your blog posts",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SupahMation",
+"u": "https://supahmation.com",
+"d": "One API for 42 production-ready AI agents across four LLM providers.",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "TranscribeTube",
+"u": "https://www.transcribetube.com/",
+"d": "Turn your YouTube videos into text, edit with ease, and repurpose seamlessly across formats",
+"c": [
+27,
+44,
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Audiotype",
+"u": "https://www.audiotype.org",
+"d": "Easily convert audio and video to text",
+"c": [
+27,
+44,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Playlistable",
+"u": "https://playlistable.io",
+"d": "Turn your vibe into the perfect playlist",
+"c": [
+27
+],
+"a": "2026-12-25"
+},
+{
+"n": "AudioNotes",
+"u": "https://www.audionotes.app",
+"d": "Capture and Transform your unstructured voice and text notes into structured text summaries and content",
+"c": [
+27,
+20,
+16,
+44
+],
+"a": "2026-12-25"
+},
+{
+"n": "Beeyond AI",
+"u": "https://www.beeyondai.com",
+"d": "Your all in one AI digital assistant",
+"c": [
+27,
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Audiotext",
+"u": "https://audiotext.ai/",
+"d": "Turn your Thoughts into Useable Notes",
+"c": [
+27,
+20,
+44,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Taped.ai",
+"u": "https://taped.ai",
+"d": "Transform messy thoughts into organized notes",
+"c": [
+27,
+20,
+44,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Transcript LOL",
+"u": "https://transcript.lol/",
+"d": "Transcript, summary, topics for any video or audio",
+"c": [
+27,
+44,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PayRequest",
+"u": "https://payrequest.io",
+"d": "E-commerce and billing platform",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Seodity",
+"u": "https://seodity.com",
+"d": "Generate great content using real SEO data.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pixpa",
+"u": "https://www.pixpa.com",
+"d": "The go-to, no-code website builder for creators",
+"c": [
+34,
+14,
+0,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Montaigne",
+"u": "https://montaigne.io",
+"d": "Turn your Apple Notes into a website with Montaigne",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Typeflo",
+"u": "https://typeflo.io",
+"d": "Turn Google Docs into optimized, branded blogs effortlessly",
+"c": [
+34,
+30,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Quotion",
+"u": "https://quotion.co",
+"d": "Turn your Apple Notes into blogs in minutes",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Topyc",
+"u": "https://topyc.io",
+"d": "Create quality content for your blog fast",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "CodebaseUp",
+"u": "https://www.codebaseup.com",
+"d": "Low code fast-track to launch your idea next weekend",
+"c": [
+34,
+33
+],
+"a": "2026-12-25"
+},
+{
+"n": "PinBoardSaver",
+"u": "https://pinboardsaver.com",
+"d": "Download Pinterest boards, images and videos fast.",
+"c": [
+34,
+14,
+0,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "LongShot AI",
+"u": "https://longshot.ai",
+"d": "AI assistant for content teams",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "motion.page",
+"u": "https://motion.page",
+"d": "Animation builder for WordPress",
+"c": [
+34,
+15,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "OMGIMG",
+"u": "https://omgimg.co",
+"d": "Use your WordPress content to create valuable, shareable featured images for your website and social media.",
+"c": [
+34,
+14,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Quick Creator",
+"u": "https://quickcreator.io",
+"d": "Accelerate your organic traffic 10X with Quick Creator",
+"c": [
+34,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "MagicBlog",
+"u": "https://www.magicblog.ai/",
+"d": "Elevate your content with MagicBlog: AI-powered SEO article creation at your fingertips.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Bullet",
+"u": "https://bullet.so",
+"d": "Notion website builder to build content-first websites!",
+"c": [
+34,
+20,
+12,
+16
+],
+"a": "2026-12-25"
+},
+{
+"n": "Docswrite",
+"u": "https://docswrite.com",
+"d": "Export Google Docs to WordPress in 1-click",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Converge",
+"u": "https://trial.converge.today",
+"d": "The content promotion tool that helps time-strapped content marketers reach and engage significantly more of their target audience.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Ultimate Book List",
+"u": "https://ultimatebooklist.com",
+"d": "Personalized book recommendations by the celebrities and experts you admire most",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "whoowns",
+"u": "https://www.whoowns.app/?beta=true",
+"d": "Slack bot to help you search your organisation's ownership catalog",
+"c": [
+34,
+37,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Typebar",
+"u": "https://typebar.app",
+"d": "An AI assistant for X, Instagram, Facebook & LinkedIn",
+"c": [
+22,
+34,
+26,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "SaaSLogo",
+"u": "https://saaslogo.com",
+"d": "Startup logos designed for easy edits",
+"c": [
+22,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Designfly",
+"u": "https://designfly.io",
+"d": "An unlimited design subscription with endless possibilities.",
+"c": [
+22,
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SyncSignature",
+"u": "https://syncsignature.com",
+"d": "Branded Email Signatures with professional headshots",
+"c": [
+22,
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Keep Mates",
+"u": "https://keepmates.com",
+"d": "Local-first visual bookmark manager and Chrome extension for saving web references, colors, fonts, and design assets.",
+"c": [
+34,
+14,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "HideMail",
+"u": "https://hidemail.app",
+"d": "Create a new email address for services, automatically receiving them at your primary email address",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Qworum",
+"u": "https://qworum.net/en/#downloads",
+"d": "Brings advanced new browser capabilities to web applications. Enables distributed applications, interactive and composable APIs.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "GuideSail",
+"u": "https://www.getguidesail.com/",
+"d": "Convert more users with easy to build product tours",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "TabDock",
+"u": "https://tabdock.app",
+"d": "Turn your browser into a workspace and manage your tabs efficiently.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "DocuGenerate",
+"u": "https://www.docugenerate.com/",
+"d": "PDF generation API",
+"c": [
+34,
+12,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pentaclay",
+"u": "https://www.pentaclay.com",
+"d": "The #1 design subscription service for startups, agencies, and entrepreneurs. Work with our talented designers and get your designs within 48 hours.",
+"c": [
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "PromptPoint",
+"u": "https://www.promptpoint.ai/",
+"d": "No code prompt creation and testing",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "DCNY",
+"u": "https://dcny.co",
+"d": "The better way to get development done",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "intune",
+"u": "https://meetintune.com/",
+"d": "Addictive design Excellence ahead. Design as a subscription for startups.",
+"c": [
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dealo",
+"u": "https://dealo.app",
+"d": "Add pricing cards and checkout pages to your website. Connect to your Stripe account, create cards in minutes, and copy two lines of HTML.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "My AI Front Desk",
+"u": "https://www.myaifrontdesk.com",
+"d": "24/7 AI phone receptionist: Answer calls, schedule appointments, capture leads",
+"c": [
+34,
+37,
+44
+],
+"a": "2026-12-25"
+},
+{
+"n": "Daily Sales Record",
+"u": "https://www.dailysalesrecordapp.com",
+"d": "Track sales, profit, stock, generate invoices, CRM, POS & much more for free.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Chatling",
+"u": "https://chatling.ai?utm_source=1000_tools",
+"d": "Build custom AI chatbots for your website",
+"c": [
+34,
+37,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Niceboard",
+"u": "https://niceboard.co?utm_source=1000tools",
+"d": "Start a profitable job board for your community for free",
+"c": [
+31,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Niya",
+"u": "https://niya.ai",
+"d": "Take control of your career",
+"c": [
+31
+],
+"a": "2026-12-25"
+},
+{
+"n": "EchoJobs",
+"u": "https://echojobs.io/",
+"d": "Help software engineers find their next opportunity",
+"c": [
+31,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Resume Builder AI",
+"u": "https://resumebuilderai.com",
+"d": "Write a winning resume in minutes",
+"c": [
+31,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Christian Tech Jobs",
+"u": "https://www.christiantechjobs.io/",
+"d": "The go to job board for tech opportunities at Christian companies",
+"c": [
+31
+],
+"a": "2026-12-25"
+},
+{
+"n": "OpenToWorkRemote",
+"u": "https://www.opentoworkremote.com/",
+"d": "Find remote jobs",
+"c": [
+31
+],
+"a": "2026-12-25"
+},
+{
+"n": "Channel Response Bot",
+"u": "https://www.channelresponsebot.com",
+"d": "The homegrown, AI-free bot for channel specific Slack responses",
+"c": [
+37,
+34,
+20,
+30
+],
+"a": "2026-12-25"
+},
+{
+"n": "aiurbate",
+"u": "https://aiurbate.com",
+"d": "AI companions",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Chatbot Chief",
+"u": "https://chatbotchief.com",
+"d": "An AI-powered chatbot that knows your website content.",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "WeConnect.chat",
+"u": "https://weconnect.chat",
+"d": "Supercharge your business communications with AI-driven chat solutions",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ChatRealtor",
+"u": "https://www.chatrealtor.ai",
+"d": "Converts leads to appointments within 60 seconds for realtors",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SearchMyDocs",
+"u": "https://searchmydocs.ai",
+"d": "Search, ask, chat with your documents effortlessly",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Chatclient",
+"u": "https://chatclient.ai",
+"d": "AI powered customer support chatbot for your website",
+"c": [
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Almo Chat",
+"u": "https://almochat.com/",
+"d": "Customer engagement and support copilot platform for companies to build stronger customer relationships.",
+"c": [
+37,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "LinkedMash for LinkedIn",
+"u": "https://linkedmash.com",
+"d": "Organise, search, and make use of your LinkedIn saved posts effortlessly. Import everything in one click, filter smarter, and turn your saves into real insights.",
+"c": [
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pluq",
+"u": "https://pluq.io",
+"d": "A bookmark manager that actually works",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Trimbox",
+"u": "https://www.trimbox.io",
+"d": "Unsubscribe from emails and clean your inbox",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "InboxPurge",
+"u": "https://www.inboxpurge.com",
+"d": "The fastest way to unsubscribe and delete unwanted emails",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Kaptr.me",
+"u": "https://kaptr.me",
+"d": "Build your personal dashboard with snapshots of any apps or website",
+"c": [
+34,
+14,
+17
+],
+"a": "2026-12-25"
+},
+{
+"n": "GSCTool",
+"u": "https://www.gsctool.com",
+"d": "Supercharge your search engine performance with our all-in-one solution for Google Search Console and Bing Webmaster Tools.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Filerev",
+"u": "https://filerev.com",
+"d": "Clean up Google Drive, find and remove duplicate files, organize effectively, and manage storage smartly.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Moonship",
+"u": "https://www.moonship.app",
+"d": "Easy deploy to your AWS from Github",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dropshare",
+"u": "https://dropshare.app",
+"d": "File Sharing Tool for macOS and iOS",
+"c": [
+34,
+30
+],
+"a": "2026-12-25"
+},
+{
+"n": "Clark",
+"u": "https://hostwithclark.com",
+"d": "Hop into hassle-free, managed WordPress hosting",
+"c": [
+12,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Calensync",
+"u": "https://calensync.live",
+"d": "Synchronize your Google Calendars",
+"c": [
+30,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Community by AINave",
+"u": "https://www.ainave.com/community",
+"d": "Community hub for AI enthusiasts, developers, and experts",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Tiny Startups",
+"u": "https://www.tinystartups.com",
+"d": "Discover the best tiny startups in 10 words or less",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "BoringCashCow",
+"u": "https://boringcashcow.com/",
+"d": "Discover Boring Businesses that Quietly Rake in the Cash",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "VidShift",
+"u": "https://vidshift.io/",
+"d": "Convert video and audio files instantly in your browser - no upload needed",
+"c": [
+34,
+20,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Forekast",
+"u": "https://forekast.com",
+"d": "Know what's trending before everyone else",
+"c": [
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Postli",
+"u": "https://www.postli.co",
+"d": "Create LinkedIn posts like top creators from 100+ templates",
+"c": [
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Sotion",
+"u": "https://sotion.so",
+"d": "Membership Management for Notion",
+"c": [
+34,
+12,
+16
+],
+"a": "2026-12-25"
+},
+{
+"n": "Semope",
+"u": "https://semope.com",
+"d": "Build a public help center in minutes",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Jetindexer",
+"u": "https://jetindexer.com",
+"d": "Get your pages indexed by Google in less than 36 hours",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PimpMySnap",
+"u": "https://pimpmysnap.com",
+"d": "Animate your screenshots to boost engagement.",
+"c": [
+34,
+14,
+15,
+17,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Figalt",
+"u": "https://figalt.com",
+"d": "Browser-based SVG editor with zero load time, offline support, and cross-device sync.",
+"c": [
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "EazyCaptions",
+"u": "https://eazycaptions.com",
+"d": "Make viral videos in seconds",
+"c": [
+34,
+20,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Breakcold",
+"u": "https://www.breakcold.com/",
+"d": "Sales CRM with social media integration (incl. LinkedIn & Twitter)",
+"c": [
+34,
+20,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "25.tools",
+"u": "https://25.tools",
+"d": "One subscription, all the tools you need to launch, run and grow your startup.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "ProductLift",
+"u": "https://productlift.dev",
+"d": "Centralize product feedback without drowning in Excel",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Changelogfy",
+"u": "https://changelogfy.com",
+"d": "Build impact products from user feedback",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ChartBrick",
+"u": "https://chartbrick.com",
+"d": "Turn Notion or Airtable data into embeddable charts",
+"c": [
+14,
+34,
+12,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Table Generator",
+"u": "https://www.table-generator.de",
+"d": "Create, design and customize beautiful tables online",
+"c": [
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Private Equity List",
+"u": "https://privateequitylist.com",
+"d": "Private equity and venture capital database with contacts",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ChatInfluencers",
+"u": "https://www.chatinfluencers.com/",
+"d": "TikTok influencers Database, place your product in front of an audience of millions.",
+"c": [
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Veconvert",
+"u": "https://www.veconvert.com/",
+"d": "Browser-based converter that turns images into vectors and machine formats like SVG, DXF, G-code without uploads.",
+"c": [
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pyromancer",
+"u": "https://pyromancer.online",
+"d": "Create an awesome mascot with the magic of AI.",
+"c": [
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Win7 Simu",
+"u": "https://win7simu.visnalize.com",
+"d": "Relive the nostalgia, right from your web browsers!",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Redesign",
+"u": "https://redesign.so",
+"d": "Lightning-fast, unlimited design subscriptions for makers.",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "BTNG Unlimited",
+"u": "https://www.btng.studio",
+"d": "Experience World-Class UX Design — every month",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ScaaleAssistant",
+"u": "https://www.scaaleassistant.com",
+"d": "Remote top-tier talent recruitment service",
+"c": [
+14,
+34,
+31,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Universium",
+"u": "https://universium.co",
+"d": "Exceptional web & digital design for marketing and SaaS product teams.",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "landingly",
+"u": "https://landingly.co/",
+"d": "Inspiration site for landing pages",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Happy Design",
+"u": "https://happydesign.io",
+"d": "Design subscription service for startups, agencies, and entrepreneurs",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Kronup",
+"u": "https://kronup.com",
+"d": "Your startup's unfair advantage",
+"c": [
+14,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "uncoverLAB",
+"u": "https://uncoverlab.co",
+"d": "Never start from blank Figma ever again",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Zupit",
+"u": "https://zupit.co/",
+"d": "Product design agency but on steroids",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "UI Flip",
+"u": "https://uiflip.com",
+"d": "Product & web design partner for growing startups & digital agencies",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Gleth",
+"u": "https://gleth.com",
+"d": "Monthly, beautiful, design subscriptions.",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Bootstrap Logos",
+"u": "https://bootstraplogos.com",
+"d": "Ready-made logos for startups.",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pdfly",
+"u": "https://pdfly.io",
+"d": "Seamless PDF generation API",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Sideko",
+"u": "https://sideko.dev",
+"d": "Generate SDKs for your API",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Currency API",
+"u": "https://horisystems.com/currency-api/",
+"d": "Automate exchange rate conversion with our currency data.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "URLR",
+"u": "https://urlr.me/en",
+"d": "The GDPR-compliant all-in-one platform for link shortening",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "currencyapi.com",
+"u": "https://currencyapi.com",
+"d": "Currency Conversion and Foreign Exchange Rates API",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "emailvalidation",
+"u": "https://emailvalidation.io",
+"d": "Automate your email validation process by validating contact information with our intuitive email checker",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Progressier",
+"u": "https://progressier.com",
+"d": "App store alternative for web apps",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "ScreenshotOne",
+"u": "https://screenshotone.com",
+"d": "Capture clean, customizable website screenshots via API",
+"c": [
+34,
+17
+],
+"a": "2026-12-25"
+},
+{
+"n": "Postaly",
+"u": "https://postaly.org",
+"d": "Send printed postcards and letters to your loved ones",
+"c": [
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Faker API",
+"u": "https://fakerapi.com",
+"d": "Effortlessly generate realistic dummy data to streamline your development and testing process.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "httpsms",
+"u": "https://httpsms.com",
+"d": "Convert your Android phone into an SMS gateway",
+"c": [
+34,
+33
+],
+"a": "2026-12-25"
+},
+{
+"n": "Doppio.sh",
+"u": "https://doppio.sh",
+"d": "HTML to PDF/image API",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Tradly Platform",
+"u": "https://tradly.app",
+"d": "Launch marketplaces and custom two sided platforms like partner portals with no-code builder & headless API.",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Online Notepad",
+"u": "https://onlinenotepad.net/",
+"d": "No account. No cloud. Your notes are saved in your browser only. Private by design, ready the moment you return.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Capture",
+"u": "https://capture.page",
+"d": "Fast & Reliable Screenshot API for Developers",
+"c": [
+34,
+17
+],
+"a": "2026-12-25"
+},
+{
+"n": "Convert Case",
+"u": "https://convertcase.net/",
+"d": "Convert Case is a versatile online tool for text formatting, allowing easy conversion between different text cases.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "FindMyPorts",
+"u": "https://www.findmyports.com",
+"d": "Manage, reveal, and resolve open development port clashes",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Nora",
+"u": "https://www.noratemplate.com/",
+"d": "Notion template that solves problems of project management, instead of looking beautiful.",
+"c": [
+34,
+16,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Apitally",
+"u": "https://apitally.io",
+"d": "API monitoring and analytics made simple. For Python, Node.js, Go and .NET projects.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": ".imgsrc",
+"u": "https://imgsrc.io",
+"d": "Generate beautiful Open Graph images with zero effort.",
+"c": [
+34,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "Nextbase",
+"u": "https://usenextbase.com",
+"d": "Launch your SaaS in no time with Nextbase boilerplate",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Shape Up Board for Jira",
+"u": "https://www.curiouslab.io/",
+"d": "Hill chart app for better prioritization & team engagement",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "supastarter",
+"u": "https://supastarter.dev",
+"d": "The ultimate starter kit for scalable and production-ready SaaS apps",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "iLoveTools.LoL",
+"u": "https://ilovetools.lol",
+"d": "Browser-based tools for local file, media, PDF and data processing.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Prisme Analytics",
+"u": "https://www.prismeanalytics.com",
+"d": "Tailored web analytics for your online success",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "BetterScan",
+"u": "https://betterscan.io",
+"d": "Automate thousands of checks and eliminate human errors in source code and cloud infrastructure",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "IsDown",
+"u": "https://isdown.app",
+"d": "Monitor all your third-party status pages in one place",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Moniro",
+"u": "https://moniro.io",
+"d": "Free all-In-one website monitoring tool",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "EzUptime",
+"u": "https://ezuptime.com/",
+"d": "Ensure your website, API, cloud functions are up and running with instant alerts for downtimes and recoveries..",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "WebhookBeam",
+"u": "https://webhookbeam.com",
+"d": "Track webhooks through push notifications",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "ApparenceKit",
+"u": "https://apparencekit.dev",
+"d": "Launch profitable mobile apps at light speed",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "OneClick Pro",
+"u": "https://oneclick.pro",
+"d": "Your productivity toolbox: One click, infinite possibilities.",
+"c": [
+34,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "PullNotifier",
+"u": "https://pullnotifier.com/",
+"d": "A simple and seamless Github and Slack integration.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dockev",
+"u": "https://dockev.app/",
+"d": "A desktop GUI for managing Docker containers, images, volumes, and networks.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "AI Startup Kit",
+"u": "https://www.aistartupkit.com",
+"d": "Launch your AI startup with No Code",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Webacus",
+"u": "https://webacus.dev",
+"d": "The swiss-army knife for web developers",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "OutlinePlus",
+"u": "https://outlineplus.dev/",
+"d": "A better VS Code Outline extension",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Webleadr",
+"u": "https://webleadr.com",
+"d": "Find web design clients effortlessly anywhere across the world.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Chief Tools",
+"u": "https://chief.app",
+"d": "Building, deploying and monitoring. Our tools supporting your applications.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Moonito",
+"u": "https://moonito.net",
+"d": "Traffic filtering and analytics made easy",
+"c": [
+34,
+37,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Directify",
+"u": "https://directify.app",
+"d": "The no-code directory website builder",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Comby",
+"u": "https://comby.dev",
+"d": "A dev tool to rewrite code more easily",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Calcul.io",
+"u": "https://calcul.io",
+"d": "Math playground. Simple and fast calculator for your everyday needs",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "UptimeGuard",
+"u": "https://www.uptimeguard.xyz",
+"d": "Keep your projects online, keep your budget intact",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "snippet.run",
+"u": "https://snippet.run",
+"d": "Run your code, from the cloud, on your computer",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Mailcatch",
+"u": "https://mailcatch.app",
+"d": "Email sandbox to debug emails in dev, staging, and QA environments",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Mainspring",
+"u": "https://trymainspring.com/",
+"d": "Reveals hidden macOS settings as 90+ one-click, reversible power-ups, recipes, and scenes.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Larafast",
+"u": "https://larafast.com",
+"d": "Laravel SaaS boilerplate",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Mirror App",
+"u": "https://mirror-app.com/?utm_source=1000tools",
+"d": "Social Media Feeds for Your Website Without Coding",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Imitate Email",
+"u": "https://imitate.email",
+"d": "The sandbox email server for software teams",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "redirect.pizza",
+"u": "https://redirect.pizza",
+"d": "Domain redirects delivered hassle-free",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "OpenAlternative",
+"u": "https://openalternative.co",
+"d": "Discover open source alternatives to popular software",
+"c": [
+34,
+33,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "LocalCan™",
+"u": "https://www.localcan.com/",
+"d": "#1 Ngrok alternative",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ProductPrime",
+"u": "https://productprime.io",
+"d": "All-in-One tool to improve your webshop's quality",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "DealDrop",
+"u": "https://www.dealdrop.com/chrome-extension",
+"d": "Compare prices instantly from thousands of stores while you shop online.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Shoprocket",
+"u": "https://shoprocket.io",
+"d": "Sell from your existing website, social media and more, in minutes",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Helios",
+"u": "https://sendhelios.com",
+"d": "Text message marketing that converts",
+"c": [
+34,
+30
+],
+"a": "2026-12-25"
+},
+{
+"n": "Courses.so",
+"u": "https://courses.so",
+"d": "Create online courses using Notion.",
+"c": [
+34,
+16
+],
+"a": "2026-12-25"
+},
+{
+"n": "PlanitTeachers",
+"u": "https://planitteachers.ai",
+"d": "Elevate your teaching with PlanitTeachers - harnessing AI for personalized lesson plans and efficient student evaluations",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ace.me",
+"u": "https://ace.me",
+"d": "Your new website, email & cloud. Simple. Fast. Secure.",
+"c": [
+34,
+20,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Prezly",
+"u": "https://www.prezly.com",
+"d": "Software for modern PR",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Waitlist",
+"u": "https://getwaitlist.com",
+"d": "Building your next big thing? Go viral before you launch!",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Changes.Page",
+"u": "https://changes.page",
+"d": "Easiest way to keep your users in the loop about your product.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Digest",
+"u": "https://usedigest.com",
+"d": "Create a personalized newsletter of your favorite content",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "WishKit",
+"u": "https://www.wishkit.io",
+"d": "Collect user feedback and manage feature requests",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Sharelo",
+"u": "https://www.shareloapp.com",
+"d": "Boost conversions using tailored, dynamic interactive videos",
+"c": [
+34,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Famewall",
+"u": "https://famewall.io",
+"d": "Collect testimonials from customers & display them beautifully on your website",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Role.so",
+"u": "https://role.so",
+"d": "The smart way to do candidate outreach",
+"c": [
+34,
+12,
+31
+],
+"a": "2026-12-25"
+},
+{
+"n": "Mentioned",
+"u": "https://mentioned.ai",
+"d": "Influencer outreach & link building on auto-pilot",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "App On The Go",
+"u": "https://apponthego.com/",
+"d": "Share & upload in-house app on the go",
+"c": [
+30
+],
+"a": "2026-12-25"
+},
+{
+"n": "Send To Myself",
+"u": "https://visionwise-nick.github.io/sendtomyself-website/",
+"d": "Stop emailing yourself. Sync files and notes across all devices.",
+"c": [
+30,
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Expensa",
+"u": "https://getexpensa.com",
+"d": "iPhone expense tracker that auto-logs Apple Pay payments, accepts voice input, and uses AI for budgeting.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "FitHero",
+"u": "https://fithero.app",
+"d": "Track your gym workouts and focus purely on your progress",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Questmate",
+"u": "https://www.questmate.com/ai",
+"d": "AI forms, checklists & workflows that connect to your existing data, apps & smart-devices.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Doogle AI",
+"u": "https://www.doogle.app",
+"d": "Get things done!",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Onigiri",
+"u": "https://onigiri.one",
+"d": "Simplify your freelance business with a tailor-made toolkit",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Boringlaunch",
+"u": "https://boringlaunch.com/",
+"d": "Submit your AI startup on 75+ platforms to boost SEO & sales",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Instant Notion",
+"u": "https://instantnotionapp.com",
+"d": "The fastest way to save notes to Notion on iOS",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Detach",
+"u": "https://getdetach.app/",
+"d": "iOS app blocker that uses a physical NFC card to lock distracting apps and reduce screen time.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "SupaSend",
+"u": "https://supasend.app",
+"d": "Capture your notes instantly and send to your second brain apps instantly.",
+"c": [
+34,
+20,
+16,
+44
+],
+"a": "2026-12-25"
+},
+{
+"n": "Job Boardly",
+"u": "https://jobboardly.com",
+"d": "Launch a no-code, monetizable job board instantly",
+"c": [
+31,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PawPet",
+"u": "https://pawpet.app",
+"d": "Adopt a virtual pixel pet that gamifies good habits!",
+"c": [
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Tweetsmash",
+"u": "https://tweetsmash.com",
+"d": "AI Chat with Twitter/𝕏 bookmarks. Search, organize & streamline reading with email digests. Export to Notion/Sheets.",
+"c": [
+20,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "WorkbookPDF",
+"u": "https://workbookpdf.com",
+"d": "Personalized language workbooks tailored just for you",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "FluentPal",
+"u": "https://fluentpal.app/en",
+"d": "FluentPal is a helpful AI app that makes it easy and fun to practice speaking different languages, whenever and wherever you want. It's great for anyone trying to learn a new language and improve their speaking skills.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Recipe",
+"u": "https://userecipe.com",
+"d": "Recipe automates SEO so you can focus on building a great product",
+"c": [
+34,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pomodorro for Mac",
+"u": "https://pomodorro.app/",
+"d": "Beautifully designed macOS Pomodoro timer that helps you stay focused and productive.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "OptiClean",
+"u": "https://opticlean.io",
+"d": "The easiest way to cleanup your images on macOS",
+"c": [
+34,
+0
+],
+"a": "2026-12-25"
+},
+{
+"n": "Zen Mode macOS",
+"u": "https://zenmode.app",
+"d": "Avoid awkward moments in public places or meetings in just 1-click",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Halo",
+"u": "https://halo-mac.com",
+"d": "Dynamic Island for Mac that displays notifications, music, calls, dictation and AI agent status in the notch or on any screen.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Osum Market Research",
+"u": "https://osum.com",
+"d": "Instant access to competitive research, SWOT analysis, buyer personas, growth opportunities and more",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "GummySearch",
+"u": "https://gummysearch.com",
+"d": "The ultimate audience research tool for Reddit",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Pixie",
+"u": "https://trypixie.io",
+"d": "Optimize Webflow and eCommerce images at scale",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "INDEXED",
+"u": "https://indexed.pro",
+"d": "Auto URL indexing tool for Google SEO",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Find Me Creators",
+"u": "https://www.findmecreators.com/",
+"d": "Dedicated influencer subscription for a fixed price",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Fansta",
+"u": "https://fansta.co",
+"d": "Partnering with Influencers made easier",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Notch",
+"u": "https://www.notch.so",
+"d": "Create and share beautiful documents that get signed.",
+"c": [
+34,
+16,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Startup Buffer",
+"u": "https://startupbuffer.com",
+"d": "A premium startup directory to promote your services.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Veshort",
+"u": "https://veshort.com",
+"d": "Advanced URL Shortening Service",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "y.gy",
+"u": "https://app.y.gy",
+"d": "Free link shortener and QR code creator",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Zeeg",
+"u": "https://zeeg.me/",
+"d": "Beautiful smart scheduling and link-in-bio for individuals and businesses.",
+"c": [
+34,
+20,
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "LaunchDirectories",
+"u": "https://launchdirectories.com/",
+"d": "Get your startup listed on 100+ directories",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "LaunchList",
+"u": "https://getlaunchlist.com/",
+"d": "The ultimate pre-launch tool for startups",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Adsbot",
+"u": "https://adsbot.co/",
+"d": "PPC automation & optimization tool",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Relate CRM",
+"u": "https://www.relate.so/",
+"d": "Simple and modern sales CRM for B2B startups",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Telescope",
+"u": "https://withtelescope.com",
+"d": "The most affordable SEO solution",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Momentum Page",
+"u": "https://page.mmntm.build",
+"d": "Launch your landing page with analytics, emails and more in seconds",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "RankWeek",
+"u": "https://rankweek.com",
+"d": "Automatically detect and submit non-indexed pages to Google",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "BuyMicroStartups",
+"u": "https://www.buymicrostartups.com/",
+"d": "Buy and sell micro startups in the pre-revenue stage or with revenue. Always under $25k!",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Buy Sell Startups",
+"u": "https://www.buysellstartups.com",
+"d": "Buy and sell the best micro-startups. No hassle and 0% commission.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Extracopy",
+"u": "https://fly.extracopy.co/1000tools",
+"d": "Generate informative newsletter and social media posts in 1 minute",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Startups.fyi",
+"u": "https://www.startups.fyi",
+"d": "Discover 300+ profitable startups and side-projects to inspire you.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "WayFinder News",
+"u": "https://www.wayfindernews.com/",
+"d": "News aggregator app that delivers balanced coverage from diverse sources with bias and accuracy ratings.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "DesDeck",
+"u": "https://desdeck.com/",
+"d": "The future of easy-to-use web design",
+"c": [
+12,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Portfio",
+"u": "https://www.portfio.me",
+"d": "It's a no-code digital portfolio builder",
+"c": [
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "SaaSBox",
+"u": "http://saasbox.net",
+"d": "The all-in-one SaaS building platform for non-technical founders",
+"c": [
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Flezr",
+"u": "https://flezr.com",
+"d": "Flezr is NoCode builder for Google Sheets and Supabase. Flezr is a powerful NoCode builder to build data-driven dynamic websites without coding.",
+"c": [
+12,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Freclo",
+"u": "https://freclo.com",
+"d": "Documents made simple",
+"c": [
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "Embed Notion Pages",
+"u": "https://www.embednotionpages.com",
+"d": "Bring your Notion content to life on your site",
+"c": [
+16
+],
+"a": "2026-12-25"
+},
+{
+"n": "Cronhooks",
+"u": "https://cronhooks.io",
+"d": "Effortless Webhook Scheduling & Workflow Automation",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dlopo",
+"u": "https://dlopo.com",
+"d": "Scheduling Made Easy",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "reShorts",
+"u": "https://reshorts.ai",
+"d": "Automates short-form video creation and posting for TikTok & YouTube",
+"c": [
+20,
+26,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Reserv",
+"u": "https://reserv.framer.ai",
+"d": "Room Office Reservation Management For Teams, Businesses, and Organizations.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "SpeedVitals",
+"u": "https://speedvitals.com",
+"d": "Make your website lightning fast",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Woll-eT",
+"u": "https://app.cmd-gmbh.com",
+"d": "Mobile app for managing and organizing cards with widget-based quick access.",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "TaskPocket",
+"u": "https://taskpocket.io/",
+"d": "Calm to-do list app for browser and iPhone with start dates, repeats, and reminders.",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Taskheat",
+"u": "https://eyen.fr/taskheat/",
+"d": "To-do list with flowcharts",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Observely",
+"u": "https://observely.app",
+"d": "Your Personal Dashboard",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "public.me",
+"u": "https://public.me",
+"d": "Publish your Apple Reminders online.",
+"c": [
+20,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Dona",
+"u": "https://dona.ai",
+"d": "A more humane to-do list",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Convy Video",
+"u": "https://convy.video/",
+"d": "Simple screen recorder that works in browser. No app, extension or registration required.",
+"c": [
+20,
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "MarkdownGenius",
+"u": "https://mdconvrt.com/",
+"d": "All-in-one markdown tool",
+"c": [
+20,
+50
+],
+"a": "2026-12-25"
+},
+{
+"n": "DaySchedule",
+"u": "https://dayschedule.com/",
+"d": "Appointment scheduling software for 1:1, round-robin and group appointment's",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "LessHire",
+"u": "https://lesshire.com",
+"d": "Recruiting software for small businesses",
+"c": [
+20,
+31
+],
+"a": "2026-12-25"
+},
+{
+"n": "Daito Authenticator",
+"u": "https://www.daito.io",
+"d": "Easily manage & share 2FA for shared accounts",
+"c": [
+20,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SOLO",
+"u": "https://solo.space",
+"d": "Vibe code your routine.",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Launchable Studio",
+"u": "https://launchable.studio",
+"d": "Get MVP in 2-4 weeks. Grow it with monthly subscription.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Refined",
+"u": "https://refined.so",
+"d": "Fast, affordable, and stress-free development.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "UniqueSide",
+"u": "https://uniqueside.io",
+"d": "Get your MVP in 15 days",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Galactic Crew",
+"u": "https://galacticcrew.co",
+"d": "Grow your brand organically while keeping costs lean",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Buildfast",
+"u": "https://buildfast.co.in/",
+"d": "A creative subscription design agency for all your needs",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PunterDigital",
+"u": "https://punterdigital.com/development-as-a-service",
+"d": "Unlimited Web Development - One simple monthly fee",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "WhyNotShip",
+"u": "https://whynotship.com/",
+"d": "Nuxt boilerplate for rapid SaaS development.",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Svelte Starter Kit",
+"u": "https://sveltestarterkit.com",
+"d": "A boilerplate for Sveltekit which comes with prebuilt Blog, Docs and UI Components. Made with Typescript, TailwindCSS, PrelineJS, DaisyUI, etc.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "The Dev Starter",
+"u": "https://thedevstarter.com",
+"d": "Streamline Development with theDevStarter: Next.js & Django Ninja SaaS Boilerplate",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Scraptio",
+"u": "https://scraptio.com/",
+"d": "Web scraping made easy",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "CrawlScout",
+"u": "https://crawlscout.com",
+"d": "Get your pages indexed, fast and on autopilot",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "MagicSpace SEO",
+"u": "https://magicspace.agency",
+"d": "The best link building agency for startups that need to grow fast in a competitive field.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SupaCrawl",
+"u": "https://supacrawl.com/",
+"d": "Get your pages auto-indexed on Google super fast with SupaCrawl.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Quuu",
+"u": "https://quuu.co",
+"d": "Your secret weapon for a thriving, engaging social media presence",
+"c": [
+26
+],
+"a": "2026-12-25"
+},
+{
+"n": "SliceTube",
+"u": "https://slicetube.io",
+"d": "YouTube video clip downloader and cutter",
+"c": [
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Make.video",
+"u": "https://make.video",
+"d": "Browser-based video editor. Cinematic storytelling, simplified",
+"c": [
+14
+],
+"a": "2026-12-25"
+},
+{
+"n": "Melos.Church",
+"u": "https://melos.church",
+"d": "Launch a church website for free in minutes",
+"c": [
+34,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "MaxiBlocks",
+"u": "https://maxiblocks.com/",
+"d": "Free page builder & template library",
+"c": [
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "WriteHuman",
+"u": "https://writehuman.ai",
+"d": "Bypass AI detection with the world's most powerful content rewriter",
+"c": [
+50
+],
+"a": "2026-12-25"
 }
 ]
 }
