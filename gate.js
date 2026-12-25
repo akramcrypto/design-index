@@ -85,10 +85,36 @@
     return sdkReady;
   }
 
+  /* The Firebase config used to reach the gate only through panel.js, which
+     sets window.__PANEL_FB__ when the drawer is opened. A save pressed on a page
+     where the drawer was never opened therefore had no config, and the gate
+     answered "Sign-in is not set up on this copy of the site yet." The gate now
+     reads panel.json itself, next to this script, so every page can sign in. */
+  var BASE = (function () {
+    try {
+      var s = document.currentScript;
+      if (s && s.src) return s.src.replace(/[^/]*$/, '');
+    } catch (e) {}
+    return '';
+  })();
+  var cfgPromise = null;
+
   function config() {
     var boot = window.__PANEL_FB__;
     if (boot && boot.cfg) return boot.cfg;
+    if (window.__FB__) return window.__FB__;
     return null;
+  }
+
+  function loadConfig() {
+    var known = config();
+    if (known) return Promise.resolve(known);
+    if (cfgPromise) return cfgPromise;
+    cfgPromise = fetch(BASE + 'panel.json', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { return d && d.fb ? d.fb : null; })
+      .catch(function () { return null; });
+    return cfgPromise;
   }
 
   /* ---------- the screen ---------- */
@@ -185,12 +211,13 @@
   }
 
   function signIn() {
-    var cfg = config();
     var note = dialog.querySelector('#gate-note');
+    loadConfig().then(function (cfg) {
     if (!cfg) {
       note.textContent = 'Sign-in is not set up on this copy of the site yet.';
       return;
     }
+    window.__FB__ = cfg;
     note.textContent = 'Opening Google…';
     firebaseReady(cfg).then(function (app) {
       var auth = app.auth();
@@ -206,6 +233,7 @@
       });
     }).catch(function () {
       note.textContent = 'Could not reach Google. Check the connection and try again.';
+    });
     });
   }
 
