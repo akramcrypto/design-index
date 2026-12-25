@@ -225,8 +225,10 @@
       return auth.signInWithPopup(provider).then(function (res) {
         setFlag('in');
         var user = res && res.user ? res.user : auth.currentUser;
-        close();
+        // run the action the gate interrupted BEFORE closing: close() drops
+        // `pending`, so closing first threw the save away after a good sign-in
         runPending(user);
+        close();
       }).catch(function (err) {
         if (err && err.code === 'auth/popup-closed-by-user') { note.textContent = ''; return; }
         note.textContent = 'Sign-in failed: ' + ((err && err.code) || 'unknown error') + '. Try again.';
