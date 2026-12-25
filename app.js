@@ -648,6 +648,10 @@
   }
 
   function paint() {
+    /* the home page's "new this week" strip belongs to the landing view only;
+       leaving it above the results made a search look like it had not run */
+    var nwBlock = document.getElementById('new-week');
+    if (nwBlock) nwBlock.hidden = !!(state.q.trim() || state.cat >= 0);
     if (!state.q.trim() && !(state.cat >= 0)) { landing(); return; }
     rows = compute();
     /* the landing view is the 54 category rows; if anything ever computes an
