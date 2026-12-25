@@ -50,15 +50,23 @@ MEASURE = r"""
       if (cut(el, b)) out.problems.push('header ' + el.tagName.toLowerCase() + '.' + el.className + ' at ' + b.r);
     });
   }
+  const seg = document.querySelector('.pbar .pseg');
+  /* On a phone the chips sit on one line that scrolls under the thumb, so a chip
+     past the edge is reachable rather than cut off. What still has to hold: the
+     strip itself fits the screen, it really does scroll, and the page never
+     scrolls sideways. */
+  const stripScrolls = !!seg && seg.scrollWidth > seg.clientWidth + 1;
+  out.strip = seg ? { scrolls: stripScrolls, w: box(seg).w, sw: seg.scrollWidth, cw: seg.clientWidth } : null;
   document.querySelectorAll('.pbar .seg-b').forEach((el) => {
     const b = box(el);
     out.pbar.push({ t: el.textContent.trim().slice(0, 20), r: b.r });
-    if (cut(el, b)) out.problems.push('filter ' + el.textContent.trim() + ' at ' + b.r);
+    if (!stripScrolls && cut(el, b)) out.problems.push('filter ' + el.textContent.trim() + ' at ' + b.r);
+    if (stripScrolls && b.w > vw + 0.5) out.problems.push('filter chip wider than the screen: ' + el.textContent.trim());
   });
-  const seg = document.querySelector('.pbar .pseg');
   if (seg) {
     const b = box(seg);
-    if (b.r > vw + 0.5) out.problems.push('filter bar runs off at ' + b.r);
+    if (b.r > vw + 0.5 || b.l < -0.5) out.problems.push('filter bar runs off at ' + b.r);
+    if (b.w < 80) out.problems.push('filter strip collapsed to ' + b.w + 'px');
   }
   if (out.scrollW > vw + 1) out.problems.push('page scrolls sideways: ' + out.scrollW);
   return JSON.stringify(out);
