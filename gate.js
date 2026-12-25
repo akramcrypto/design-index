@@ -230,7 +230,10 @@
 
       if (signedIn()) return;
 
-      var save = t.closest('[data-fav], .btn-save');
+      // every real save control carries data-fav. The saved page's "Clear the
+      // list" button shares the .btn-save class, so matching the class would
+      // put the sign-in screen in front of clearing, which needs no identity.
+      var save = t.closest('[data-fav]');
       if (save) {
         e.preventDefault();
         // fav.js listens on document in the capture phase too, so this has to
