@@ -173,7 +173,7 @@
 {
 "id": "other",
 "name": "Other",
-"n": 1268
+"n": 1267
 },
 {
 "id": "accessibility",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 967
+"n": 966
 },
 {
 "id": "most-searched",
@@ -80753,16 +80753,6 @@
 32,
 3
 ]
-},
-{
-"n": "GetWebsite.Report",
-"u": "https://getwebsite.report",
-"d": "Get personalized insights and actionable fixes to improve design, usability, user experience & SEO on all devices to maximize conversion.",
-"c": [
-34,
-37
-],
-"a": "2026-12-25"
 },
 {
 "n": "Komos",
