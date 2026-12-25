@@ -73,7 +73,7 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 691
+"n": 690
 },
 {
 "id": "animation-tools",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 612
+"n": 610
 },
 {
 "id": "instagram-tools",
@@ -173,7 +173,7 @@
 {
 "id": "other",
 "name": "Other",
-"n": 1272
+"n": 1268
 },
 {
 "id": "accessibility",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 969
+"n": 967
 },
 {
 "id": "most-searched",
@@ -82300,16 +82300,6 @@
 "a": "2026-12-25"
 },
 {
-"n": "Doerplan",
-"u": "https://www.doerplan.com",
-"d": "Automated marketing strategies for those who’d rather build",
-"c": [
-37,
-34
-],
-"a": "2026-12-25"
-},
-{
 "n": "Digest.fm",
 "u": "https://digest.fm",
 "d": "Build your AI podcast in minutes.",
@@ -82542,18 +82532,6 @@
 37,
 14,
 34
-],
-"a": "2026-12-25"
-},
-{
-"n": "AnswerFlow AI",
-"u": "https://www.answerflowai.com",
-"d": "Build custom ChatGPT bots with your own OpenAI API key",
-"c": [
-37,
-34,
-14,
-20
 ],
 "a": "2026-12-25"
 },
@@ -83530,15 +83508,6 @@
 "a": "2026-12-25"
 },
 {
-"n": "Jetindexer",
-"u": "https://jetindexer.com",
-"d": "Get your pages indexed by Google in less than 36 hours",
-"c": [
-34
-],
-"a": "2026-12-25"
-},
-{
 "n": "PimpMySnap",
 "u": "https://pimpmysnap.com",
 "d": "Animate your screenshots to boost engagement.",
@@ -84135,16 +84104,6 @@
 "n": "Webacus",
 "u": "https://webacus.dev",
 "d": "The swiss-army knife for web developers",
-"c": [
-34,
-20
-],
-"a": "2026-12-25"
-},
-{
-"n": "OutlinePlus",
-"u": "https://outlineplus.dev/",
-"d": "A better VS Code Outline extension",
 "c": [
 34,
 20
