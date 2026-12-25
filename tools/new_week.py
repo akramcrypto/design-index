@@ -148,7 +148,6 @@ __BODY__
   </div>
 </main>
 <script src="../fav.js?v=__FAV__"></script>
-<script src="../lang.js?v=__CSS__"></script>
 </body>
 </html>
 """

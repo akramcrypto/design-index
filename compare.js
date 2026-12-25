@@ -183,7 +183,10 @@
       document.addEventListener('click', function (e) {
         if (!box.hidden && !box.contains(e.target) && e.target !== q) box.hidden = true;
       });
-      document.addEventListener('idx-lang', render);
+      // fav.js owns the language switch on every page; redraw the table after
+      // it flips the document so the Arabic values show
+      var langBtn = document.getElementById('lang');
+      if (langBtn) langBtn.addEventListener('click', function () { setTimeout(render, 0); });
     })
     .catch(function () {
       var note = document.getElementById('cmp-note');

@@ -197,7 +197,6 @@ SHELL = """<!doctype html>
   </div>
 </main>
 <script src="../fav.js?v=__FAV__"></script>
-<script src="../lang.js?v=__CSS__"></script>
 <script src="../compare.js?v=__CSS__"></script>
 </body>
 </html>
