@@ -97,6 +97,9 @@
         auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
 
         auth.onAuthStateChanged(function (user) {
+          // the sign-in screen for actions reads this flag instead of loading
+          // the SDK on pages nobody signs in on
+          try { user ? localStorage.setItem('idx-auth', 'in') : localStorage.removeItem('idx-auth'); } catch (e) {}
           if (!user) { paint(slot, up, { status: 'out' }); return; }
           paint(slot, up, { status: 'in', user: user });
           if (window.__ACCT__) return;

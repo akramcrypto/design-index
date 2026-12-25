@@ -46,6 +46,10 @@ def panel_version():
     return _hash(os.path.join(ROOT, 'panel.js'))
 
 
+def gate_version():
+    return _hash(os.path.join(ROOT, 'gate.js'))
+
+
 def _firebase():
     p = os.path.join(ROOT, 'tools', 'firebase_config.json')
     if not os.path.exists(p):
@@ -105,7 +109,7 @@ def _prefix(path):
     return '../' * depth
 
 
-def inject(ver):
+def inject(ver, gver=''):
     block_re = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
     btn_re = re.compile(r'<button class="pnl-t".*?</button>\s*', re.S)
     scr_re = re.compile(r'<script type="module" src="[^"]*panel\.js[^"]*"></script>\s*', re.S)
@@ -128,8 +132,9 @@ def inject(ver):
                    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 4.6h10.8M2.6 8h10.8M2.6 11.4h7"/></svg>'
                    '<span class="pnl-t-l">Menu</span></button>' % (up, up))
             html = html.replace('<header class="top">', '<header class="top">\n' + btn, 1)
-            scr = ('%s<script type="module" src="%spanel.js?v=%s"></script>\n%s'
-                   % (START, up, ver, END))
+            gate = ('<script src="%sgate.js?v=%s"></script>\n' % (up, gver)) if gver else ''
+            scr = ('%s%s<script type="module" src="%spanel.js?v=%s"></script>\n%s'
+                   % (START, gate, up, ver, END))
             html = html.replace('</body>', scr + '</body>', 1)
             open(path, 'w', encoding='utf-8').write(html)
             written += 1
@@ -138,7 +143,7 @@ def inject(ver):
 
 def build(data):
     write_json(data)
-    return inject(panel_version())
+    return inject(panel_version(), gate_version())
 
 
 if __name__ == '__main__':

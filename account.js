@@ -159,6 +159,8 @@ async function start() {
   }
 
   onAuthStateChanged(auth, (user) => {
+    // keeps the sign-in screen for actions in step with the real session
+    try { user ? localStorage.setItem('idx-auth', 'in') : localStorage.removeItem('idx-auth'); } catch (e) {}
     if (user) syncFor(user);
     else {
       if (unsub) { unsub(); unsub = null; }

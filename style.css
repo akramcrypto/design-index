@@ -1204,3 +1204,44 @@ html.pnl-open .rail{opacity:0; pointer-events:none}
   .nw-page{padding:18px 14px 22px;border-radius:18px}
   .nw-list{grid-template-columns:1fr}
 }
+
+/* ---------- the sign-in screen for actions ----------
+   Pages stay public. This appears only when someone asks for something that
+   needs an identity: a glass card in the site's own language, the Google button
+   as the one primary action, and a plain way back. */
+.gate{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px}
+.gate[hidden]{display:none}
+.gate-scrim{position:absolute;inset:0;background:rgba(6,6,8,.62);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gate-card{position:relative;width:min(100%,420px);padding:26px 24px 20px;border-radius:24px;
+  border:1px solid rgba(255,255,255,.13);background:rgba(14,15,21,.94);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:0 40px 90px rgba(0,0,0,.65), 0 10px 26px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16);
+  animation:gate-in .22s var(--ease)}
+@keyframes gate-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+html.gate-open,html.gate-open body{overflow:hidden}
+.gate-x{position:absolute;top:12px;inset-inline-end:12px;display:grid;place-items:center;
+  width:30px;height:30px;padding:0;cursor:pointer;border:1px solid transparent;border-radius:9px;
+  background:none;color:var(--dim)}
+.gate-x:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.gate-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.gate-kicker{margin:0 0 10px;font-family:"JBM",monospace;font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--dim)}
+.gate-h{margin:0 0 8px;font-family:"Bricolage",system-ui,sans-serif;font-size:1.35rem;
+  font-weight:600;letter-spacing:-.015em;line-height:1.2;max-width:20ch}
+.gate-why{margin:0 0 20px;font-size:13px;line-height:1.6;color:var(--mute);max-width:36ch}
+.gate-google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;
+  padding:0 16px;cursor:pointer;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  background:#F4F1EA;color:#14151A;font:inherit;font-size:14px;font-weight:500;
+  transition:transform .15s var(--ease), box-shadow .2s var(--ease)}
+.gate-google:hover{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.gate-google:active{transform:translateY(1px)}
+.gate-google .gate-g{width:18px;height:18px;flex:none}
+.gate-note{min-height:16px;margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--mute)}
+.gate-back{display:block;width:100%;margin:6px 0 0;padding:11px 0;cursor:pointer;
+  border:0;border-radius:12px;background:none;color:var(--dim);font:inherit;font-size:12.5px}
+.gate-back:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+@media (max-width:420px){
+  .gate-card{padding:22px 18px 16px;border-radius:20px}
+  .gate-h{font-size:1.2rem}
+}
