@@ -590,6 +590,10 @@
       var anchor = document.querySelector('.tools') || document.querySelector('.head');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
     }
+    /* the chips are Latin labels in both languages, so the strip's direction
+       follows the page language explicitly instead of whatever the document
+       happens to be while a language switch is mid-flight */
+    bar.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
     var c = priceCounts(state.cat);
     var oss = ossCount(state.cat);
     /* a bar whose every count is zero is a control that only looks functional:
@@ -663,9 +667,11 @@
     var bar = document.getElementById('pricebar');
     if (!bar) return;
     var strips = bar.querySelectorAll('.pseg');
-    var rtl = document.documentElement.getAttribute('dir') === 'rtl';
     for (var i = 0; i < strips.length; i++) {
       var g = strips[i];
+      /* read the strip's own direction, not the document's: a language switch
+         sets text and dir a moment apart, and the fade must follow the element */
+      var rtl = getComputedStyle(g).direction === 'rtl';
       var max = g.scrollWidth - g.clientWidth;
       if (max <= 1) { g.removeAttribute('data-fade'); continue; }
       var pos = Math.abs(g.scrollLeft);
