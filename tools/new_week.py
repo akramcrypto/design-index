@@ -84,7 +84,7 @@ def page(cssver, favver, sites, cats, today=None):
             '<span class="nw-n">%s</span><span class="nw-m"><span class="nw-c">%s</span></span></a></li>'
             % (_slug(s), _esc(s['n']), _esc(catname.get(s['c'][0], '') if s.get('c') else ''))
             for s in group)
-        parts.append('<h2 class="nw-day">%s <span>%s</span></h2>\n<ul class="nw-list">\n%s\n</ul>'
+        parts.append('<h2 class="nw-day"><span dir="ltr">%s</span> <span>%s</span></h2>\n<ul class="nw-list">\n%s\n</ul>'
                      % (_day_label(d), f"{len(group):,}", lis))
     body = '\n'.join(parts) or ('<p class="nw-empty" data-ar="لم يُضف شيء في آخر سبعة أيام.">'
                                  'Nothing has been added in the last seven days.</p>')
