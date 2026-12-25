@@ -1173,6 +1173,22 @@
     if (DATA) { fn(); return; }
     ensureData().then(fn).catch(function () {});
   }
+  /* A filter chip that has to fetch 1.3 MB the moment it is pressed reads as
+     broken. On a category page the index is warmed as soon as the page is idle,
+     and again the first time a pointer or a thumb comes near the filter bar. */
+  (function warmData(){
+    if (document.body.getAttribute('data-cat') === null) return;
+    var warmed = false;
+    function warm(){ if (warmed) return; warmed = true; ensureData().catch(function () {}); }
+    if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2500 });
+    else setTimeout(warm, 1500);
+    var bar = document.getElementById('pricebar');
+    if (bar) {
+      bar.addEventListener('pointerenter', warm);
+      bar.addEventListener('focusin', warm);
+      bar.addEventListener('touchstart', warm, { passive: true });
+    }
+  })();
 
   function bootData(d) {
     DATA = d; CATS = d.categories; SITES = d.sites;
