@@ -1274,6 +1274,7 @@ html.gate-open,html.gate-open body{overflow:hidden}
      chip. 11px at 1.4 line-height and a brighter grey render whole. */
   .pbar .seg-b{flex:none; padding:8px 12px; font-size:11px; line-height:1.4;
     letter-spacing:.08em; align-items:center; color:#C6CCD6; scroll-snap-align:start}
+  .pbar .seg-b.is-on{color:var(--bg)}
   .pbar .pb-n{font-size:10px; opacity:.75}
   .pbar .pseg + .pseg{margin-top:6px}
   .pnote{margin-top:7px; font-size:10px; line-height:1.3}
