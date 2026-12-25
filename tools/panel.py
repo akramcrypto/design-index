@@ -113,6 +113,7 @@ def inject(ver, gver=''):
     block_re = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
     btn_re = re.compile(r'<button class="pnl-t".*?</button>\s*', re.S)
     scr_re = re.compile(r'<script type="module" src="[^"]*panel\.js[^"]*"></script>\s*', re.S)
+    gate_re = re.compile(r'<script src="[^"]*gate\.js[^"]*"></script>\s*', re.S)
     written = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in ('.git', 'node_modules', 'tools', 'assets')]
@@ -127,6 +128,9 @@ def inject(ver, gver=''):
             html = block_re.sub('', html)
             html = btn_re.sub('', html)
             html = scr_re.sub('', html)
+            # a page derived from the root template inherits that page's relative
+            # paths, so the gate tag is stripped and rewritten at this page's depth
+            html = gate_re.sub('', html)
             btn = ('<button class="pnl-t" id="pnl-t" type="button" aria-expanded="false" '
                    'aria-controls="pnl" aria-label="Open menu" data-up="%s" data-json="%spanel.json">'
                    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 4.6h10.8M2.6 8h10.8M2.6 11.4h7"/></svg>'
@@ -134,7 +138,7 @@ def inject(ver, gver=''):
             html = html.replace('<header class="top">', '<header class="top">\n' + btn, 1)
             # the sign-in screen loads first, in the head: it has to register its
             # click listener before fav.js does, or the star saves anyway
-            if gver and 'gate.js' not in html:
+            if gver:
                 gate_tag = '<script src="%sgate.js?v=%s"></script>\n' % (up, gver)
                 html = html.replace('</head>', gate_tag + '</head>', 1)
             scr = ('%s<script type="module" src="%spanel.js?v=%s"></script>\n%s'
