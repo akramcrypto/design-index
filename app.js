@@ -16,7 +16,7 @@
   var input = $('#q'), hint = $('#hint');
 
   var DATA = null, CATS = [], SITES = [], ORD = [], SEQ = [], PRICING = null;
-  var state = { cat: -1, q: '', sort: 'az', cur: -1, lang: 'en', theme: 'dark', price: 'all' };
+  var state = { cat: -1, q: '', sort: 'az', cur: -1, lang: 'en', theme: 'dark', price: 'all', oss: false };
   var rows = [], shown = 0, io = null, tween = null;
 
   /* ---------- helpers ---------- */
@@ -256,6 +256,11 @@
       sortRows(out);
     } else {
       for (i = 0; i < SITES.length; i++) if (SITES[i].c.indexOf(state.cat) > -1) out.push(SITES[i]);
+      if (state.oss) {
+        var keepOss = [];
+        for (i = 0; i < out.length; i++) if (ossOf(out[i])) keepOss.push(out[i]);
+        out = keepOss;
+      }
       if (state.price !== 'all' && PRICING) {
         var keep = [];
         for (i = 0; i < out.length; i++) {
@@ -322,6 +327,7 @@
       priceAll: 'All', priceFree: 'Free', pricePaid: 'Paid',
       priceTier: 'Free tier', priceUnknown: 'Not confirmed',
       priceFilterAria: 'Filter by pricing',
+      ossLabel: 'Open source', ossFilterAria: 'Show only open source tools',
       priceNote: 'Pricing is recorded for {n} of {m} sites here. {u} not confirmed.',
       skip: 'Skip to results',
       titleIndex: 'Index \u00b7 design resources', titleSearch: 'Search \u00b7 Index',
@@ -347,6 +353,8 @@
       priceTier: '\u0628\u0627\u0642\u0629 \u0645\u062c\u0627\u0646\u064a\u0629',
       priceUnknown: '\u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629',
       priceFilterAria: '\u062a\u0635\u0641\u064a\u0629 \u062d\u0633\u0628 \u0627\u0644\u0633\u0639\u0631',
+      ossLabel: '\u0645\u0641\u062a\u0648\u062d \u0627\u0644\u0645\u0635\u062f\u0631',
+      ossFilterAria: '\u0623\u0638\u0647\u0631 \u0627\u0644\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0645\u0641\u062a\u0648\u062d\u0629 \u0627\u0644\u0645\u0635\u062f\u0631 \u0641\u0642\u0637',
       priceNote: '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0633\u062c\u0651\u0644\u0629 \u0644\u0640 {n} \u0645\u0646 {m} \u0645\u0648\u0642\u0639\u064b\u0627 \u0647\u0646\u0627. {u} \u063a\u064a\u0631 \u0645\u0624\u0643\u062f\u0629.',
       skip: '\u062a\u062e\u0637\u0651 \u0625\u0644\u0649 \u0627\u0644\u0646\u062a\u0627\u0626\u062c',
       titleIndex: '\u0641\u0647\u0631\u0633 \u00b7 \u0645\u0648\u0627\u0631\u062f \u0627\u0644\u062a\u0635\u0645\u064a\u0645',
@@ -540,6 +548,19 @@
       .replace(/\/+$/, '').replace(/^www\./, '');
   }
   var PRICE = {};
+  /* The only place the index records that a tool is open source is the curated
+     facts behind the compare page, so the filter reads those and nothing else. */
+  var OSS = {};
+  function ossOf(s) { return OSS[normUrl(s.u)] === 1; }
+  function ossCount(cat) {
+    var n = 0;
+    for (var i = 0; i < SITES.length; i++) {
+      var s = SITES[i];
+      if (cat > -1 && s.c.indexOf(cat) < 0) continue;
+      if (ossOf(s)) n++;
+    }
+    return n;
+  }
   function priceOf(s) {
     var v = PRICE[normUrl(s.u)];
     return (v === 'free' || v === 'paid' || v === 'freemium') ? v : '';
@@ -569,14 +590,17 @@
       var anchor = document.querySelector('.tools') || document.querySelector('.head');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor.nextSibling);
     }
-    var show = state.cat >= 0 && !state.q.trim() && !!PRICING;
-    bar.hidden = !show;
-    if (!show) return;
     var c = priceCounts(state.cat);
+    var oss = ossCount(state.cat);
+    /* a bar whose every count is zero is a control that only looks functional:
+       twelve categories have no recorded price at all, so they get no bar */
+    var show = state.cat >= 0 && !state.q.trim() && !!PRICING && (c.free + c.paid + c.freemium > 0 || oss > 0);
+    bar.hidden = !show;
+    if (!show) { if (state.oss) state.oss = false; return; }
     var opts = [['all', t('priceAll'), c.all], ['free', t('priceFree'), c.free],
                 ['paid', t('pricePaid'), c.paid]];
     if (c.freemium) opts.push(['freemium', t('priceTier'), c.freemium]);
-    opts.push(['unknown', t('priceUnknown'), c.unknown]);
+    if (c.unknown) opts.push(['unknown', t('priceUnknown'), c.unknown]);
     var known = {};
     for (var oi = 0; oi < opts.length; oi++) known[opts[oi][0]] = 1;
     if (!known[state.price]) state.price = 'all';
@@ -596,10 +620,27 @@
       group.appendChild(b);
     });
     bar.appendChild(group);
-    var note = el('p', 'pnote');
-    note.textContent = t('priceNote').replace('{n}', fmt(c.free + c.paid + c.freemium))
-      .replace('{m}', fmt(c.all)).replace('{u}', fmt(c.unknown));
-    bar.appendChild(note);
+    if (oss) {
+      var g2 = el('div', 'seg pseg');
+      g2.setAttribute('role', 'group');
+      g2.setAttribute('aria-label', t('ossFilterAria'));
+      var b2 = el('button', 'seg-b');
+      b2.type = 'button';
+      b2.dataset.oss = '1';
+      b2.setAttribute('aria-pressed', state.oss ? 'true' : 'false');
+      if (state.oss) b2.classList.add('is-on');
+      var l2 = el('span', 'pb-l'); l2.textContent = t('ossLabel');
+      var n2 = el('span', 'pb-n'); n2.setAttribute('dir', 'ltr'); n2.textContent = fmt(oss);
+      b2.appendChild(l2); b2.appendChild(n2);
+      g2.appendChild(b2);
+      bar.appendChild(g2);
+    }
+    if (c.unknown && c.unknown < c.all) {
+      var note = el('p', 'pnote');
+      note.textContent = t('priceNote').replace('{n}', fmt(c.free + c.paid + c.freemium))
+        .replace('{m}', fmt(c.all)).replace('{u}', fmt(c.unknown));
+      bar.appendChild(note);
+    }
   }
 
   /* when nothing matches, point at the nearest categories rather than a dead end */
@@ -961,6 +1002,13 @@
     var b = e.target && e.target.closest ? e.target.closest('.seg-b') : null;
     if (!b) return;
     if (!DATA) { var el2 = b; whenData(function () { el2.click(); }); return; }
+    if (b.dataset.oss) {
+      state.oss = !state.oss;
+      b.setAttribute('aria-pressed', state.oss ? 'true' : 'false');
+      b.classList.toggle('is-on', state.oss);
+      paintHead(); paint();
+      return;
+    }
     if (b.dataset.price) {
       if (b.dataset.price === state.price) return;
       state.price = b.dataset.price;
@@ -1116,6 +1164,12 @@
 
   function bootData(d) {
     DATA = d; CATS = d.categories; SITES = d.sites;
+    fetch(DATA_BASE + 'oss.json?t=' + Date.now()).then(function (r) { return r.json(); })
+      .then(function (o) {
+        OSS = (o && o.urls) ? o.urls : {};
+        buildPriceBar();
+        if (state.cat >= 0 && !state.q.trim()) paint();
+      }).catch(function () { OSS = {}; });
     fetch(DATA_BASE + 'pricing.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (pr) {
       PRICING = pr || null;
       PRICE = {};

@@ -1413,6 +1413,21 @@ def main():
         _mod4.build(cssver, favver)
     except Exception as exc:
         print('  compare page skipped: %s' % exc)
+    # oss.json: the open-source flag the compare page already publishes, in the
+    # form the category filter needs. Written from that file so there is one
+    # source for the fact, not two that can drift apart.
+    try:
+        _cmp = json.load(open(os.path.join(ROOT, 'compare', 'index.json'), encoding='utf-8'))
+        _urls = {}
+        for _k, _v in (_cmp.get('items') or {}).items():
+            if _v.get('o') and _v.get('u'):
+                _urls[norm_url(_v['u'])] = 1
+        _oss = {'generated': _cmp.get('generated'), 'count': len(_urls), 'urls': _urls}
+        open(os.path.join(ROOT, 'oss.json'), 'w', encoding='utf-8').write(
+            json.dumps(_oss, ensure_ascii=False, separators=(',', ':')) + '\n')
+        print('  open source filter: %d tools' % len(_urls))
+    except Exception as exc:
+        print('  oss.json skipped: %s' % exc)
     # the side panel is on every page, so it goes last: it writes panel.json and
     # injects its button and script into every page that exists by then
     try:
