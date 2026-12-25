@@ -154,11 +154,20 @@ def main():
         cat_rows[c['id']] = rows
         if rows != c['n']:
             cat_problems.append('%s: %d rows, data says %d' % (c['id'], rows, c['n']))
-        if '<div class="pbar" id="pricebar">' not in page:
-            cat_problems.append('%s: no pricing filter' % c['id'])
-        for price in ('all', 'free', 'paid', 'unknown'):
-            if 'data-price="%s"' % price not in page:
-                cat_problems.append('%s: no %s filter' % (c['id'], price))
+        # a filter bar is served only where there is something to filter: a bar
+        # whose every count is zero is a control that cannot do anything
+        has_bar = 'id="pricebar"' in page
+        if has_bar:
+            for price in ('all', 'free', 'paid'):
+                if 'data-price="%s"' % price not in page:
+                    cat_problems.append('%s: no %s filter' % (c['id'], price))
+            if 'Not confirmed' in page and 'data-price="unknown"' not in page:
+                cat_problems.append('%s: names an unknown count with no way to pick it' % c['id'])
+        else:
+            if re.search(r'Pricing is recorded for 0 of', page):
+                cat_problems.append('%s: shows the zero-pricing line with no bar' % c['id'])
+        cat_bars = cat_bars if 'cat_bars' in dir() else {}
+        cat_bars[c['id']] = has_bar
         if ('<link rel="canonical" href="%sc/%s/">' % (BASE, c['id'])) not in page:
             cat_problems.append('%s: canonical is wrong' % c['id'])
         ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
@@ -179,6 +188,8 @@ def main():
             if not m2 or m2.group(1) != fmt(c['n']):
                 cat_problems.append('%s: the All count is not the category count' % c['id'])
     check('every category page is right', not cat_problems, '; '.join(cat_problems[:4]))
+    check('some category pages carry the filter bar', any(cat_bars.values()))
+    check('a category with no recorded facts gets no empty bar', not all(cat_bars.values()))
 
     # the filter counts have to add up, or the bar is lying
     bad_sum = []
