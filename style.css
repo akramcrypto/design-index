@@ -1252,3 +1252,18 @@ html.gate-open,html.gate-open body{overflow:hidden}
   .gate-card{padding:22px 18px 16px;border-radius:20px}
   .gate-h{font-size:1.2rem}
 }
+
+/* ---------- the filter bar on a phone ----------
+   At 360 the chips wrapped into three loose rows over the content. They now sit
+   on one line that scrolls under the thumb, with the pricing note below it, so
+   the bar reads as a single control instead of a stack of pills. */
+@media (max-width:640px){
+  .pbar{display:block; margin:10px 0 14px}
+  .pbar .pseg{display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; overflow-y:hidden;
+    padding:2px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity}
+  .pbar .pseg::-webkit-scrollbar{display:none}
+  .pbar .seg-b{flex:none; padding:9px 13px; scroll-snap-align:start}
+  .pbar .pseg + .pseg{margin-top:6px}
+  .pnote{margin-top:7px; font-size:10px; line-height:1.3}
+}
