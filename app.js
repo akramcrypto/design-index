@@ -597,6 +597,18 @@
     var show = state.cat >= 0 && !state.q.trim() && !!PRICING && (c.free + c.paid + c.freemium > 0 || oss > 0);
     bar.hidden = !show;
     if (!show) { if (state.oss) state.oss = false; return; }
+    /* the served bar is already built from the same data at build time: keep its
+       markup and only sync the pressed states, so a slow fetch cannot redraw it
+       with fewer controls than the page shipped */
+    if (bar.getAttribute('data-static') === '1') {
+      var bs = bar.querySelectorAll('.seg-b');
+      for (var bi = 0; bi < bs.length; bi++) {
+        var on = bs[bi].dataset.oss ? state.oss : bs[bi].dataset.price === state.price;
+        bs[bi].setAttribute('aria-pressed', on ? 'true' : 'false');
+        bs[bi].classList.toggle('is-on', !!on);
+      }
+      return;
+    }
     var opts = [['all', t('priceAll'), c.all], ['free', t('priceFree'), c.free],
                 ['paid', t('pricePaid'), c.paid]];
     if (c.freemium) opts.push(['freemium', t('priceTier'), c.freemium]);

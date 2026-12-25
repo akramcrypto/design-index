@@ -1003,7 +1003,11 @@ def site_page(site, cat, catid, pos, total, related, price, cssver, favver, dup=
     return page
 
 
+OSS_URLS = set()
+
+
 def build_site_pages(cats, sites, members, price, cssver, favver):
+    global OSS_URLS
     """Every entry gets its own page. Deterministic: no build stamp, no date, so a
     rebuild that changes nothing changes no file."""
     out_root = ROOT / 's'
@@ -1123,14 +1127,46 @@ def build_saved_page(cssver, favver, savedver, total_sites):
     print('wrote saved/index.html')
 
 
-PRICE_BAR = ('<div class="pbar" id="pricebar">\n'
+
+OSS_RE = re.compile(r'open[ -]?source|\u0645\u0641\u062a\u0648\u062d \u0627\u0644\u0645\u0635\u062f\u0631', re.I)
+
+
+def open_source_urls(sites):
+    """The index records "open source" only in the curated alternatives copy, so
+    the flag is read from there and mapped onto the sites by name. One source for
+    the fact, shared by the compare page and the category filter."""
+    try:
+        from alternatives_data import ALT
+    except Exception:
+        return set()
+    def norm(n):
+        n = re.sub(r'\s*\([^)]*\)\s*', ' ', n or '')
+        return re.sub(r'\s+', ' ', n).strip().lower()
+    flagged = set()
+    for tool, spec in ALT.items():
+        blob = ' '.join([str(spec.get('best_en') or ''), str(spec.get('best_ar') or '')])
+        for name, why_en, why_ar in spec.get('alts', []):
+            blob += ' ' + str(why_en or '') + ' ' + str(why_ar or '')
+        if OSS_RE.search(blob):
+            flagged.add(norm(tool))
+            for name, why_en, why_ar in spec.get('alts', []):
+                if OSS_RE.search('%s %s' % (why_en or '', why_ar or '')):
+                    flagged.add(norm(name))
+    return {norm_url(s['u']) for s in sites if norm(s['n']) in flagged}
+
+PRICE_BAR_NO_NOTE = ('<div class="pbar" id="pricebar" data-static="1">\n'
+             '  <div class="seg pseg" role="group" aria-label="Filter by pricing">\n'
+             '%s\n  </div>\n'
+             '</div>')
+
+PRICE_BAR = ('<div class="pbar" id="pricebar" data-static="1">\n'
              '  <div class="seg pseg" role="group" aria-label="Filter by pricing">\n'
              '%s\n  </div>\n'
              '  <p class="pnote">%s</p>\n'
              '</div>')
 
 
-def price_bar(cat_idx, members, sites, price):
+def price_bar(cat_idx, members, sites, price, oss=None):
     """The served filter bar: real counts from the pricing records, and a line
     that says plainly how much of the category is actually recorded."""
     counts = {'all': 0, 'free': 0, 'paid': 0, 'freemium': 0, 'unknown': 0}
@@ -1142,7 +1178,9 @@ def price_bar(cat_idx, members, sites, price):
             ('paid', 'Paid', counts['paid'])]
     if counts['freemium']:
         opts.append(('freemium', 'Free tier', counts['freemium']))
-    opts.append(('unknown', 'Not confirmed', counts['unknown']))
+    if counts['unknown']:
+        opts.append(('unknown', 'Not confirmed', counts['unknown']))
+    oss_n = sum(1 for i in members.get(cat_idx, []) if norm_url(sites[i]['u']) in (oss or set()))
     buttons = []
     for key, label, n in opts:
         buttons.append('    <button class="seg-b%s" type="button" data-price="%s" aria-pressed="%s">'
@@ -1150,8 +1188,20 @@ def price_bar(cat_idx, members, sites, price):
                        % (' is-on' if key == 'all' else '', key,
                           'true' if key == 'all' else 'false', label, f"{n:,}"))
     recorded = counts['free'] + counts['paid'] + counts['freemium']
-    note = ('Pricing is recorded for %s of %s sites here. %s not confirmed.'
-            % (f"{recorded:,}", f"{counts['all']:,}", f"{counts['unknown']:,}"))
+    # a bar whose every count is zero is a control that only looks functional:
+    # twelve categories have no recorded price at all, so they get no bar
+    if not recorded and not oss_n:
+        return ''
+    if oss_n:
+        buttons.append('    <button class="seg-b" type="button" data-oss="1" aria-pressed="false">'
+                       '<span class="pb-l">Open source</span><span class="pb-n" dir="ltr">%s</span></button>'
+                       % f"{oss_n:,}")
+    note = ''
+    if counts['unknown'] and counts['unknown'] < counts['all']:
+        note = ('Pricing is recorded for %s of %s sites here. %s not confirmed.'
+                % (f"{recorded:,}", f"{counts['all']:,}", f"{counts['unknown']:,}"))
+    if not note:
+        return PRICE_BAR_NO_NOTE % ('\n'.join(buttons),)
     return PRICE_BAR % ('\n'.join(buttons), note)
 
 
@@ -1200,6 +1250,7 @@ def read_template():
 
 
 def main():
+    global OSS_URLS
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
     cats, sites = data['categories'], data['sites']
@@ -1210,6 +1261,22 @@ def main():
     savedver = saved_version()
     price = load_pricing()
     started = time.time()
+    # compare runs before the category pages: its facts are the one place the
+    # open-source flag is recorded, and the category filter reads them
+    try:
+        import importlib.util as _ilu4
+        _sp4 = _ilu4.spec_from_file_location('compare',
+                                             os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                          'compare.py'))
+        _mod4 = _ilu4.module_from_spec(_sp4)
+        _sp4.loader.exec_module(_mod4)
+        _mod4.build(cssver, favver)
+        _cmp = json.load(open(os.path.join(ROOT, 'compare', 'index.json'), encoding='utf-8'))
+        OSS_URLS = {norm_url(v['u']) for k, v in (_cmp.get('items') or {}).items() if v.get('o') and v.get('u')}
+        print('  open source: %d tools across the index' % len(OSS_URLS))
+    except Exception as exc:
+        OSS_URLS = set()
+        print('  compare page skipped: %s' % exc)
 
     members = {}
     for i, s in enumerate(sites):
@@ -1303,7 +1370,7 @@ def main():
                       '<nav class="rail" id="rail" aria-label="Categories">\n' + sidebar(c['id'], '../../') + '\n</nav>',
                       page, flags=re.S)
         page = re.sub(r'<ol class="list" id="list"[^>]*>.*?</ol>',
-                      price_bar(idx, members, sites, price) + '\n<ol class="list" id="list" data-static="1">\n'
+                      price_bar(idx, members, sites, price, OSS_URLS) + '\n<ol class="list" id="list" data-static="1">\n'
                       + '\n'.join(row(i, c['name']) for i in idn) + '\n</ol>',
                       page, flags=re.S)
         page = re.sub(r'<h1([^>]*)id="title"[^>]*>.*?</h1>',
@@ -1402,17 +1469,6 @@ def main():
         _mod2.build(cssver, favver, account_version(), firebase_config(), BASE)
     except Exception as exc:
         print('  account page skipped: %s' % exc)
-    # compare: the page, its facts, and the panel entry that points at it
-    try:
-        import importlib.util as _ilu4
-        _sp4 = _ilu4.spec_from_file_location('compare',
-                                             os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                                          'compare.py'))
-        _mod4 = _ilu4.module_from_spec(_sp4)
-        _sp4.loader.exec_module(_mod4)
-        _mod4.build(cssver, favver)
-    except Exception as exc:
-        print('  compare page skipped: %s' % exc)
     # oss.json: the open-source flag the compare page already publishes, in the
     # form the category filter needs. Written from that file so there is one
     # source for the fact, not two that can drift apart.
