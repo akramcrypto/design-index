@@ -66,6 +66,16 @@ def _alt_index():
     return out
 
 
+def _js_version():
+    """The script's own hash, so editing compare.js busts the cache.
+
+    Riding the CSS hash meant an updated compare.js kept the old URL and a
+    returning browser kept running the old code."""
+    import hashlib, os
+    p = os.path.join(ROOT, 'compare.js')
+    return hashlib.sha1(open(p, 'rb').read()).hexdigest()[:8]
+
+
 def build(cssver, favver):
     data = json.loads((bs.ROOT / bs.read_data_name()).read_text(encoding='utf-8'))
     cats, sites = data['categories'], data['sites']
@@ -142,7 +152,7 @@ def build(cssver, favver):
         json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     page = SHELL
-    for k, v in (('__CSS__', cssver), ('__FAV__', favver), ('__COUNT__', f"{len(items):,}"),
+    for k, v in (('__CSS__', cssver), ('__FAV__', favver), ('__JS__', _js_version()), ('__COUNT__', f"{len(items):,}"),
                  ('__SITES__', f"{len(sites):,}")):
         page = page.replace(k, v)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
@@ -197,7 +207,7 @@ SHELL = """<!doctype html>
   </div>
 </main>
 <script src="../fav.js?v=__FAV__"></script>
-<script src="../compare.js?v=__CSS__"></script>
+<script src="../compare.js?v=__JS__"></script>
 </body>
 </html>
 """
