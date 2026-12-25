@@ -132,9 +132,13 @@ def inject(ver, gver=''):
                    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 4.6h10.8M2.6 8h10.8M2.6 11.4h7"/></svg>'
                    '<span class="pnl-t-l">Menu</span></button>' % (up, up))
             html = html.replace('<header class="top">', '<header class="top">\n' + btn, 1)
-            gate = ('<script src="%sgate.js?v=%s"></script>\n' % (up, gver)) if gver else ''
-            scr = ('%s%s<script type="module" src="%spanel.js?v=%s"></script>\n%s'
-                   % (START, gate, up, ver, END))
+            # the sign-in screen loads first, in the head: it has to register its
+            # click listener before fav.js does, or the star saves anyway
+            if gver and 'gate.js' not in html:
+                gate_tag = '<script src="%sgate.js?v=%s"></script>\n' % (up, gver)
+                html = html.replace('</head>', gate_tag + '</head>', 1)
+            scr = ('%s<script type="module" src="%spanel.js?v=%s"></script>\n%s'
+                   % (START, up, ver, END))
             html = html.replace('</body>', scr + '</body>', 1)
             open(path, 'w', encoding='utf-8').write(html)
             written += 1

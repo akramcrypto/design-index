@@ -250,20 +250,33 @@ def main():
             check('sort "%s" is the only active one' % b, on == 1, '%s active' % on)
         check('sorting changes the order', len(set(orders.values())) > 1, json.dumps(orders))
 
-        # --- saved: star a row, then the saved page ---
-        tab.js("localStorage.removeItem('idx-saved');1")
+        # --- saved: a signed-out star opens the sign-in screen, not a save ---
+        tab.js("localStorage.removeItem('idx-saved');localStorage.removeItem('idx-auth');1")
         tab.go(base + 'c/most-searched/' + cb, 2.2)
         starred = tab.js("(document.querySelector('#list .row .row-n')||{}).textContent")
-        tab.click('#list .row .row-fav', 0.8)
-        saved = tab.js("localStorage.getItem('idx-saved')")
-        badge = tab.js("(function(){var e=document.querySelector('.saved-n');return e?(e.hidden?'hidden ':'')+e.textContent.trim():'none'})()")
-        check('starring a row saves it', bool(saved) and saved not in ('[]', 'null'), str(saved)[:80])
-        check('header shows the saved count', badge.strip().endswith('1'), badge)
-        shot(tab, os.path.join(a.shots, 'ctrl-05-saved-star-390.png'))
+        tab.click('#list .row .row-fav', 0.9)
+        gate_open = tab.js("(function(){var g=document.getElementById('gate');return !!(g&&!g.hidden)})()")
+        gate_head = tab.js("(function(){var h=document.getElementById('gate-h');return h?h.innerText:''})()")
+        saved_after = tab.js("localStorage.getItem('idx-saved')")
+        check('a signed-out star opens the sign-in screen', bool(gate_open), 'gate open=%s' % gate_open)
+        check('the sign-in screen says what the action was', 'save' in (gate_head or '').lower(), gate_head)
+        check('the star does not save while signed out',
+              saved_after in (None, '[]'), str(saved_after)[:60])
+        shot(tab, os.path.join(a.shots, 'ctrl-05-gate-save-390.png'))
+        tab.js("document.querySelector('.gate-back').click();1")
+        time.sleep(0.4)
+        check('Keep browsing closes the sign-in screen',
+              tab.js("(function(){var g=document.getElementById('gate');return !!(g&&g.hidden)})()"))
 
+        # the saved page's own controls are audited with a list seeded directly:
+        # a signed-out visitor can no longer build one by starring rows
+        tab.js("localStorage.setItem('idx-saved',JSON.stringify(["
+               "{u:'https://example.com/',n:'Example One',d:'first',c:'Design Tools',s:'s/example-one/'},"
+               "{u:'https://example.org/',n:'Example Two',d:'second',c:'Design Tools',s:'s/example-two/'}]));1")
         tab.go(base + 'saved/' + cb, 1.8)
         sv_text = tab.js("document.body.innerText")
         sv_rows = tab.js("document.querySelectorAll('[class^=sv-]').length")
+        starred = 'Example One'
         check('saved page lists the saved site', (starred or '').strip() in (sv_text or ''), 'looked for %r' % starred)
         tab.click('#share', 0.8)
         shareurl = tab.js("document.getElementById('shareurl').value")

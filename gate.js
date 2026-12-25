@@ -233,14 +233,16 @@
       var save = t.closest('[data-fav], .btn-save');
       if (save) {
         e.preventDefault();
-        e.stopPropagation();
+        // fav.js listens on document in the capture phase too, so this has to
+        // stop the other listener on the same target, not only the propagation
+        e.stopImmediatePropagation();
         open('save', { type: 'save', item: itemFrom(save) });
         return;
       }
       var cmp = t.closest('a[href*="compare/"]');
       if (cmp) {
         e.preventDefault();
-        e.stopPropagation();
+        e.stopImmediatePropagation();
         open('compare', { type: 'go', href: cmp.href });
       }
     }, true);
@@ -250,11 +252,7 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
+  start();
 
   window.GATE = { open: open, close: close, setFlag: setFlag };
 })();
