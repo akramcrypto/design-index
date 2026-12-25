@@ -191,13 +191,13 @@ SHELL = """<!doctype html>
 </header>
 <main class="wrap cmp-wrap">
   <div class="cmp">
-    <p class="kicker"><b>COMPARE</b> &middot; __COUNT__ tools</p>
-    <h1 class="cmp-h1">Two or three, side by side</h1>
-    <p class="cmp-lead">Pick a tool, then another. The columns are the price, whether there is a free tier, the category it sits in, and what each one is best at. Nothing is invented: a fact the index does not hold is left out rather than guessed.</p>
+    <p class="kicker" data-ar="<b>مقارنة</b> &middot; __COUNT__ أداة"><b>COMPARE</b> &middot; __COUNT__ tools</p>
+    <h1 class="cmp-h1" data-ar="اثنتان أو ثلاث، جنبًا إلى جنب">Two or three, side by side</h1>
+    <p class="cmp-lead" data-ar="اختر أداة، ثم أخرى. الأعمدة هي السعر، وهل هناك خطة مجانية، والفئة التي تنتمي إليها، والأفضل في كل واحدة. لا شيء مُختلق: أي حقيقة لا يحملها الفهرس تُترك خارجًا بدل تخمينها.">Pick a tool, then another. The columns are the price, whether there is a free tier, the category it sits in, and what each one is best at. Nothing is invented: a fact the index does not hold is left out rather than guessed.</p>
     <div class="cmp-pick" id="cmp-pick">
       <label class="cmp-field">
-        <span class="cmp-lbl">Add a tool</span>
-        <input id="cmp-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search __COUNT__ tools" aria-label="Search tools to compare">
+        <span class="cmp-lbl" data-ar="أضف أداة">Add a tool</span>
+        <input id="cmp-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search __COUNT__ tools" data-ar-ph="ابحث في __COUNT__ أداة" aria-label="Search tools to compare">
       </label>
       <ul class="cmp-results" id="cmp-results" hidden></ul>
     </div>
@@ -208,6 +208,32 @@ SHELL = """<!doctype html>
 </main>
 <script src="../fav.js?v=__FAV__"></script>
 <script src="../compare.js?v=__JS__"></script>
+<script>
+/* The header is translated by fav.js. This page's own words follow the same
+   switch: each carries its Arabic in data-ar (or data-ar-ph for a placeholder)
+   and the swap runs whenever the document's lang or dir changes. */
+(function () {
+  function swap() {
+    var ar = document.documentElement.getAttribute('lang') === 'ar';
+    var els = document.querySelectorAll('[data-ar],[data-ar-ph]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.hasAttribute('data-ar')) {
+        if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+        el.innerHTML = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      }
+      if (el.hasAttribute('data-ar-ph')) {
+        if (!el.hasAttribute('data-en-ph')) el.setAttribute('data-en-ph', el.getAttribute('placeholder'));
+        el.setAttribute('placeholder', ar ? el.getAttribute('data-ar-ph') : el.getAttribute('data-en-ph'));
+      }
+    }
+    document.title = ar ? 'مقارنة | AKRAM / INDEX' : 'Compare | AKRAM / INDEX';
+  }
+  swap();
+  new MutationObserver(swap).observe(document.documentElement,
+    { attributes: true, attributeFilter: ['lang', 'dir'] });
+})();
+</script>
 </body>
 </html>
 """
