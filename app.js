@@ -669,8 +669,10 @@
       var max = g.scrollWidth - g.clientWidth;
       if (max <= 1) { g.removeAttribute('data-fade'); continue; }
       var pos = Math.abs(g.scrollLeft);
-      var hiddenLeft = rtl ? (pos < max - 1) : (pos > 1);
-      var hiddenRight = rtl ? (pos > 1) : (pos < max - 1);
+      /* 8px of slack: snapping and RTL padding leave the strip a few pixels
+         off zero at rest, and a fade over the chip that is flush looks cut */
+      var hiddenLeft = rtl ? (pos < max - 8) : (pos > 8);
+      var hiddenRight = rtl ? (pos > 8) : (pos < max - 8);
       var v = hiddenLeft && hiddenRight ? 'lr' : hiddenLeft ? 'l' : hiddenRight ? 'r' : '';
       if (v) g.setAttribute('data-fade', v); else g.removeAttribute('data-fade');
     }
