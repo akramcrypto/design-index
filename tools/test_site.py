@@ -332,6 +332,15 @@ def main():
     check('the saved page no longer claims the list lives only in this browser',
           'kept in this browser' not in saved.lower())
 
+    print('\n-- new this week')
+    code, home_html = text('./')
+    check('the home page shows the new-this-week block', 'id="new-week"' in home_html)
+    code, cat_html = text('c/design-tools/')
+    check('a category page does not carry the home page\'s block', 'id="new-week"' not in cat_html)
+    code, new_html = text('new/')
+    check('the new page is served', code == 200, 'status %s' % code)
+    check('the new page groups entries under a real day', 'class="nw-day"' in new_html)
+
     print('\n%d checks passed, %d failed' % (PASSES, len(FAILS)))
     if FAILS:
         for name, detail in FAILS:

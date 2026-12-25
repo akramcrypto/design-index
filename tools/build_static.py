@@ -1171,6 +1171,11 @@ def main():
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
     cats, sites = data['categories'], data['sites']
     tpl = strip_vcheck((ROOT / 'index.html').read_text(encoding='utf-8'))
+    # the root page is also the template for every category page, and the build
+    # writes the new-this-week block into it. Put the marker back before deriving
+    # anything from it, or the block ends up on 55 category pages pointing at
+    # the home page's slugs.
+    tpl = re.sub(r'<section class="nw".*?</section>\s*', '<!--new:week-->\n    ', tpl, count=1, flags=re.S)
     ver = app_version()
     cssver = css_version()
     favver = fav_version()
