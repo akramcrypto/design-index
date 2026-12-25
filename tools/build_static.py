@@ -1166,16 +1166,44 @@ def fill_counts(html, sites, cats):
     return html
 
 
+def read_template():
+    """The root page is served and is also the template for every category page.
+
+    Anything the build injects into it - the build stamp, the panel button, the
+    panel and gate scripts, the new-this-week block - would otherwise be inherited
+    by all 55 category pages, at the wrong relative depth, and three separate bugs
+    came from exactly that. This strips every injected piece before anything is
+    derived, and says so if it finds one, so a new injection cannot leak silently.
+    Add any future injection to this list.
+    """
+    html = strip_vcheck((ROOT / 'index.html').read_text(encoding='utf-8'))
+    leaked = []
+    if re.search(r'<button class="pnl-t"', html):
+        leaked.append('the panel button')
+        html = re.sub(r'<button class="pnl-t".*?</button>\s*', '', html, flags=re.S)
+    if re.search(r'<script[^>]*gate\.js', html):
+        leaked.append('the gate script')
+        html = re.sub(r'<script[^>]*gate\.js[^>]*></script>\s*', '', html, flags=re.S)
+    if re.search(r'<script[^>]*panel\.js', html):
+        leaked.append('the panel script')
+        html = re.sub(r'<script[^>]*panel\.js[^>]*></script>\s*', '', html, flags=re.S)
+    if re.search(r'<section class="nw"', html):
+        leaked.append('the new-this-week block')
+        html = re.sub(r'<section class="nw".*?</section>\s*', '<!--new:week-->\n    ', html,
+                      count=1, flags=re.S)
+    if leaked:
+        print('  template: stripped %s that a previous build injected' % ', '.join(leaked))
+    if '<!--new:week-->' not in html:
+        # the marker is the one thing that must survive: the home page needs it
+        html = html.replace('    <ol class="list" id="list"', '    <!--new:week-->\n    <ol class="list" id="list"', 1)
+    return html
+
+
 def main():
     data_name = read_data_name()
     data = json.loads((ROOT / data_name).read_text(encoding='utf-8'))
     cats, sites = data['categories'], data['sites']
-    tpl = strip_vcheck((ROOT / 'index.html').read_text(encoding='utf-8'))
-    # the root page is also the template for every category page, and the build
-    # writes the new-this-week block into it. Put the marker back before deriving
-    # anything from it, or the block ends up on 55 category pages pointing at
-    # the home page's slugs.
-    tpl = re.sub(r'<section class="nw".*?</section>\s*', '<!--new:week-->\n    ', tpl, count=1, flags=re.S)
+    tpl = read_template()
     ver = app_version()
     cssver = css_version()
     favver = fav_version()
