@@ -62,17 +62,19 @@
     if (picked.length < 2) {
       table.hidden = true;
       note.hidden = false;
-      note.textContent = picked.length ? 'One more to compare.' : 'Pick two tools to see them side by side.';
+      note.textContent = picked.length
+        ? (ar() ? 'أداة أخرى للمقارنة.' : 'One more to compare.')
+        : (ar() ? 'اختر أداتين لتراهما جنبًا إلى جنب.' : 'Pick two tools to see them side by side.');
       return;
     }
     note.hidden = true;
     table.hidden = false;
 
     var rows = [
-      ['Price', 'p', 'pa'],
-      ['Category', 'c', 'c'],
-      ['Best at', 'b', 'ba'],
-      ['A real substitute for something else', 'w', 'wa'],
+      ['Price', 'السعر', 'p', 'pa'],
+      ['Category', 'الفئة', 'c', 'c'],
+      ['Best at', 'الأفضل في', 'b', 'ba'],
+      ['A real substitute for something else', 'بديل حقيقي لشيء آخر', 'w', 'wa'],
     ];
 
     var html = '<thead><tr><th scope="col" class="cmp-rowhead"></th>'
@@ -83,7 +85,7 @@
       }).join('') + '</tr></thead><tbody>';
 
     rows.forEach(function (row) {
-      var label = row[0], en = row[1], alt = row[2];
+      var label = ar() ? row[1] : row[0], en = row[2], alt = row[3];
       // in Arabic the page shows the Arabic value when the data has one
       var key = ar() ? alt : en;
       var any = picked.some(function (s) { return items[s][en] || items[s][alt]; });
@@ -91,21 +93,21 @@
       html += '<tr><th scope="row" class="cmp-rowhead">' + esc(label) + '</th>';
       picked.forEach(function (s) {
         var v = items[s][key] || items[s][en] || '';
-        html += '<td>' + (v ? esc(v) : '<span class="cmp-none">not recorded</span>') + '</td>';
+        html += '<td>' + (v ? esc(v) : '<span class="cmp-none">' + (ar() ? 'غير مسجل' : 'not recorded') + '</span>') + '</td>';
       });
       html += '</tr>';
     });
 
     // open source is only a row when the curated data says so for someone
     if (picked.some(function (s) { return items[s].o; })) {
-      html += '<tr><th scope="row" class="cmp-rowhead">Open source</th>';
+      html += '<tr><th scope="row" class="cmp-rowhead">' + (ar() ? 'مفتوح المصدر' : 'Open source') + '</th>';
       picked.forEach(function (s) {
-        html += '<td>' + (items[s].o ? 'Yes' : '<span class="cmp-none">not stated</span>') + '</td>';
+        html += '<td>' + (items[s].o ? (ar() ? 'نعم' : 'Yes') : '<span class="cmp-none">' + (ar() ? 'غير مذكور' : 'not stated') + '</span>') + '</td>';
       });
       html += '</tr>';
     }
 
-    html += '<tr><th scope="row" class="cmp-rowhead">Open</th>';
+    html += '<tr><th scope="row" class="cmp-rowhead">' + (ar() ? 'فتح' : 'Open') + '</th>';
     picked.forEach(function (s) {
       var it = items[s];
       html += '<td><a class="cmp-go" href="' + esc(it.u) + '" rel="noopener" target="_blank">'

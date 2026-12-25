@@ -86,7 +86,8 @@ def page(cssver, favver, sites, cats, today=None):
             for s in group)
         parts.append('<h2 class="nw-day">%s <span>%s</span></h2>\n<ul class="nw-list">\n%s\n</ul>'
                      % (_day_label(d), f"{len(group):,}", lis))
-    body = '\n'.join(parts) or '<p class="nw-empty">Nothing has been added in the last seven days.</p>'
+    body = '\n'.join(parts) or ('<p class="nw-empty" data-ar="لم يُضف شيء في آخر سبعة أيام.">'
+                                 'Nothing has been added in the last seven days.</p>')
     page_html = SHELL.replace('__CSS__', cssver).replace('__FAV__', favver) \
                      .replace('__COUNT__', f"{len(rows):,}") \
                      .replace('__WINDOW__', str(WINDOW_DAYS)).replace('__BODY__', body)
@@ -141,13 +142,33 @@ SHELL = """<!doctype html>
 </header>
 <main class="wrap nw-wrap">
   <div class="nw-page">
-    <p class="kicker"><b>NEW</b> &middot; __COUNT__ in seven days</p>
-    <h1 class="nw-h1">New this week</h1>
-    <p class="nw-lead">Everything added to the index in the last __WINDOW__ days, under the day it was added. The dates come from the index itself.</p>
+    <p class="kicker" data-ar="<b>جديد</b> &middot; __COUNT__ في سبعة أيام"><b>NEW</b> &middot; __COUNT__ in seven days</p>
+    <h1 class="nw-h1" data-ar="جديد هذا الأسبوع">New this week</h1>
+    <p class="nw-lead" data-ar="كل ما أُضيف إلى الفهرس في آخر __WINDOW__ أيام، تحت اليوم الذي أُضيف فيه. التواريخ تأتي من الفهرس نفسه.">Everything added to the index in the last __WINDOW__ days, under the day it was added. The dates come from the index itself.</p>
 __BODY__
   </div>
 </main>
 <script src="../fav.js?v=__FAV__"></script>
+<script>
+/* The header is translated by fav.js. This page's own words are not, so they
+   follow the same switch here: each one carries its Arabic in data-ar, and the
+   swap runs whenever the document's lang or dir changes. */
+(function () {
+  function swap() {
+    var ar = document.documentElement.getAttribute('lang') === 'ar';
+    var els = document.querySelectorAll('[data-ar]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+      el.innerHTML = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    }
+    document.title = ar ? 'جديد هذا الأسبوع | AKRAM / INDEX' : 'New this week | AKRAM / INDEX';
+  }
+  swap();
+  new MutationObserver(swap).observe(document.documentElement,
+    { attributes: true, attributeFilter: ['lang', 'dir'] });
+})();
+</script>
 </body>
 </html>
 """
