@@ -1282,6 +1282,7 @@ def main():
         page = re.sub(r'(<span id="foot-c">)[^<]*(</span>)', lambda m: m.group(1) + f"{len(cats):,}" + m.group(2), page, count=1)
         d = ROOT / 'c' / c['id']
         d.mkdir(parents=True, exist_ok=True)
+        page = page.replace('<!--new:week-->', '')
         page = fill_counts(page, sites, cats)
         (d / 'index.html').write_text(page.replace('</head>', vcheck('../../')), encoding='utf-8')
         written += 1
@@ -1294,6 +1295,18 @@ def main():
     root = re.sub(r'app\.js(\?v=[0-9a-z]+)?', 'app.js?v=' + ver, root)
     root = re.sub(r'fav\.js(\?v=[0-9a-z]+)?', 'fav.js?v=' + favver, root)
     root = re.sub(r'style\.css(\?v=[0-9a-z]+)?', 'style.css?v=' + cssver, root)
+    try:
+        import importlib.util as _ilu5
+        _sp5 = _ilu5.spec_from_file_location('new_week',
+                                             os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                          'new_week.py'))
+        _mod5 = _ilu5.module_from_spec(_sp5)
+        _sp5.loader.exec_module(_mod5)
+        root = root.replace('<!--new:week-->', _mod5.block(sites, cats))
+        print('  new this week: %d entries in the last seven days' % _mod5.page(cssver, favver, sites, cats))
+    except Exception as exc:
+        print('  new-this-week skipped: %s' % exc)
+        root = root.replace('<!--new:week-->', '')
     root = fill_counts(root, sites, cats)
     root = share_tags(root)
     # the served markup carries the same rows, rail and counts as the category pages
@@ -1319,6 +1332,7 @@ def main():
         sm.append('  <url><loc>%snews/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>' % (BASE, today))
     for c in cats:
         sm.append('  <url><loc>%sc/%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>' % (BASE, c['id'], today))
+    sm.append('  <url><loc>%snew/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>' % (BASE, today))
     sm.append('  <url><loc>%sprivacy/</loc><lastmod>%s</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>' % (BASE, today))
     sm.append('  <url><loc>%ssaved/</loc><lastmod>%s</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>' % (BASE, today))
     for site in sites:
