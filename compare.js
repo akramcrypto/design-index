@@ -45,6 +45,10 @@
     history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
   }
 
+  function ar() {
+    return document.documentElement.getAttribute('lang') === 'ar';
+  }
+
   function render() {
     var chips = document.getElementById('cmp-chips');
     var table = document.getElementById('cmp-table');
@@ -79,12 +83,14 @@
       }).join('') + '</tr></thead><tbody>';
 
     rows.forEach(function (row) {
-      var label = row[0], en = row[1], ar = row[2];
-      var any = picked.some(function (s) { return items[s][en]; });
+      var label = row[0], en = row[1], alt = row[2];
+      // in Arabic the page shows the Arabic value when the data has one
+      var key = ar() ? alt : en;
+      var any = picked.some(function (s) { return items[s][en] || items[s][alt]; });
       if (!any) return;
       html += '<tr><th scope="row" class="cmp-rowhead">' + esc(label) + '</th>';
       picked.forEach(function (s) {
-        var v = items[s][en] || '';
+        var v = items[s][key] || items[s][en] || '';
         html += '<td>' + (v ? esc(v) : '<span class="cmp-none">not recorded</span>') + '</td>';
       });
       html += '</tr>';
@@ -177,6 +183,7 @@
       document.addEventListener('click', function (e) {
         if (!box.hidden && !box.contains(e.target) && e.target !== q) box.hidden = true;
       });
+      document.addEventListener('idx-lang', render);
     })
     .catch(function () {
       var note = document.getElementById('cmp-note');
