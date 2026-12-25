@@ -1156,3 +1156,11 @@ html.pnl-open .rail{opacity:0; pointer-events:none}
   .cmp-table{font-size:12.5px}
   .cmp-table th,.cmp-table td{padding:11px 9px}
 }
+
+/* ---------- the compare entry on a tool's own page ---------- */
+.site-cmp{margin:18px 0 6px}
+.site-cmp a{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;
+  border:1px solid var(--line);border-radius:999px;background:var(--wash);color:var(--mute);
+  text-decoration:none;font-size:12.5px;transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+.site-cmp a:hover{color:var(--ink);border-color:var(--edge);background:var(--wash-strong)}
+.site-cmp svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}

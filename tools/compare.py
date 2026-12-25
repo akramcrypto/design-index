@@ -42,16 +42,24 @@ FREE_WORD = {'free': 'Free', 'freemium': 'Has a free tier', 'paid': 'Paid'}
 OSS_RE = re.compile(r'open[ -]?source|مفتوح المصدر', re.I)
 
 
+def norm_name(n):
+    """The same tool is listed as "Figma" in the curated data and as
+    "Figma (Figma file)" in the index, so names are matched with any
+    parenthetical and any extra space removed."""
+    n = re.sub(r'\s*\([^)]*\)\s*', ' ', n or '')
+    return re.sub(r'\s+', ' ', n).strip().lower()
+
+
 def _alt_index():
     """Every tool the curated alternatives data describes, by lower-case name."""
     out = {}
     for tool, spec_ in ALT.items():
-        out[tool.strip().lower()] = {
+        out[norm_name(tool)] = {
             'best': (spec_.get('best_en') or '').strip(),
             'best_ar': (spec_.get('best_ar') or '').strip(),
         }
         for name, why_en, why_ar in spec_.get('alts', []):
-            rec = out.setdefault(name.strip().lower(), {'best': '', 'best_ar': ''})
+            rec = out.setdefault(norm_name(name), {'best': '', 'best_ar': ''})
             if why_en and not rec.get('why'):
                 rec['why'] = why_en.strip()
                 rec['why_ar'] = (why_ar or '').strip()
@@ -67,24 +75,52 @@ def build(cssver, favver):
     for i, c in enumerate(cats):
         catname[i] = c['name']
 
-    items = {}
+    # one entry per tool: a name that appears twice resolves to the one that is
+    # the real entry (plain name, bare domain, a known price), and every other
+    # slug becomes an alias pointing at it, so a link from any of its pages works
+    from urllib.parse import urlsplit as _us
+    def score(s):
+        pts = 0
+        if not re.search(r'\(', s.get('n') or ''):
+            pts += 4
+        if not _us(s['u']).path.strip('/'):
+            pts += 2
+        if price.get(norm_url(s['u'])) in FREE_WORD:
+            pts += 2
+        if s.get('a'):
+            pts += 1
+        return pts
+
+    groups = {}
     for s in sites:
-        slug = site_slug(s['u'], s['n'])
-        rec = alt.get((s['n'] or '').strip().lower(), {})
-        pv = price.get(norm_url(s['u']))
+        groups.setdefault(norm_name(s['n']), []).append(s)
+
+    items = {}
+    aliases = {}
+    for key, group in groups.items():
+        if not key:
+            continue
+        best_site = max(group, key=lambda x: (score(x), -len(x['u'])))
+        rec = alt.get(key, {})
+        pv = price.get(norm_url(best_site['u']))
         bucket = FREE_WORD.get(pv, '')
         best = rec.get('best') or ''
         why = rec.get('why') or ''
+        text = ' '.join([best, why, best_site.get('d') or ''])
+        slug = site_slug(best_site['u'], best_site['n'])
+        for other in group:
+            other_slug = site_slug(other['u'], other['n'])
+            if other_slug != slug:
+                aliases[other_slug] = slug
         if not bucket and not best and not why:
             continue          # nothing honest to put in a column
-        text = ' '.join([best, why, s.get('d') or ''])
         items[slug] = {
-            'n': s['n'],
-            'd': domain_of(s['u']),
-            'u': s['u'],
+            'n': best_site['n'],
+            'd': domain_of(best_site['u']),
+            'u': best_site['u'],
             'p': bucket,
             'pa': {'Free': 'مجاني', 'Has a free tier': 'خطة مجانية', 'Paid': 'مدفوع'}.get(bucket, ''),
-            'c': catname.get(s['c'][0], '') if s.get('c') else '',
+            'c': catname.get(best_site['c'][0], '') if best_site.get('c') else '',
             'b': best[:220],
             'ba': (rec.get('best_ar') or '')[:240],
             'w': why[:220],
@@ -94,7 +130,10 @@ def build(cssver, favver):
 
     out = os.path.join(ROOT, 'compare')
     os.makedirs(out, exist_ok=True)
-    payload = {'generated': bs.datetime.date.today().isoformat(), 'items': items}
+    # only aliases whose target survived (a tool with no facts is not offered)
+    aliases = {k: v for k, v in aliases.items() if v in items}
+    payload = {'generated': bs.datetime.date.today().isoformat(), 'items': items,
+               'aliases': aliases}
     open(os.path.join(out, 'index.json'), 'w', encoding='utf-8').write(
         json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n')
 
@@ -103,7 +142,8 @@ def build(cssver, favver):
                  ('__SITES__', f"{len(sites):,}")):
         page = page.replace(k, v)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
-    print('  compare page: %d tools with facts to compare' % len(items))
+    print('  compare page: %d tools with facts to compare (%d duplicate slugs point at them)'
+          % (len(items), len(aliases)))
     return len(items)
 
 

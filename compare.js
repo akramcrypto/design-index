@@ -11,6 +11,7 @@
 (function () {
   var up = '../';
   var items = {};
+  var aliases = {};
   var picked = [];
 
   function esc(v) {
@@ -19,12 +20,18 @@
     });
   }
 
+  // a tool listed twice in the index resolves to its real entry, so a link
+  // from either of its pages still lands on the right column
+  function canon(slug) {
+    return items[slug] ? slug : (aliases[slug] && items[aliases[slug]] ? aliases[slug] : '');
+  }
+
   function readUrl() {
     var p = new URLSearchParams(location.search);
     var out = [];
     ['a', 'b', 'c'].forEach(function (k) {
-      var v = p.get(k);
-      if (v && items[v] && out.indexOf(v) < 0) out.push(v);
+      var v = canon(p.get(k));
+      if (v && out.indexOf(v) < 0) out.push(v);
     });
     return out.slice(0, 3);
   }
@@ -103,7 +110,8 @@
   }
 
   function add(slug) {
-    if (!items[slug] || picked.indexOf(slug) >= 0) return;
+    slug = canon(slug);
+    if (!slug || picked.indexOf(slug) >= 0) return;
     if (picked.length >= 3) picked.pop();
     picked.push(slug);
     writeUrl();
@@ -142,6 +150,7 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       items = d.items || {};
+      aliases = d.aliases || {};
       picked = readUrl();
       render();
 

@@ -938,6 +938,7 @@ SITE_HEAD = """<!doctype html>
     <div><dt>Pricing</dt><dd>__PRICING__</dd></div>
 __META__
   </dl>
+  <p class="site-cmp"><a href="../../compare/?a=__SLUG__">Compare __NAME__ with another tool <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 3.4h4.5v9.2H2.4zM9.1 3.4h4.5v9.2H9.1z"/></svg></a></p>
   <h2 class="rel-h">More in __CATNAME__</h2>
   <ul class="rel">
 __RELATED__
