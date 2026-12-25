@@ -655,6 +655,39 @@
     }
   }
 
+  /* The strip of chips is wider than a phone. Whichever side still hides chips
+     gets a fade, so the strip reads as scrollable and the chip that is flush at
+     the edge is never the one that looks cut. Runs on scroll, on resize, and
+     after the bar is (re)built. */
+  function syncStripFades() {
+    var bar = document.getElementById('pricebar');
+    if (!bar) return;
+    var strips = bar.querySelectorAll('.pseg');
+    var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+    for (var i = 0; i < strips.length; i++) {
+      var g = strips[i];
+      var max = g.scrollWidth - g.clientWidth;
+      if (max <= 1) { g.removeAttribute('data-fade'); continue; }
+      var pos = Math.abs(g.scrollLeft);
+      var hiddenLeft = rtl ? (pos < max - 1) : (pos > 1);
+      var hiddenRight = rtl ? (pos > 1) : (pos < max - 1);
+      var v = hiddenLeft && hiddenRight ? 'lr' : hiddenLeft ? 'l' : hiddenRight ? 'r' : '';
+      if (v) g.setAttribute('data-fade', v); else g.removeAttribute('data-fade');
+    }
+  }
+  function initStripFades() {
+    var bar = document.getElementById('pricebar');
+    if (!bar) return;
+    var strips = bar.querySelectorAll('.pseg');
+    for (var i = 0; i < strips.length; i++) {
+      if (strips[i].getAttribute('data-fade-bound')) continue;
+      strips[i].setAttribute('data-fade-bound', '1');
+      strips[i].addEventListener('scroll', syncStripFades, { passive: true });
+    }
+    syncStripFades();
+  }
+  window.addEventListener('resize', syncStripFades);
+
   /* when nothing matches, point at the nearest categories rather than a dead end */
   function suggest() {
     var words = (state.words || []).filter(function (w) { return w.length > 2; });
@@ -882,6 +915,7 @@
       : (state.cat < 0 ? 'Index · design resources'
         : catName(CATS[state.cat]) + ' - ' + fmt(CATS[state.cat].n) + ' sites | AKRAM / INDEX');
     buildPriceBar();
+    initStripFades();
   }
 
   /* ---------- routing ---------- */
@@ -1198,6 +1232,7 @@
         /* rebuild unconditionally: on a generated category page the category can
            be set after this resolves, and the bar has to be redrawn either way */
         buildPriceBar();
+        initStripFades();
         if (state.cat >= 0 && !state.q.trim()) paint();
       }).catch(function () { OSS = {}; });
     fetch(DATA_BASE + 'pricing.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (pr) {
@@ -1210,6 +1245,7 @@
         }
       }
       buildPriceBar();
+      initStripFades();
       if (state.cat >= 0 && !state.q.trim()) paint();
     }).catch(function () { PRICING = null; });
     // Most Searched sits first in the category list. CATS itself must stay in its
