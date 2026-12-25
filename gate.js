@@ -126,7 +126,7 @@
     el.hidden = true;
     el.innerHTML =
       '<div class="gate-scrim" data-gate-close></div>' +
-      '<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-h">' +
+      '<div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-h" dir="ltr">' +
       '  <button class="gate-x" type="button" data-gate-close aria-label="Close">' +
       '    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>' +
       '  <p class="gate-kicker">Sign in</p>' +

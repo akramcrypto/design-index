@@ -44,7 +44,7 @@ __ROBOTS__
     <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
   </div>
 </header>
-<main class="site-main">
+<main class="site-main" dir="ltr">
 __BODY__
   <footer class="foot">
     <p class="foot-a">By akram</p>
