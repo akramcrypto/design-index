@@ -658,6 +658,7 @@
     }
     if (c.unknown && c.unknown < c.all) {
       var note = el('p', 'pnote');
+      note.dir = 'ltr';
       note.textContent = t('priceNote').replace('{n}', fmt(c.free + c.paid + c.freemium))
         .replace('{m}', fmt(c.all)).replace('{u}', fmt(c.unknown));
       bar.appendChild(note);

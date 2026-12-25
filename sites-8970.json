@@ -63,7 +63,7 @@
 {
 "id": "builders",
 "name": "Builders",
-"n": 207
+"n": 210
 },
 {
 "id": "font-tools",
@@ -73,7 +73,7 @@
 {
 "id": "design-tools",
 "name": "Design Tools",
-"n": 690
+"n": 694
 },
 {
 "id": "animation-tools",
@@ -88,7 +88,7 @@
 {
 "id": "image-tools",
 "name": "Image Tools",
-"n": 312
+"n": 314
 },
 {
 "id": "ux-research",
@@ -103,7 +103,7 @@
 {
 "id": "productivity",
 "name": "Productivity",
-"n": 610
+"n": 615
 },
 {
 "id": "instagram-tools",
@@ -133,7 +133,7 @@
 {
 "id": "social-media-tools",
 "name": "Social Media Tools",
-"n": 143
+"n": 144
 },
 {
 "id": "sound-audio",
@@ -153,7 +153,7 @@
 {
 "id": "collaboration-tools",
 "name": "Collaboration Tools",
-"n": 118
+"n": 120
 },
 {
 "id": "job-boards",
@@ -173,7 +173,7 @@
 {
 "id": "other",
 "name": "Other",
-"n": 1267
+"n": 1288
 },
 {
 "id": "accessibility",
@@ -188,7 +188,7 @@
 {
 "id": "ai",
 "name": "AI Tools",
-"n": 966
+"n": 970
 },
 {
 "id": "most-searched",
@@ -85216,6 +85216,224 @@
 "d": "Bypass AI detection with the world's most powerful content rewriter",
 "c": [
 50
+],
+"a": "2026-12-25"
+},
+{
+"n": "AppReviewBot",
+"u": "https://www.appreviewbot.com/ask-arb/",
+"d": "Get your app reviews directly in your Slack account",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Auto Localize",
+"u": "https://autolocalize.mozkan.com/",
+"d": "ChatGPT localization tool for developers",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Balance Pro",
+"u": "https://www.balancepro.app/",
+"d": "Manage and optimize your money.",
+"c": [
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "BoxHero",
+"u": "https://www.boxhero.io/",
+"d": "Inventory management software for small businesses to optimize their inventory operations.",
+"c": [
+30,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ColorBliss.art",
+"u": "https://colorbliss.com/",
+"d": "Create printable custom coloring sheets in seconds.",
+"c": [
+14,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Lindo AI",
+"u": "https://lindo.ai/",
+"d": "The easiest way to build a website with AI",
+"c": [
+34,
+14,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "MagicBuddy",
+"u": "https://magicbuddy.ai/",
+"d": "Best ChatGPT bot on Telegram",
+"c": [
+37,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "NanthAI",
+"u": "https://nanthai.tech/",
+"d": "Your gateway to the world's best AI",
+"c": [
+37,
+20,
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "PeerPanda",
+"u": "https://getpeerpanda.com/",
+"d": "Competitor monitoring for SaaS product teams",
+"c": [
+34,
+37
+],
+"a": "2026-12-25"
+},
+{
+"n": "Picasso",
+"u": "https://getpicasso.com/",
+"d": "Generate stunning screenshots ready for the App Store.",
+"c": [
+14,
+34,
+17
+],
+"a": "2026-12-25"
+},
+{
+"n": "Sendblue",
+"u": "https://www.sendblue.com/",
+"d": "iMessage & SMS for business",
+"c": [
+34,
+30
+],
+"a": "2026-12-25"
+},
+{
+"n": "Solos",
+"u": "https://solos.page/",
+"d": "Beautiful link-in-bio",
+"c": [
+34,
+14,
+26,
+12
+],
+"a": "2026-12-25"
+},
+{
+"n": "Sublaunch",
+"u": "https://sublaunch.com/",
+"d": "Monetize your Telegram content",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "ToDoBar",
+"u": "https://todobarapp.com/",
+"d": "Powerful to-do list app for your Mac menu bar. It lets you create tasks effortlessly and reminds you to complete them before their deadline.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Tolt",
+"u": "https://tolt.com/",
+"d": "Affiliate marketing software for SaaS startups",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Trill",
+"u": "https://trill.everydaymactools.com/",
+"d": "Enhances Mac trackpads with ready-made and custom gestures plus haptic feedback.",
+"c": [
+34,
+20
+],
+"a": "2026-12-25"
+},
+{
+"n": "Urlbox",
+"u": "https://urlbox.com/",
+"d": "Generate screenshots, PDFs, videos and extract metadata from a URL or HTML",
+"c": [
+34,
+12,
+17
+],
+"a": "2026-12-25"
+},
+{
+"n": "alto",
+"u": "https://alto.so/docs/mac",
+"d": "Missing macOS application to connect Apple Notes, Reminders, Mail, Calendar",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "mandera",
+"u": "https://www.mandera.ai/",
+"d": "Privacy-first website analytics",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "recur.email",
+"u": "https://recuremail.com/",
+"d": "The easiest way to create and send a newsletter.",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "SEOJuice",
+"u": "https://seojuice.com/",
+"d": "All-in-one SEO internal linking tool",
+"c": [
+34
+],
+"a": "2026-12-25"
+},
+{
+"n": "Wave",
+"u": "https://wave.co/",
+"d": "AI note taker for iOS, transcription and summary tool",
+"c": [
+20,
+34
 ],
 "a": "2026-12-25"
 }

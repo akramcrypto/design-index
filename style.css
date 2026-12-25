@@ -1267,13 +1267,13 @@ html.gate-open,html.gate-open body{overflow:hidden}
      strip reads as scrollable instead of as a control missing its end. app.js
      sets data-fade from the scroll position, so the fade follows the thumb
      instead of sitting on a fixed side and cutting the chip that is flush. */
-  .pbar .pseg[data-fade="l"]{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px);
-    mask-image:linear-gradient(to right,transparent 0,#000 22px)}
-  .pbar .pseg[data-fade="r"]{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22px);
-    mask-image:linear-gradient(to left,transparent 0,#000 22px)}
+  .pbar .pseg[data-fade="l"]{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 46px);
+    mask-image:linear-gradient(to right,transparent 0,#000 46px)}
+  .pbar .pseg[data-fade="r"]{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 46px);
+    mask-image:linear-gradient(to left,transparent 0,#000 46px)}
   .pbar .pseg[data-fade="lr"]{
-    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
-    mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%)}
   /* 9.5px uppercase with .13em tracking lost the top row of every glyph on a
      phone screen: the text read as sliced even though its box sat inside the
      chip. 11px at 1.4 line-height and a brighter grey render whole. */

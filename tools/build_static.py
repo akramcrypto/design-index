@@ -1252,7 +1252,7 @@ PRICE_BAR_NO_NOTE = ('<div class="pbar" id="pricebar" data-static="1">\n'
 PRICE_BAR = ('<div class="pbar" id="pricebar" data-static="1">\n'
              '  <div class="seg pseg" role="group" aria-label="Filter by pricing">\n'
              '%s\n  </div>\n'
-             '  <p class="pnote">%s</p>\n'
+             '  <p class="pnote" dir="ltr">%s</p>\n'
              '</div>')
 
 
