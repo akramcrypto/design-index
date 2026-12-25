@@ -183,10 +183,11 @@
       document.addEventListener('click', function (e) {
         if (!box.hidden && !box.contains(e.target) && e.target !== q) box.hidden = true;
       });
-      // fav.js owns the language switch on every page; redraw the table after
-      // it flips the document so the Arabic values show
-      var langBtn = document.getElementById('lang');
-      if (langBtn) langBtn.addEventListener('click', function () { setTimeout(render, 0); });
+      // fav.js owns the language switch on every page. Watching the document's
+      // lang attribute is independent of who flipped it, and it is the moment
+      // the Arabic values should replace the English ones.
+      new MutationObserver(function () { render(); }).observe(document.documentElement,
+        { attributes: true, attributeFilter: ['lang', 'dir'] });
     })
     .catch(function () {
       var note = document.getElementById('cmp-note');
