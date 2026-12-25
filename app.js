@@ -109,6 +109,56 @@
     monogram: ['monogram'], letter: ['letter'], lettering: ['lettering']
   };
 
+
+  /* ---------- Arabic: the index's own words are English, the queries are not ----------
+     A site carries no Arabic name or description, so an Arabic query could only ever
+     reach the Arabic category names. These two pieces fix that: arNorm makes the
+     spelling variants agree (أ/ا, ة/ه, ى/ي, diacritics, a leading ال), and AR_SYN
+     points an Arabic word at the English words the data actually uses. */
+  function arNorm(w) {
+    if (!/[\u0600-\u06ff]/.test(w)) return w;
+    w = w.replace(/[\u064b-\u0652\u0670\u0640]/g, '');      /* diacritics, tatweel */
+    w = w.replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627');  /* alef forms -> alef */
+    w = w.replace(/\u0629/g, '\u0647');                      /* teh marbuta -> heh */
+    w = w.replace(/\u0649/g, '\u064a');                      /* alef maqsura -> yeh */
+    w = w.replace(/[\u0624]/g, '\u0648').replace(/[\u0626]/g, '\u064a');
+    if (w.length > 3 && w.indexOf('\u0627\u0644') === 0) w = w.slice(2);  /* leading al- */
+    return w;
+  }
+  var AR_SYN = {
+    '\u0634\u0639\u0627\u0631': ['logo', 'brand'], '\u0634\u0639\u0627\u0631\u0627\u062a': ['logo', 'brand'],
+    '\u0644\u0648\u062c\u0648': ['logo'], '\u0647\u0648\u064a\u0647': ['brand', 'logo'],
+    '\u062e\u0637': ['typography', 'font'], '\u062e\u0637\u0648\u0637': ['typography', 'font'],
+    '\u062e\u0637\u0648\u0637\u0647': ['typography', 'font'], '\u0641\u0648\u0646\u062a': ['font', 'typography'],
+    '\u0627\u064a\u0642\u0648\u0646': ['icon'], '\u0627\u064a\u0642\u0648\u0646\u0627\u062a': ['icon'],
+    '\u0627\u064a\u0642\u0648\u0646\u0647': ['icon'], '\u0627\u064a\u0643\u0648\u0646': ['icon'],
+    '\u0635\u0648\u0631': ['photo', 'image', 'stock photos'], '\u0635\u0648\u0631\u0647': ['photo', 'image'],
+    '\u0627\u0644\u0648\u0627\u0646': ['color', 'palette'], '\u0644\u0648\u0646': ['color'],
+    '\u062a\u0635\u0645\u064a\u0645': ['design'], '\u0645\u0635\u0645\u0645': ['design'], '\u062f\u064a\u0632\u0627\u064a\u0646': ['design'],
+    '\u0642\u0627\u0644\u0628': ['template'], '\u0642\u0648\u0627\u0644\u0628': ['template'],
+    '\u0648\u0627\u062c\u0647\u0627\u062a': ['ui kits', 'kit'], '\u0648\u0627\u062c\u0647\u0647': ['ui kits', 'kit'],
+    '\u0631\u0633\u0648\u0645': ['illustration'], '\u0631\u0633\u0645': ['illustration'],
+    '\u062d\u0631\u0643\u0647': ['animation'], '\u0627\u0646\u064a\u0645\u064a\u0634\u0646': ['animation'],
+    '\u0630\u0643\u0627\u0621': ['ai'], '\u0627\u0635\u0637\u0646\u0627\u0639\u064a': ['ai'], '\u0627\u064a': ['ai'],
+    '\u0645\u062c\u0627\u0646\u064a': ['free'], '\u0645\u062c\u0627\u0646\u064a\u0647': ['free'], '\u0645\u062c\u0627\u0646\u0627': ['free'],
+    '\u0645\u062f\u0641\u0648\u0639': ['paid'],
+    '\u0646\u0635': ['text', 'copy'], '\u0646\u0635\u0648\u0635': ['text', 'placeholder'],
+    '\u0639\u0631\u0636': ['presentation'], '\u0639\u0631\u0648\u0636': ['presentation'],
+    '\u0645\u062e\u0637\u0637': ['wireframe', 'flow'], '\u0645\u062e\u0637\u0637\u0627\u062a': ['wireframe'],
+    '\u0627\u0628\u062d\u0627\u062b': ['research'], '\u0628\u062d\u062b': ['research'],
+    '\u0648\u0638\u0627\u0626\u0641': ['job'], '\u0648\u0638\u064a\u0641\u0647': ['job'],
+    '\u0645\u0648\u0627\u0631\u062f': ['resources'], '\u0645\u0648\u0642\u0639': ['tool'],
+    '\u0627\u062f\u0648\u0627\u062a': ['tool', 'tools'], '\u0627\u062f\u0627\u0647': ['tool'],
+    '\u0627\u0644\u0639\u0627\u0628': ['games', 'browser games'], '\u0644\u0639\u0628\u0647': ['games'],
+    '\u062a\u0637\u0628\u064a\u0642': ['app'], '\u062a\u0637\u0628\u064a\u0642\u0627\u062a': ['app'],
+    '\u062b\u0644\u0627\u062b\u064a': ['3d'], '\u0645\u062c\u0633\u0645': ['3d'],
+    '\u0635\u0648\u062a': ['sound', 'audio'], '\u0645\u0648\u0633\u064a\u0642\u0649': ['music', 'sound'],
+    '\u0641\u064a\u062f\u064a\u0648': ['video'], '\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a': ['video'],
+    '\u0628\u0648\u062f\u0643\u0627\u0633\u062a': ['podcast'], '\u0627\u0646\u0641\u0648\u062c\u0631\u0627\u0641\u064a\u0643': ['infographic'],
+    '\u0628\u0631\u0645\u062c\u0647': ['code'], '\u0643\u0648\u062f': ['code'],
+    '\u062a\u0633\u0648\u064a\u0642': ['social', 'marketing'], '\u0633\u0648\u0634\u0627\u0644': ['social']
+  };
+
   function lev(a, b, max) {
     var la = a.length, lb = b.length;
     if (Math.abs(la - lb) > max) return max + 1;
@@ -130,7 +180,12 @@
 
   function wordScore(s, w) {
     var best = 0, i, v, sc;
-    var vs = SYN[w] ? [w].concat(SYN[w]) : [w];
+    var aw = arNorm(w);
+    var vs = SYN[aw] ? [aw].concat(SYN[aw]) : [aw];
+    if (aw !== w) vs.push(w);
+    if (AR_SYN[aw]) vs = vs.concat(AR_SYN[aw]);
+    /* free is a fact in the pricing data, not a word in a description */
+    if (vs.indexOf('free') > -1 && priceOf(s) === 'free') best = 620;
     for (i = 0; i < vs.length; i++) {
       v = vs[i];
       if (s._n === v) sc = 1100;
@@ -138,6 +193,7 @@
       else if (s._n.indexOf(v) > -1) sc = 800;
       else if (s._h.indexOf(v) > -1) sc = 520;
       else if (s._cn.indexOf(v) > -1) sc = 460;
+      else if (s._cnAr.indexOf(v) > -1) sc = 460;
       else if (s._d.indexOf(v) > -1) sc = 320;
       else sc = 0;
       if (sc > best) best = sc;
@@ -174,6 +230,7 @@
       var cn = [];
       for (var k = 0; k < s.c.length; k++) if (CATS[s.c[k]]) cn.push(catName(CATS[s.c[k]]).toLowerCase());
       s._cn = cn.join(' ');
+      s._cnAr = s._cn.split(' ').map(arNorm).join(' ');
       s._t = (s._n + ' ' + s._d + ' ' + s._h + ' ' + s._cn).split(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff]+/);
       var tk = [];
       for (var j = 0; j < s._t.length; j++) if (s._t[j].length > 1) tk.push(s._t[j]);
