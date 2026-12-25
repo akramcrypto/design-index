@@ -1167,6 +1167,8 @@
     fetch(DATA_BASE + 'oss.json?t=' + Date.now()).then(function (r) { return r.json(); })
       .then(function (o) {
         OSS = (o && o.urls) ? o.urls : {};
+        /* rebuild unconditionally: on a generated category page the category can
+           be set after this resolves, and the bar has to be redrawn either way */
         buildPriceBar();
         if (state.cat >= 0 && !state.q.trim()) paint();
       }).catch(function () { OSS = {}; });
