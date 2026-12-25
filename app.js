@@ -449,6 +449,11 @@
     if (persist) { try { localStorage.setItem('idx-lang', lang); } catch (e) {} }
     applyLangChrome();
     if (CATS.length) { relabelRail(); paintHead(); paint(); }
+    /* flipping language must not leave the strip parked at the far end: the
+       scroll offset means nothing in the other direction */
+    var strips = document.querySelectorAll('#pricebar .pseg');
+    for (var si = 0; si < strips.length; si++) strips[si].scrollLeft = 0;
+    syncStripFades();
   }
   function setTheme() {
     /* dark only: nothing stored, passed in or left in the DOM can change this */
