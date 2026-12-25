@@ -104,8 +104,12 @@ def build(cssver, favver):
         rec = alt.get(key, {})
         pv = price.get(norm_url(best_site['u']))
         bucket = FREE_WORD.get(pv, '')
+        # a sentence in a cell starts with a capital, like every other line the
+        # site generates
         best = rec.get('best') or ''
         why = rec.get('why') or ''
+        best = best[:1].upper() + best[1:] if best else ''
+        why = why[:1].upper() + why[1:] if why else ''
         text = ' '.join([best, why, best_site.get('d') or ''])
         slug = site_slug(best_site['u'], best_site['n'])
         for other in group:
