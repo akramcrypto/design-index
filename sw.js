@@ -1,7 +1,7 @@
 /* The cache name is the build id, so a new deploy can never be served out of
    the previous build's cache. Navigations are network-first: online you always
    get what the server has, offline you get the shell. */
-var BUILD = '20261225192717';
+var BUILD = '20261225192751';
 var CACHE = 'idx-' + BUILD;
 var CORE = ['https://akramcrypto.github.io/design-index/', 'https://akramcrypto.github.io/design-index/style.css', 'https://akramcrypto.github.io/design-index/app.js', 'https://akramcrypto.github.io/design-index/fav.js',
             'https://akramcrypto.github.io/design-index/theme.js', 'https://akramcrypto.github.io/design-index/favicon.svg', 'https://akramcrypto.github.io/design-index/icon-192.png',
