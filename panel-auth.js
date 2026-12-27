@@ -36,18 +36,39 @@
 
   function keyOf(u) { return String(u || '').trim().toLowerCase().replace(/\/+$/, ''); }
 
-  function merge(a, b) {
+  function removedLocal() {
+    try {
+      var o = JSON.parse(localStorage.getItem('idx-removed') || '{}');
+      return o && typeof o === 'object' ? o : {};
+    } catch (e) { return {}; }
+  }
+
+  // union of the account's list and this browser's, minus anything removed after
+  // it was added - a plain union brought removed sites back on the next load
+  function merge(a, b, gone) {
     var seen = {};
     var out = [];
+    var dead = gone || {};
     [a, b].forEach(function (list) {
       (list || []).forEach(function (item) {
         var k = keyOf(item && item.u);
         if (!k || seen[k]) return;
+        var t = Number(item.t) || 0;
+        if (dead[k] && !(t > dead[k])) return;
         seen[k] = 1;
-        out.push({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '' });
+        out.push({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '', t: t });
       });
     });
     return out;
+  }
+
+  function liveGone(gone, list) {
+    var keep = {};
+    Object.keys(gone || {}).forEach(function (k) {
+      var still = (list || []).some(function (i) { return keyOf(i && i.u) === k; });
+      if (!still) keep[k] = gone[k];
+    });
+    return keep;
   }
 
   var CHEV = '<span class="pnl-chev" aria-hidden="true"><svg viewBox="0 0 16 16">'
@@ -105,13 +126,16 @@
           if (window.__ACCT__) return;
           var ref = db.collection('users').doc(user.uid);
           ref.get().then(function (snap) {
-            var remote = snap.exists && snap.data() && Array.isArray(snap.data().saved) ? snap.data().saved : [];
-            var merged = merge(remote, localList());
-            return ref.set({ saved: merged, updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            var d = snap.exists && snap.data() ? snap.data() : {};
+            var remote = Array.isArray(d.saved) ? d.saved : [];
+            var gone = Object.assign({}, d.removed || {}, removedLocal());
+            var merged = merge(remote, localList(), gone);
+            return ref.set({ saved: merged, removed: liveGone(gone, merged), updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
           }).catch(function () {});
           if (window.FAV && window.FAV.onChange) {
             window.FAV.onChange(function (list) {
-              ref.set({ saved: list, updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(function () {});
+              var gone = removedLocal();
+              ref.set({ saved: list, removed: liveGone(gone, list), updated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }).catch(function () {});
             });
           }
         });

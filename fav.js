@@ -5,6 +5,10 @@
   'use strict';
 
   var KEY = 'idx-saved';
+  /* Removals have to travel, or the account's union merge on the next page load
+     puts every removed site straight back. A tombstone records "this device
+     dropped this one at time T", and an entry added after T wins over it. */
+  var RKEY = 'idx-removed';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -21,6 +25,23 @@
     if (typeof onChange === 'function') onChange(list);
   }
   function key(u) { return String(u || '').trim().toLowerCase().replace(/\/+$/, ''); }
+  function removedAll() {
+    try {
+      var o = JSON.parse(localStorage.getItem(RKEY) || '{}');
+      return o && typeof o === 'object' ? o : {};
+    } catch (e) { return {}; }
+  }
+  function removedWrite(o) {
+    try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function removedMark(k) {
+    if (!k) return;
+    var o = removedAll(); o[k] = Date.now(); removedWrite(o);
+  }
+  function removedClear(k) {
+    var o = removedAll();
+    if (k && o[k]) { delete o[k]; removedWrite(o); }
+  }
   function has(u) {
     var k = key(u), list = read();
     for (var i = 0; i < list.length; i++) if (key(list[i].u) === k) return true;
@@ -34,12 +55,14 @@
   function add(item) {
     if (!item || !item.u || has(item.u)) return false;
     var list = read();
-    list.unshift({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '' });
+    removedClear(key(item.u));
+    list.unshift({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '', t: Date.now() });
     write(list);
     return true;
   }
   function remove(u) {
     var k = key(u), list = read().filter(function (x) { return key(x.u) !== k; });
+    removedMark(k);
     write(list);
   }
   function toggle(item) {
@@ -125,7 +148,7 @@
     var clean = (Array.isArray(list) ? list : []).filter(function (x) {
       return x && typeof x.u === 'string' && x.u;
     }).map(function (x) {
-      return { u: x.u, n: x.n || '', d: x.d || '', c: x.c || '', s: x.s || '' };
+      return { u: x.u, n: x.n || '', d: x.d || '', c: x.c || '', s: x.s || '', t: x.t || 0 };
     });
     write(clean);
     return clean;
@@ -153,6 +176,7 @@
   window.FAV = {
     list: read, has: has, find: find, add: add, remove: remove, toggle: toggle, replace: replace,
     sync: sync, shareToken: shareToken, readToken: readToken, key: key,
+    removed: removedAll, removedMark: removedMark, removedClear: removedClear,
     onChange: function (fn) { onChange = fn; },
     onToggle: function (fn) { onToggle = fn; }
   };

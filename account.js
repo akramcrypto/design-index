@@ -43,16 +43,38 @@ function esc(v) {
 
 function keyOf(u) { return String(u || '').trim().toLowerCase().replace(/\/+$/, ''); }
 
-function merge(a, b) {
+// Every removal this device or the account remembers, newest timestamp wins.
+function tombstones(...maps) {
+  const out = {};
+  for (const m of maps) {
+    for (const k of Object.keys(m || {})) {
+      const v = Number(m[k]) || 0;
+      if (!out[k] || v > out[k]) out[k] = v;
+    }
+  }
+  return out;
+}
+
+// The union of what the account has and what this device has, minus anything
+// removed later than it was added. A plain union put removed sites straight
+// back on the next page load, which is why removing never stuck.
+function merge(a, b, gone) {
   const seen = new Set();
   const out = [];
+  const dead = gone || {};
   for (const item of [...a, ...b]) {
     const k = keyOf(item && item.u);
     if (!k || seen.has(k)) continue;
+    const t = Number(item.t) || 0;
+    if (dead[k] && !(t > dead[k])) continue;
     seen.add(k);
-    out.push({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '' });
+    out.push({ u: item.u, n: item.n || '', d: item.d || '', c: item.c || '', s: item.s || '', t });
   }
   return out;
+}
+
+function localRemoved() {
+  return (window.FAV && window.FAV.removed) ? window.FAV.removed() : {};
 }
 
 function paint(state) {
@@ -125,18 +147,30 @@ async function start() {
   async function syncFor(user) {
     const ref = userDoc(user.uid);
     let remote = [];
+    let remoteGone = {};
     try {
       const snap = await getDoc(ref);
-      if (snap.exists() && Array.isArray(snap.data().saved)) remote = snap.data().saved;
+      if (snap.exists()) {
+        const d = snap.data() || {};
+        if (Array.isArray(d.saved)) remote = d.saved;
+        if (d.removed && typeof d.removed === 'object') remoteGone = d.removed;
+      }
     } catch (e) {
       paint({ status: 'in', user, error: 'Could not read your list: ' + e.code, saved: localList() });
       return;
     }
-    // first sign-in on this device: keep what is already here and what the account has
-    const merged = merge(remote, localList());
+    // first sign-in on this device: keep what is already here and what the account has,
+    // but never resurrect something either side removed
+    const gone = tombstones(remoteGone, localRemoved());
+    const merged = merge(remote, localList(), gone);
+    // tombstones that no longer hide anything are dropped so the map stays small
+    const keepGone = {};
+    for (const k of Object.keys(gone)) {
+      if (!merged.some((i) => keyOf(i.u) === k)) keepGone[k] = gone[k];
+    }
     saveLocal(merged);
     try {
-      await setDoc(ref, { saved: merged, updated: serverTimestamp() }, { merge: true });
+      await setDoc(ref, { saved: merged, removed: keepGone, updated: serverTimestamp() }, { merge: true });
     } catch (e) {
       paint({ status: 'in', user, error: 'Could not save: ' + e.code, saved: merged });
       return;
@@ -152,7 +186,14 @@ async function start() {
     if (window.FAV && window.FAV.onChange) {
       window.FAV.onChange((list) => {
         if (applying) return;
-        setDoc(ref, { saved: list, updated: serverTimestamp() }, { merge: true }).catch(() => {});
+        // push the removals too: a star taken off has to reach the account, not
+        // only this browser's copy
+        const gone = localRemoved();
+        const keepGone = {};
+        for (const k of Object.keys(gone)) {
+          if (!list.some((i) => keyOf(i.u) === k)) keepGone[k] = gone[k];
+        }
+        setDoc(ref, { saved: list, removed: keepGone, updated: serverTimestamp() }, { merge: true }).catch(() => {});
         paint({ status: 'in', user, saved: list });
       });
     }
