@@ -110,12 +110,42 @@
     };
   }
 
+  /* Saving works without an account, so the sign-in is an offer, not a gate:
+     after the first signed-out save of a session a quiet line says the list can
+     follow you to other devices. It never blocks the save and it goes away. */
+  function offerSync() {
+    try {
+      if (localStorage.getItem('idx-auth') === 'in') return;
+      if (sessionStorage.getItem('idx-sync-offer') === '1') return;
+      sessionStorage.setItem('idx-sync-offer', '1');
+    } catch (e) { return; }
+    if (!document.body) return;
+    var base = document.body.getAttribute('data-base') || '';
+    var d = document.createElement('div');
+    d.setAttribute('role', 'status');
+    d.setAttribute('dir', 'auto');
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));'
+      + 'max-width:520px;margin:0 auto;z-index:70;display:flex;gap:10px;align-items:center;'
+      + 'justify-content:space-between;padding:12px 14px;border-radius:14px;'
+      + 'background:rgba(12,10,18,.94);color:#F2F5FA;border:1px solid rgba(255,255,255,.16);'
+      + 'box-shadow:0 10px 30px rgba(0,0,0,.5);font:400 14px/1.45 system-ui,-apple-system,sans-serif';
+    d.innerHTML = '<span>Saved in this browser. <a href="' + base + 'account/" '
+      + 'style="color:#B79BFF;text-decoration:underline">Sign in</a> to keep your list on your other devices.</span>'
+      + '<button type="button" aria-label="Dismiss" style="flex:0 0 auto;background:none;border:0;color:#8A94A8;'
+      + 'font-size:20px;line-height:1;cursor:pointer;padding:0 4px">&times;</button>';
+    document.body.appendChild(d);
+    var kill = function () { if (d.parentNode) d.parentNode.removeChild(d); };
+    d.querySelector('button').addEventListener('click', kill);
+    setTimeout(kill, 10000);
+  }
+
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-fav]') : null;
     if (!b) return;
     e.preventDefault();
     e.stopPropagation();
     var on = toggle(itemFrom(b));
+    if (on) offerSync();
     b.classList.add('pop');
     setTimeout(function () { b.classList.remove('pop'); }, 320);
     if (typeof onToggle === 'function') onToggle(on, b);

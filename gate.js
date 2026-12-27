@@ -1,7 +1,10 @@
 /* The sign-in screen for actions.
 
    Pages stay public: nothing here runs until someone tries to do something that
-   needs an identity - save a site, open a comparison, open the account page. Then
+   genuinely needs an identity - open a comparison, open the account page.
+   Saving a site is deliberately not on that list: the index is a utility and the
+   pages promise a browser-only list, so a tap on a star writes to this browser
+   and fav.js offers the sync in a quiet line afterwards. Then
    a glass card in the site's own language asks for the one thing that is needed,
    the Google button is the primary action, and "Keep browsing" leaves without
    signing in.
@@ -260,18 +263,9 @@
 
       if (signedIn()) return;
 
-      // every real save control carries data-fav. The saved page's "Clear the
-      // list" button shares the .btn-save class, so matching the class would
-      // put the sign-in screen in front of clearing, which needs no identity.
-      var save = t.closest('[data-fav]');
-      if (save) {
-        e.preventDefault();
-        // fav.js listens on document in the capture phase too, so this has to
-        // stop the other listener on the same target, not only the propagation
-        e.stopImmediatePropagation();
-        open('save', { type: 'save', item: itemFrom(save) });
-        return;
-      }
+      // Saving is not gated: the list works in this browser without an account,
+      // which is what the pages promise. fav.js writes the save and offers the
+      // sync in a quiet line instead of putting a wall in front of the tap.
       var cmp = t.closest('a[href*="compare/"]');
       if (cmp) {
         e.preventDefault();
