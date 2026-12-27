@@ -1092,7 +1092,7 @@ SAVED_PAGE = """<!doctype html>
     <button class="lang" id="lang" type="button" aria-label="Switch language" title="Switch language">AR</button>
   </div>
 </header>
-<main class="saved-main">
+<main class="saved-main" dir="ltr" lang="en"><!-- the copy in this block is English even when the page is in Arabic, so its direction comes from the text, not from the shell: otherwise a full stop jumps to the start of the sentence and a leading number lands at the end -->
   <p class="site-crumb"><a href="../">Index</a> <span aria-hidden="true">/</span> <span>Saved</span></p>
   <h1 class="site-title">Saved sites</h1>
   <p class="saved-note" id="saved-note">__COUNT_LINE__</p>
