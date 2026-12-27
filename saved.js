@@ -51,15 +51,26 @@
     return li;
   }
 
+  /* the line under the list has to tell the truth about where the list lives:
+     signed out it stays in this browser, signed in it is also kept with the
+     account. The flag is the one gate.js and the account page already keep. */
+  function noteLine(n) {
+    if (!n) return '';
+    var signedIn = false;
+    try { signedIn = localStorage.getItem('idx-auth') === 'in'; } catch (e) {}
+    var what = fmt(n) + (n === 1 ? ' site saved' : ' sites saved');
+    return signedIn
+      ? what + '. Kept with your account, and in this browser.'
+      : what + ' in this browser. Nothing is uploaded.';
+  }
+
   function render() {
     var list = FAV.list();
     listEl.textContent = '';
     list.forEach(function (it) { listEl.appendChild(row(it)); });
     emptyEl.hidden = list.length > 0;
     clearBtn.hidden = list.length < 2;
-    noteEl.textContent = list.length
-      ? fmt(list.length) + (list.length === 1 ? ' site saved' : ' sites saved') + ' in this browser. Nothing is uploaded.'
-      : '';
+    noteEl.textContent = noteLine(list.length);
     if (!list.length) { shareBtn.hidden = true; shareBox.hidden = true; shareNote.hidden = true; }
     else { shareBtn.hidden = false; }
     if (window.FAV) FAV.sync();
